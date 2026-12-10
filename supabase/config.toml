@@ -1,0 +1,4 @@
+project_id = "taxonomy-web"
+
+[db.seed]
+enabled = false

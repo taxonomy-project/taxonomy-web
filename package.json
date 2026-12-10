@@ -1,0 +1,39 @@
+{
+  "name": "taxonomy-web",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": "24.x",
+    "npm": ">=11"
+  },
+  "scripts": {
+    "dev": "concurrently --kill-others --names web,admin \"npm:dev:web\" \"npm:dev:admin\"",
+    "dev:web": "npm run dev -w @taxonomy/web",
+    "dev:admin": "npm run dev -w @taxonomy/admin",
+    "build": "npm run build:web && npm run build:admin",
+    "build:web": "npm run build -w @taxonomy/web",
+    "build:admin": "npm run build -w @taxonomy/admin",
+    "lint": "eslint .",
+    "typecheck": "npm run typecheck --workspaces",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "check": "npm run format:check && npm run lint && npm run typecheck && npm test && npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^24",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "concurrently": "^9",
+    "eslint": "^9",
+    "eslint-config-next": "^16",
+    "prettier": "^3",
+    "typescript": "~5.9",
+    "vite": "^7.3.1",
+    "vitest": "4.1.12"
+  }
+}

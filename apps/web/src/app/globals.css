@@ -1,0 +1,16 @@
+@import 'tailwindcss';
+
+:root {
+  color-scheme: light;
+  --ink: #172b26;
+  --paper: #fbfaf6;
+  --accent: #12634f;
+}
+body {
+  background: var(--paper);
+  color: var(--ink);
+}
+:focus-visible {
+  outline: 3px solid #12634f;
+  outline-offset: 3px;
+}
