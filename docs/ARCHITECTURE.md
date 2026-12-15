@@ -1,13 +1,14 @@
 # Kiến trúc
 
-| Phần     | Trách nhiệm                                                                   |
-| -------- | ----------------------------------------------------------------------------- |
-| Web      | Đọc danh mục ẩn danh, chọn phiên bản và số lượng, xác thực rồi gửi đăng ký    |
-| Admin    | Xác minh phiên Supabase, kiểm tra quyền, đọc và cập nhật đăng ký theo phạm vi |
-| Shared   | Schema Zod, kiểu dữ liệu, trạng thái, quyền và hàm chỉ số thuần               |
-| Supabase | PostgreSQL, RLS, Auth, Storage và dữ liệu đo lường                            |
+| Phần     | Trách nhiệm                                                                                  |
+| -------- | -------------------------------------------------------------------------------------------- |
+| Web      | Đọc danh mục ẩn danh, chọn phiên bản và số lượng, xác thực rồi gửi đăng ký                   |
+| Admin    | Xác minh phiên Supabase, kiểm tra quyền, đọc và cập nhật đăng ký theo phạm vi                |
+| Shared   | Schema Zod, kiểu dữ liệu, trạng thái, quyền và hàm chỉ số thuần                              |
+| UI       | Design Tokens (`@taxonomy/ui/tokens.css`) và 23 common components FUWA3E cho Web & Blueprint |
+| Supabase | PostgreSQL, RLS, Auth, Storage và dữ liệu đo lường                                           |
 
-Mỗi app có một App Router và layout riêng. `src/app` giữ routing, `src/features` giữ nghiệp vụ, `src/components` giữ UI dùng lại và `src/lib` giữ cấu hình kỹ thuật. Đặt phần gọi SQL ở máy chủ. Chỉ đưa tương tác biểu mẫu và theo dõi đã duyệt xuống Client Component. Hai app triển khai độc lập và chia sẻ một lockfile.
+Mỗi app có một App Router và layout riêng. `src/app` giữ routing, `src/features` giữ nghiệp vụ, `src/components` giữ UI dùng lại cục bộ của từng app và `src/lib` giữ cấu hình kỹ thuật. Các thành phần giao diện dùng chung theo Design System đặt tại `packages/ui` (`@taxonomy/ui`) và có thể xem trước tại route ẩn `/dev/blueprint` của `apps/admin` (`http://localhost:3001/dev/blueprint`); riêng các trang quản trị Admin vẫn dùng `shadcn/ui` độc lập. Đặt phần gọi SQL ở máy chủ. Chỉ đưa tương tác biểu mẫu và theo dõi đã duyệt xuống Client Component. Hai app triển khai độc lập và chia sẻ một lockfile.
 
 ```mermaid
 flowchart LR
