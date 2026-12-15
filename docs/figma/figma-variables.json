@@ -1,0 +1,133 @@
+{
+  "fileKey": "bdIn9ex7J3xAdD9lQi9yzl",
+  "fileName": "ANIMATION WEBSITE",
+  "syncedAt": "2026-12-15T13:02:00+07:00",
+  "pages": [
+    {
+      "id": "0:1",
+      "name": "Home - Về Fuwa3e - Khuyến mãi"
+    },
+    {
+      "id": "86:245",
+      "name": "Sản phẩm"
+    },
+    {
+      "id": "421:135991",
+      "name": "Bài viết"
+    }
+  ],
+  "variableCollections": [
+    {
+      "id": "VariableCollectionId:21:13",
+      "name": "Color pallete",
+      "modes": [
+        {
+          "id": "21:0",
+          "name": "Mode 1"
+        }
+      ],
+      "variableCount": 8,
+      "variables": [
+        {
+          "id": "VariableID:21:14",
+          "name": "Vàng chính",
+          "resolvedType": "COLOR",
+          "scopes": ["ALL_SCOPES"],
+          "values": {
+            "Mode 1": {
+              "hex": "#f9cc26",
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:21:17",
+          "name": "Trắng chính",
+          "resolvedType": "COLOR",
+          "scopes": ["ALL_SCOPES"],
+          "values": {
+            "Mode 1": {
+              "hex": "#fdfefd",
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:21:173",
+          "name": "Nâu chính",
+          "resolvedType": "COLOR",
+          "scopes": ["ALL_SCOPES"],
+          "values": {
+            "Mode 1": {
+              "hex": "#552c2d",
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:21:174",
+          "name": "Nội dung 1",
+          "resolvedType": "COLOR",
+          "scopes": ["ALL_SCOPES"],
+          "values": {
+            "Mode 1": {
+              "hex": "#635e5e",
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:21:183",
+          "name": "Xanh chính",
+          "resolvedType": "COLOR",
+          "scopes": ["ALL_SCOPES"],
+          "values": {
+            "Mode 1": {
+              "hex": "#4e7a33",
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:32:212",
+          "name": "Vàng nhạt chính",
+          "resolvedType": "COLOR",
+          "scopes": ["ALL_SCOPES"],
+          "values": {
+            "Mode 1": {
+              "hex": "#fff8db",
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:129:2567",
+          "name": "Color",
+          "resolvedType": "COLOR",
+          "scopes": ["ALL_SCOPES"],
+          "values": {
+            "Mode 1": {
+              "hex": "#a9cb87",
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:934:1913",
+          "name": "Color 2",
+          "resolvedType": "COLOR",
+          "scopes": ["ALL_SCOPES"],
+          "values": {
+            "Mode 1": {
+              "hex": "#ffffff",
+              "a": 1
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "paintStyles": [],
+  "textStyles": [],
+  "effectStyles": []
+}
