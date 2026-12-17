@@ -1,7 +1,7 @@
 {
   "fileKey": "bdIn9ex7J3xAdD9lQi9yzl",
   "fileName": "ANIMATION WEBSITE",
-  "syncedAt": "2026-12-15T13:02:00+07:00",
+  "syncedAt": "2026-12-17T21:26:05+07:00",
   "pages": [
     {
       "id": "0:1",
@@ -32,7 +32,9 @@
           "id": "VariableID:21:14",
           "name": "Vàng chính",
           "resolvedType": "COLOR",
-          "scopes": ["ALL_SCOPES"],
+          "scopes": [
+            "ALL_SCOPES"
+          ],
           "values": {
             "Mode 1": {
               "hex": "#f9cc26",
@@ -44,7 +46,9 @@
           "id": "VariableID:21:17",
           "name": "Trắng chính",
           "resolvedType": "COLOR",
-          "scopes": ["ALL_SCOPES"],
+          "scopes": [
+            "ALL_SCOPES"
+          ],
           "values": {
             "Mode 1": {
               "hex": "#fdfefd",
@@ -56,7 +60,9 @@
           "id": "VariableID:21:173",
           "name": "Nâu chính",
           "resolvedType": "COLOR",
-          "scopes": ["ALL_SCOPES"],
+          "scopes": [
+            "ALL_SCOPES"
+          ],
           "values": {
             "Mode 1": {
               "hex": "#552c2d",
@@ -68,7 +74,9 @@
           "id": "VariableID:21:174",
           "name": "Nội dung 1",
           "resolvedType": "COLOR",
-          "scopes": ["ALL_SCOPES"],
+          "scopes": [
+            "ALL_SCOPES"
+          ],
           "values": {
             "Mode 1": {
               "hex": "#635e5e",
@@ -80,7 +88,9 @@
           "id": "VariableID:21:183",
           "name": "Xanh chính",
           "resolvedType": "COLOR",
-          "scopes": ["ALL_SCOPES"],
+          "scopes": [
+            "ALL_SCOPES"
+          ],
           "values": {
             "Mode 1": {
               "hex": "#4e7a33",
@@ -92,7 +102,9 @@
           "id": "VariableID:32:212",
           "name": "Vàng nhạt chính",
           "resolvedType": "COLOR",
-          "scopes": ["ALL_SCOPES"],
+          "scopes": [
+            "ALL_SCOPES"
+          ],
           "values": {
             "Mode 1": {
               "hex": "#fff8db",
@@ -104,7 +116,9 @@
           "id": "VariableID:129:2567",
           "name": "Color",
           "resolvedType": "COLOR",
-          "scopes": ["ALL_SCOPES"],
+          "scopes": [
+            "ALL_SCOPES"
+          ],
           "values": {
             "Mode 1": {
               "hex": "#a9cb87",
@@ -116,7 +130,9 @@
           "id": "VariableID:934:1913",
           "name": "Color 2",
           "resolvedType": "COLOR",
-          "scopes": ["ALL_SCOPES"],
+          "scopes": [
+            "ALL_SCOPES"
+          ],
           "values": {
             "Mode 1": {
               "hex": "#ffffff",
