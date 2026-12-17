@@ -3,3 +3,5 @@ package-lock.json
 coverage
 references
 next-env.d.ts
+docs/figma
+.agents

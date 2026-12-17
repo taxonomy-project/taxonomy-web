@@ -6,7 +6,7 @@ const storage = url ? URL.parse(url) : null;
 const config: NextConfig = {
   agentRules: false,
   experimental: { agentUpgrade: false },
-  transpilePackages: ['@taxonomy/shared'],
+  transpilePackages: ['@taxonomy/shared', '@taxonomy/ui'],
   images: {
     remotePatterns:
       storage?.protocol === 'https:' && !storage.port

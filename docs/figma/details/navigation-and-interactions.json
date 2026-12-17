@@ -1,0 +1,2745 @@
+{
+  "_meta": {
+    "fileKey": "bdIn9ex7J3xAdD9lQi9yzl",
+    "fileName": "ANIMATION WEBSITE",
+    "syncedAt": "2026-12-17T21:52:00+07:00",
+    "notes": "Extracted via read-only use_figma before Starter MCP quota limit; reactions per page capped at 200 entries where truncated=true."
+  },
+  "mainNavigation": {
+    "id": "300:439",
+    "name": "Điều hướng",
+    "variants": [
+      {
+        "id": "300:956",
+        "name": "Property 1=Variant8",
+        "w": 1920,
+        "h": 132,
+        "texts": [
+          "Miễn phí vận chuyển với đơn hàng 1,500,000đ",
+          "<",
+          ">",
+          "Sản phẩm",
+          "Về FUWA3E",
+          "Special Offers",
+          "Bài viết",
+          "Liên hệ",
+          "Hỏi đáp",
+          "Hướng dẫn mua hàng",
+          "Chính sách bán hàng",
+          "Chính sách giải quyết khiếu nại",
+          "Liên hệ chúng tôi"
+        ]
+      },
+      {
+        "id": "300:892",
+        "name": "Property 1=Variant7",
+        "w": 1920,
+        "h": 132,
+        "texts": [
+          "Miễn phí vận chuyển với đơn hàng 1,500,000đ",
+          "<",
+          ">",
+          "Sản phẩm",
+          "Về FUWA3E",
+          "Special Offers",
+          "Bài viết",
+          "Liên hệ",
+          "Cẩm nang sản phẩm tẩy rửa",
+          "Sản phẩm tẩy rửa",
+          "Đánh giá an toàn",
+          "Mẹo vệ sinh nhà cửa",
+          "Mẹo vệ sinh nhà bếp",
+          "Mẹo dọn dẹp nhà cửa",
+          "Mẹo giặt giũ và chăm sóc quần áo",
+          "TIN TỨC - SỰ KIỆN"
+        ]
+      },
+      {
+        "id": "300:821",
+        "name": "Property 1=Variant6",
+        "w": 1920,
+        "h": 132,
+        "texts": [
+          "Miễn phí vận chuyển với đơn hàng 1,500,000đ",
+          "<",
+          ">",
+          "Sản phẩm",
+          "Về FUWA3E",
+          "Special Offers",
+          "Bài viết",
+          "Liên hệ",
+          "THƯƠNG HIỆU",
+          "Câu chuyện thương hiệu",
+          "Tầm nhìn - Sứ mệnh - Giá trị cốt lõi",
+          "Lịch sử phát triển",
+          "SỨC MẠNH CỦA ENZYMES",
+          "Cách thức hoạt động của enzymes",
+          "Quy trình lên men",
+          "CHỨNG NHẬN VÀ GIẢI THƯỞNG",
+          "Chứng nhận",
+          "Giải thưởng"
+        ]
+      },
+      {
+        "id": "557:1050",
+        "name": "Property 1=Variant10",
+        "w": 1920,
+        "h": 132,
+        "texts": [
+          "Miễn phí vận chuyển với đơn hàng 1,500,000đ",
+          "<",
+          ">",
+          "Sản phẩm",
+          "Về FUWA3E",
+          "Special Offers",
+          "Bài viết",
+          "Liên hệ",
+          "THƯƠNG HIỆU",
+          "Câu chuyện thương hiệu",
+          "Tầm nhìn - Sứ mệnh - Giá trị cốt lõi",
+          "Lịch sử phát triển",
+          "SỨC MẠNH CỦA ENZYMES",
+          "Cách thức hoạt động của enzymes",
+          "Quy trình lên men",
+          "CHỨNG NHẬN VÀ GIẢI THƯỞNG",
+          "Chứng nhận",
+          "Giải thưởng"
+        ]
+      },
+      {
+        "id": "300:510",
+        "name": "Property 1=Variant5",
+        "w": 1920,
+        "h": 132,
+        "texts": [
+          "Miễn phí vận chuyển với đơn hàng 1,500,000đ",
+          "<",
+          ">",
+          "Sản phẩm",
+          "Về FUWA3E",
+          "Special Offers",
+          "Bài viết",
+          "Liên hệ",
+          "VỆ SINH NHÀ CỬA",
+          "Nước lau sàn Fuwa3e",
+          "Lau đa năng Fuwa3e",
+          "Nước lau bàn thờ Fuwa3e",
+          "Vệ sinh nhà tắm và toilet Fuwa3e",
+          "VỆ SINH NHÀ BẾP",
+          "Nước rửa chén Fuwa3e",
+          "Gel rửa chén cho máy Fuwa3e",
+          "Muối rửa chén cho máy Fuwa3e",
+          "Nước hỗ trợ xả & làm bóng Fuwa3e",
+          "Nước ngâm rửa thực phẩm Fuwa3e",
+          "VỆ SINH HÀNG NGÀY",
+          "Nước rửa tay Fuwa3e",
+          "Nước rửa tay Fuwa3e dạng bọt",
+          "Nước giặt đồ lót Fuwa3e",
+          "Nước giặt Fuwa3e hương cam",
+          "Nước giặt Fuwa3e hương bạc hà"
+        ]
+      },
+      {
+        "id": "300:488",
+        "name": "Property 1=Variant4",
+        "w": 1920,
+        "h": 132,
+        "texts": [
+          "Miễn phí vận chuyển với đơn hàng 1,500,000đ",
+          "<",
+          ">",
+          "Sản phẩm",
+          "Về FUWA3E",
+          "Special Offers",
+          "Bài viết",
+          "Liên hệ"
+        ]
+      },
+      {
+        "id": "300:462",
+        "name": "Property 1=Variant3",
+        "w": 1920,
+        "h": 132,
+        "texts": [
+          "Đăng kí tài khoản để nhận ngay voucher 5% cho đơn hàng đầu tiên",
+          "<",
+          ">",
+          "Sản phẩm",
+          "Về FUWA3E",
+          "Special Offers",
+          "Bài viết",
+          "Liên hệ"
+        ]
+      },
+      {
+        "id": "300:440",
+        "name": "Property 1=Variant2",
+        "w": 1920,
+        "h": 132,
+        "texts": [
+          "Cảnh giác lừa đảo, chỉ thanh toán khi trực tiếp nhận hàng",
+          "<",
+          ">",
+          "Sản phẩm",
+          "Về FUWA3E",
+          "Special Offers",
+          "Bài viết",
+          "Liên hệ"
+        ]
+      },
+      {
+        "id": "300:438",
+        "name": "Property 1=Default",
+        "w": 1920,
+        "h": 132,
+        "texts": [
+          "Miễn phí vận chuyển với đơn hàng 1,500,000đ",
+          "<",
+          ">",
+          "Sản phẩm",
+          "Về FUWA3E",
+          "Special Offers",
+          "Bài viết",
+          "Liên hệ"
+        ]
+      },
+      {
+        "id": "549:2176",
+        "name": "Property 1=Variant10",
+        "w": 1920,
+        "h": 132,
+        "texts": [
+          "Miễn phí vận chuyển với đơn hàng 1,500,000đ",
+          "<",
+          ">",
+          "Sản phẩm",
+          "Về FUWA3E",
+          "Special Offers",
+          "Bài viết",
+          "Liên hệ",
+          "VỆ SINH NHÀ CỬA",
+          "Nước lau sàn Fuwa3e",
+          "Lau đa năng Fuwa3e",
+          "Nước lau bàn thờ Fuwa3e",
+          "Vệ sinh nhà tắm và toilet Fuwa3e",
+          "VỆ SINH NHÀ BẾP",
+          "Nước rửa chén Fuwa3e",
+          "Gel rửa chén cho máy Fuwa3e",
+          "Muối rửa chén cho máy Fuwa3e",
+          "Nước hỗ trợ xả & làm bóng Fuwa3e",
+          "Nước ngâm rửa thực phẩm Fuwa3e",
+          "VỆ SINH HÀNG NGÀY",
+          "Nước rửa tay Fuwa3e",
+          "Nước rửa tay Fuwa3e dạng bọt",
+          "Nước giặt đồ lót Fuwa3e",
+          "Nước giặt Fuwa3e hương cam",
+          "Nước giặt Fuwa3e hương bạc hà"
+        ]
+      }
+    ]
+  },
+  "pages": {
+    "page1": {
+      "pageId": "0:1",
+      "pageName": "Home - Về Fuwa3e - Khuyến mãi",
+      "flows": [
+        {
+          "nodeId": "252:260",
+          "name": "Flow 1"
+        }
+      ],
+      "totalReactionCount": 451,
+      "capturedReactionCount": 200,
+      "truncated": true,
+      "subNavs": [],
+      "navigationLinks": [
+        {
+          "fromFrame": "Home",
+          "label": "Tìm hiểu thêm",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "76:897",
+          "destName": "Về FUWA3E - Story",
+          "url": null
+        },
+        {
+          "fromFrame": "Special Offers",
+          "label": "Tìm hiểu thêm",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "76:897",
+          "destName": "Về FUWA3E - Story",
+          "url": null
+        }
+      ]
+    },
+    "page2": {
+      "pageId": "86:245",
+      "pageName": "Sản phẩm",
+      "flows": [
+        {
+          "nodeId": "103:1772",
+          "name": "Flow 1"
+        }
+      ],
+      "totalReactionCount": 858,
+      "capturedReactionCount": 200,
+      "truncated": true,
+      "subNavs": [
+        {
+          "id": "999:2283",
+          "name": "Bar thông tin",
+          "type": "COMPONENT_SET",
+          "texts": [
+            "Thông tin sản phẩm",
+            "Thành phần",
+            "Hướng dẫn sử dụng",
+            "Đánh giá",
+            "Hỏi đáp",
+            "Thông tin sản phẩm",
+            "Thành phần",
+            "Hướng dẫn sử dụng",
+            "Đánh giá",
+            "Hỏi đáp",
+            "Thông tin sản phẩm",
+            "Thành phần",
+            "Hướng dẫn sử dụng",
+            "Đánh giá",
+            "Hỏi đáp",
+            "Thông tin sản phẩm",
+            "Thành phần",
+            "Hướng dẫn sử dụng",
+            "Đánh giá",
+            "Hỏi đáp",
+            "Thông tin sản phẩm",
+            "Thành phần",
+            "Hướng dẫn sử dụng",
+            "Đánh giá",
+            "Hỏi đáp"
+          ]
+        },
+        {
+          "id": "1242:8173",
+          "name": "Điều hướng phụ_Tất cả",
+          "type": "COMPONENT",
+          "texts": [
+            "Tất cả sản phẩm",
+            "Tất cả sản phẩm",
+            "Vệ sinh nhà cửa",
+            "Vệ sinh nhà bếp",
+            "Vệ sinh hằng ngày"
+          ]
+        },
+        {
+          "id": "1250:3020",
+          "name": "Điều hướng phụ_Nhà bếp",
+          "type": "COMPONENT",
+          "texts": [
+            "Vệ sinh nhà bếp",
+            "Tất cả sản phẩm",
+            "Vệ sinh nhà cửa",
+            "Vệ sinh hằng ngày"
+          ]
+        },
+        {
+          "id": "1250:1822",
+          "name": "Điều hướng phụ_Nhà cửa",
+          "type": "COMPONENT",
+          "texts": [
+            "Vệ sinh nhà cửa",
+            "Tất cả sản phẩm",
+            "Vệ sinh nhà bếp",
+            "Vệ sinh hằng ngày"
+          ]
+        },
+        {
+          "id": "1254:3041",
+          "name": "Điều hướng phụ_Hằng ngày",
+          "type": "COMPONENT",
+          "texts": [
+            "Vệ sinh hằng ngày",
+            "Tất cả sản phẩm",
+            "Vệ sinh nhà cửa",
+            "Vệ sinh nhà bếp"
+          ]
+        }
+      ],
+      "navigationLinks": [
+        {
+          "fromFrame": "SẢN PHẨM",
+          "label": "DEAL HOT",
+          "trigger": "ON_CLICK",
+          "action": "SCROLL_TO",
+          "destId": "86:460",
+          "destName": null,
+          "url": null
+        },
+        {
+          "fromFrame": "SẢN PHẨM",
+          "label": "TẤT CẢ SẢN PHẨM",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "112:1851",
+          "destName": "TẤT CẢ SẢN PHẨM",
+          "url": null
+        },
+        {
+          "fromFrame": "SẢN PHẨM",
+          "label": "VỆ SINH NHÀ BẾP",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "611:2220",
+          "destName": "VỆ SINH NHÀ BẾP",
+          "url": null
+        },
+        {
+          "fromFrame": "SẢN PHẨM",
+          "label": "VỆ SINH HÀNG NGÀY",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "1046:2953",
+          "destName": "VỆ SINH HÀNG NGÀY",
+          "url": null
+        },
+        {
+          "fromFrame": "SẢN PHẨM",
+          "label": "VỆ SINH NHÀ CỬA",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "112:2051",
+          "destName": "VỆ SINH NHÀ CỬA",
+          "url": null
+        },
+        {
+          "fromFrame": "SẢN PHẨM",
+          "label": "TẤT CẢ SẢN PHẨM",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "112:1851",
+          "destName": "TẤT CẢ SẢN PHẨM",
+          "url": null
+        },
+        {
+          "fromFrame": "Bộ lọc sản phẩm · Overlay",
+          "label": "×",
+          "trigger": "ON_CLICK",
+          "action": "CLOSE",
+          "destId": null,
+          "destName": null,
+          "url": null
+        },
+        {
+          "fromFrame": "Bộ lọc sản phẩm · Overlay",
+          "label": "Lau sàn & bề mặt",
+          "trigger": "ON_CLICK",
+          "action": "SWAP",
+          "destId": "983:1384",
+          "destName": "Bộ lọc · FNC-01",
+          "url": null
+        },
+        {
+          "fromFrame": "Bộ lọc sản phẩm · Overlay",
+          "label": "Vệ sinh nhà tắm",
+          "trigger": "ON_CLICK",
+          "action": "SWAP",
+          "destId": "983:1591",
+          "destName": "Bộ lọc · FNC-02",
+          "url": null
+        },
+        {
+          "fromFrame": "Bộ lọc sản phẩm · Overlay",
+          "label": "Rửa chén thủ công",
+          "trigger": "ON_CLICK",
+          "action": "SWAP",
+          "destId": "983:1770",
+          "destName": "Bộ lọc · FNC-03",
+          "url": null
+        },
+        {
+          "fromFrame": "Bộ lọc sản phẩm · Overlay",
+          "label": "Dùng cho máy rửa chén",
+          "trigger": "ON_CLICK",
+          "action": "SWAP",
+          "destId": "983:1953",
+          "destName": "Bộ lọc · FNC-04",
+          "url": null
+        },
+        {
+          "fromFrame": "Bộ lọc sản phẩm · Overlay",
+          "label": "Rửa thực phẩm",
+          "trigger": "ON_CLICK",
+          "action": "SWAP",
+          "destId": "983:2160",
+          "destName": "Bộ lọc · FNC-05",
+          "url": null
+        },
+        {
+          "fromFrame": "Bộ lọc sản phẩm · Overlay",
+          "label": "Giặt giũ",
+          "trigger": "ON_CLICK",
+          "action": "SWAP",
+          "destId": "983:2339",
+          "destName": "Bộ lọc · FNC-06",
+          "url": null
+        },
+        {
+          "fromFrame": "Bộ lọc sản phẩm · Overlay",
+          "label": "Vệ sinh cá nhân",
+          "trigger": "ON_CLICK",
+          "action": "SWAP",
+          "destId": "983:2542",
+          "destName": "Bộ lọc · FNC-07",
+          "url": null
+        },
+        {
+          "fromFrame": "Bộ lọc sản phẩm · Overlay",
+          "label": "Dưới 50.000đ",
+          "trigger": "ON_CLICK",
+          "action": "SWAP",
+          "destId": "983:2733",
+          "destName": "Bộ lọc · PRC-01",
+          "url": null
+        },
+        {
+          "fromFrame": "Bộ lọc sản phẩm · Overlay",
+          "label": "50.000đ – dưới 100.000đ",
+          "trigger": "ON_CLICK",
+          "action": "SWAP",
+          "destId": "983:2993",
+          "destName": "Bộ lọc · PRC-02",
+          "url": null
+        },
+        {
+          "fromFrame": "Bộ lọc sản phẩm · Overlay",
+          "label": "100.000đ – dưới 150.000đ",
+          "trigger": "ON_CLICK",
+          "action": "SWAP",
+          "destId": "983:3184",
+          "destName": "Bộ lọc · PRC-03",
+          "url": null
+        },
+        {
+          "fromFrame": "Bộ lọc sản phẩm · Overlay",
+          "label": "Từ 150.000đ trở lên",
+          "trigger": "ON_CLICK",
+          "action": "SWAP",
+          "destId": "983:3390",
+          "destName": "Bộ lọc · PRC-04",
+          "url": null
+        },
+        {
+          "fromFrame": "Bộ lọc sản phẩm · Overlay",
+          "label": "Xóa tất cả",
+          "trigger": "ON_CLICK",
+          "action": "CLOSE",
+          "destId": null,
+          "destName": null,
+          "url": null
+        },
+        {
+          "fromFrame": "Bộ lọc sản phẩm · Overlay",
+          "label": "Áp dụng bộ lọc",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "112:1851",
+          "destName": "TẤT CẢ SẢN PHẨM",
+          "url": null
+        },
+        {
+          "fromFrame": "Bộ lọc · FNC-01",
+          "label": "×",
+          "trigger": "ON_CLICK",
+          "action": "CLOSE",
+          "destId": null,
+          "destName": null,
+          "url": null
+        },
+        {
+          "fromFrame": "Bộ lọc · FNC-01",
+          "label": "✓",
+          "trigger": "ON_CLICK",
+          "action": "SWAP",
+          "destId": "983:1299",
+          "destName": "Bộ lọc sản phẩm · Overlay",
+          "url": null
+        },
+        {
+          "fromFrame": "Bộ lọc · FNC-01",
+          "label": "Vệ sinh nhà tắm",
+          "trigger": "ON_CLICK",
+          "action": "SWAP",
+          "destId": "983:1591",
+          "destName": "Bộ lọc · FNC-02",
+          "url": null
+        },
+        {
+          "fromFrame": "Bộ lọc · FNC-01",
+          "label": "Rửa chén thủ công",
+          "trigger": "ON_CLICK",
+          "action": "SWAP",
+          "destId": "983:1770",
+          "destName": "Bộ lọc · FNC-03",
+          "url": null
+        },
+        {
+          "fromFrame": "Bộ lọc · FNC-01",
+          "label": "Dùng cho máy rửa chén",
+          "trigger": "ON_CLICK",
+          "action": "SWAP",
+          "destId": "983:1953",
+          "destName": "Bộ lọc · FNC-04",
+          "url": null
+        },
+        {
+          "fromFrame": "Bộ lọc · FNC-01",
+          "label": "Rửa thực phẩm",
+          "trigger": "ON_CLICK",
+          "action": "SWAP",
+          "destId": "983:2160",
+          "destName": "Bộ lọc · FNC-05",
+          "url": null
+        },
+        {
+          "fromFrame": "Bộ lọc · FNC-01",
+          "label": "Giặt giũ",
+          "trigger": "ON_CLICK",
+          "action": "SWAP",
+          "destId": "983:2339",
+          "destName": "Bộ lọc · FNC-06",
+          "url": null
+        },
+        {
+          "fromFrame": "Bộ lọc · FNC-01",
+          "label": "Vệ sinh cá nhân",
+          "trigger": "ON_CLICK",
+          "action": "SWAP",
+          "destId": "983:2542",
+          "destName": "Bộ lọc · FNC-07",
+          "url": null
+        },
+        {
+          "fromFrame": "Bộ lọc · FNC-01",
+          "label": "Dưới 50.000đ",
+          "trigger": "ON_CLICK",
+          "action": "SWAP",
+          "destId": "983:2733",
+          "destName": "Bộ lọc · PRC-01",
+          "url": null
+        },
+        {
+          "fromFrame": "Bộ lọc · FNC-01",
+          "label": "50.000đ – dưới 100.000đ",
+          "trigger": "ON_CLICK",
+          "action": "SWAP",
+          "destId": "983:2993",
+          "destName": "Bộ lọc · PRC-02",
+          "url": null
+        },
+        {
+          "fromFrame": "Bộ lọc · FNC-01",
+          "label": "100.000đ – dưới 150.000đ",
+          "trigger": "ON_CLICK",
+          "action": "SWAP",
+          "destId": "983:3184",
+          "destName": "Bộ lọc · PRC-03",
+          "url": null
+        },
+        {
+          "fromFrame": "Bộ lọc · FNC-01",
+          "label": "Từ 150.000đ trở lên",
+          "trigger": "ON_CLICK",
+          "action": "SWAP",
+          "destId": "983:3390",
+          "destName": "Bộ lọc · PRC-04",
+          "url": null
+        },
+        {
+          "fromFrame": "Bộ lọc · FNC-01",
+          "label": "Xóa tất cả",
+          "trigger": "ON_CLICK",
+          "action": "SWAP",
+          "destId": "983:1299",
+          "destName": "Bộ lọc sản phẩm · Overlay",
+          "url": null
+        },
+        {
+          "fromFrame": "Bộ lọc · FNC-01",
+          "label": "Áp dụng bộ lọc",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "983:1464",
+          "destName": "Kết quả · Lau sàn & bề mặt",
+          "url": null
+        },
+        {
+          "fromFrame": "Kết quả · Lau sàn & bề mặt",
+          "label": "Lau sàn & bề mặt ×",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "112:1851",
+          "destName": "TẤT CẢ SẢN PHẨM",
+          "url": null
+        },
+        {
+          "fromFrame": "Kết quả · Lau sàn & bề mặt",
+          "label": "Bộ lọc",
+          "trigger": "ON_CLICK",
+          "action": "OVERLAY",
+          "destId": "983:1384",
+          "destName": "Bộ lọc · FNC-01",
+          "url": null
+        },
+        {
+          "fromFrame": "Kết quả · Lau sàn & bề mặt",
+          "label": "Best seller",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "769:1621",
+          "destName": "Lau đa năng Fuwa3e",
+          "url": null
+        },
+        {
+          "fromFrame": "Kết quả · Lau sàn & bề mặt",
+          "label": "Xem thông tin",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "769:1621",
+          "destName": "Lau đa năng Fuwa3e",
+          "url": null
+        },
+        {
+          "fromFrame": "Kết quả · Lau sàn & bề mặt",
+          "label": "Rectangle 21",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "121:2314",
+          "destName": "Nước lau sàn Fuwa3e",
+          "url": null
+        },
+        {
+          "fromFrame": "Kết quả · Lau sàn & bề mặt",
+          "label": "Xem thông tin",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "121:2314",
+          "destName": "Nước lau sàn Fuwa3e",
+          "url": null
+        },
+        {
+          "fromFrame": "Kết quả · Lau sàn & bề mặt",
+          "label": "Xem thông tin",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "121:2314",
+          "destName": "Nước lau sàn Fuwa3e",
+          "url": null
+        },
+        {
+          "fromFrame": "Kết quả · Lau sàn & bề mặt",
+          "label": "NƯỚC LAU BÀN THỜ",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "769:1815",
+          "destName": "Nước lau bàn thờ Fuwa3e",
+          "url": null
+        },
+        {
+          "fromFrame": "Kết quả · Lau sàn & bề mặt",
+          "label": "Xem thông tin",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "769:1815",
+          "destName": "Nước lau bàn thờ Fuwa3e",
+          "url": null
+        },
+        {
+          "fromFrame": "Kết quả · Lau sàn & bề mặt",
+          "label": "Vệ sinh nhà cửa",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "112:2051",
+          "destName": "VỆ SINH NHÀ CỬA",
+          "url": null
+        },
+        {
+          "fromFrame": "Kết quả · Lau sàn & bề mặt",
+          "label": "Vệ sinh nhà bếp",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "611:2220",
+          "destName": "VỆ SINH NHÀ BẾP",
+          "url": null
+        },
+        {
+          "fromFrame": "Kết quả · Lau sàn & bề mặt",
+          "label": "Vệ sinh hằng ngày",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "1046:2953",
+          "destName": "VỆ SINH HÀNG NGÀY",
+          "url": null
+        },
+        {
+          "fromFrame": "Bộ lọc · FNC-02",
+          "label": "×",
+          "trigger": "ON_CLICK",
+          "action": "CLOSE",
+          "destId": null,
+          "destName": null,
+          "url": null
+        },
+        {
+          "fromFrame": "Bộ lọc · FNC-02",
+          "label": "Lau sàn & bề mặt",
+          "trigger": "ON_CLICK",
+          "action": "SWAP",
+          "destId": "983:1384",
+          "destName": "Bộ lọc · FNC-01",
+          "url": null
+        },
+        {
+          "fromFrame": "Bộ lọc · FNC-02",
+          "label": "✓",
+          "trigger": "ON_CLICK",
+          "action": "SWAP",
+          "destId": "983:1299",
+          "destName": "Bộ lọc sản phẩm · Overlay",
+          "url": null
+        },
+        {
+          "fromFrame": "Bộ lọc · FNC-02",
+          "label": "Rửa chén thủ công",
+          "trigger": "ON_CLICK",
+          "action": "SWAP",
+          "destId": "983:1770",
+          "destName": "Bộ lọc · FNC-03",
+          "url": null
+        },
+        {
+          "fromFrame": "Bộ lọc · FNC-02",
+          "label": "Dùng cho máy rửa chén",
+          "trigger": "ON_CLICK",
+          "action": "SWAP",
+          "destId": "983:1953",
+          "destName": "Bộ lọc · FNC-04",
+          "url": null
+        },
+        {
+          "fromFrame": "Bộ lọc · FNC-02",
+          "label": "Rửa thực phẩm",
+          "trigger": "ON_CLICK",
+          "action": "SWAP",
+          "destId": "983:2160",
+          "destName": "Bộ lọc · FNC-05",
+          "url": null
+        },
+        {
+          "fromFrame": "Bộ lọc · FNC-02",
+          "label": "Giặt giũ",
+          "trigger": "ON_CLICK",
+          "action": "SWAP",
+          "destId": "983:2339",
+          "destName": "Bộ lọc · FNC-06",
+          "url": null
+        },
+        {
+          "fromFrame": "Bộ lọc · FNC-02",
+          "label": "Vệ sinh cá nhân",
+          "trigger": "ON_CLICK",
+          "action": "SWAP",
+          "destId": "983:2542",
+          "destName": "Bộ lọc · FNC-07",
+          "url": null
+        },
+        {
+          "fromFrame": "Bộ lọc · FNC-02",
+          "label": "Dưới 50.000đ",
+          "trigger": "ON_CLICK",
+          "action": "SWAP",
+          "destId": "983:2733",
+          "destName": "Bộ lọc · PRC-01",
+          "url": null
+        },
+        {
+          "fromFrame": "Bộ lọc · FNC-02",
+          "label": "50.000đ – dưới 100.000đ",
+          "trigger": "ON_CLICK",
+          "action": "SWAP",
+          "destId": "983:2993",
+          "destName": "Bộ lọc · PRC-02",
+          "url": null
+        },
+        {
+          "fromFrame": "Bộ lọc · FNC-02",
+          "label": "100.000đ – dưới 150.000đ",
+          "trigger": "ON_CLICK",
+          "action": "SWAP",
+          "destId": "983:3184",
+          "destName": "Bộ lọc · PRC-03",
+          "url": null
+        },
+        {
+          "fromFrame": "Bộ lọc · FNC-02",
+          "label": "Từ 150.000đ trở lên",
+          "trigger": "ON_CLICK",
+          "action": "SWAP",
+          "destId": "983:3390",
+          "destName": "Bộ lọc · PRC-04",
+          "url": null
+        },
+        {
+          "fromFrame": "Bộ lọc · FNC-02",
+          "label": "Xóa tất cả",
+          "trigger": "ON_CLICK",
+          "action": "SWAP",
+          "destId": "983:1299",
+          "destName": "Bộ lọc sản phẩm · Overlay",
+          "url": null
+        },
+        {
+          "fromFrame": "Bộ lọc · FNC-02",
+          "label": "Áp dụng bộ lọc",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "983:1671",
+          "destName": "Kết quả · Vệ sinh nhà tắm",
+          "url": null
+        },
+        {
+          "fromFrame": "Kết quả · Vệ sinh nhà tắm",
+          "label": "Vệ sinh nhà tắm ×",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "112:1851",
+          "destName": "TẤT CẢ SẢN PHẨM",
+          "url": null
+        },
+        {
+          "fromFrame": "Kết quả · Vệ sinh nhà tắm",
+          "label": "Bộ lọc",
+          "trigger": "ON_CLICK",
+          "action": "OVERLAY",
+          "destId": "983:1591",
+          "destName": "Bộ lọc · FNC-02",
+          "url": null
+        },
+        {
+          "fromFrame": "Kết quả · Vệ sinh nhà tắm",
+          "label": "VỆ SINH NHÀ TẮM VÀ TOILET",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "769:2009",
+          "destName": "Vệ sinh nhà tắm và toilet Fuwa3e",
+          "url": null
+        },
+        {
+          "fromFrame": "Kết quả · Vệ sinh nhà tắm",
+          "label": "Xem thông tin",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "769:2009",
+          "destName": "Vệ sinh nhà tắm và toilet Fuwa3e",
+          "url": null
+        },
+        {
+          "fromFrame": "Kết quả · Vệ sinh nhà tắm",
+          "label": "Vệ sinh nhà cửa",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "112:2051",
+          "destName": "VỆ SINH NHÀ CỬA",
+          "url": null
+        },
+        {
+          "fromFrame": "Kết quả · Vệ sinh nhà tắm",
+          "label": "Vệ sinh nhà bếp",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "611:2220",
+          "destName": "VỆ SINH NHÀ BẾP",
+          "url": null
+        },
+        {
+          "fromFrame": "Kết quả · Vệ sinh nhà tắm",
+          "label": "Vệ sinh hằng ngày",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "1046:2953",
+          "destName": "VỆ SINH HÀNG NGÀY",
+          "url": null
+        },
+        {
+          "fromFrame": "Bộ lọc · FNC-03",
+          "label": "×",
+          "trigger": "ON_CLICK",
+          "action": "CLOSE",
+          "destId": null,
+          "destName": null,
+          "url": null
+        },
+        {
+          "fromFrame": "Bộ lọc · FNC-03",
+          "label": "Lau sàn & bề mặt",
+          "trigger": "ON_CLICK",
+          "action": "SWAP",
+          "destId": "983:1384",
+          "destName": "Bộ lọc · FNC-01",
+          "url": null
+        },
+        {
+          "fromFrame": "Bộ lọc · FNC-03",
+          "label": "Vệ sinh nhà tắm",
+          "trigger": "ON_CLICK",
+          "action": "SWAP",
+          "destId": "983:1591",
+          "destName": "Bộ lọc · FNC-02",
+          "url": null
+        },
+        {
+          "fromFrame": "Bộ lọc · FNC-03",
+          "label": "✓",
+          "trigger": "ON_CLICK",
+          "action": "SWAP",
+          "destId": "983:1299",
+          "destName": "Bộ lọc sản phẩm · Overlay",
+          "url": null
+        },
+        {
+          "fromFrame": "Bộ lọc · FNC-03",
+          "label": "Dùng cho máy rửa chén",
+          "trigger": "ON_CLICK",
+          "action": "SWAP",
+          "destId": "983:1953",
+          "destName": "Bộ lọc · FNC-04",
+          "url": null
+        },
+        {
+          "fromFrame": "Bộ lọc · FNC-03",
+          "label": "Rửa thực phẩm",
+          "trigger": "ON_CLICK",
+          "action": "SWAP",
+          "destId": "983:2160",
+          "destName": "Bộ lọc · FNC-05",
+          "url": null
+        },
+        {
+          "fromFrame": "Bộ lọc · FNC-03",
+          "label": "Giặt giũ",
+          "trigger": "ON_CLICK",
+          "action": "SWAP",
+          "destId": "983:2339",
+          "destName": "Bộ lọc · FNC-06",
+          "url": null
+        },
+        {
+          "fromFrame": "Bộ lọc · FNC-03",
+          "label": "Vệ sinh cá nhân",
+          "trigger": "ON_CLICK",
+          "action": "SWAP",
+          "destId": "983:2542",
+          "destName": "Bộ lọc · FNC-07",
+          "url": null
+        },
+        {
+          "fromFrame": "Bộ lọc · FNC-03",
+          "label": "Dưới 50.000đ",
+          "trigger": "ON_CLICK",
+          "action": "SWAP",
+          "destId": "983:2733",
+          "destName": "Bộ lọc · PRC-01",
+          "url": null
+        },
+        {
+          "fromFrame": "Bộ lọc · FNC-03",
+          "label": "50.000đ – dưới 100.000đ",
+          "trigger": "ON_CLICK",
+          "action": "SWAP",
+          "destId": "983:2993",
+          "destName": "Bộ lọc · PRC-02",
+          "url": null
+        },
+        {
+          "fromFrame": "Bộ lọc · FNC-03",
+          "label": "100.000đ – dưới 150.000đ",
+          "trigger": "ON_CLICK",
+          "action": "SWAP",
+          "destId": "983:3184",
+          "destName": "Bộ lọc · PRC-03",
+          "url": null
+        },
+        {
+          "fromFrame": "Bộ lọc · FNC-03",
+          "label": "Từ 150.000đ trở lên",
+          "trigger": "ON_CLICK",
+          "action": "SWAP",
+          "destId": "983:3390",
+          "destName": "Bộ lọc · PRC-04",
+          "url": null
+        },
+        {
+          "fromFrame": "Bộ lọc · FNC-03",
+          "label": "Xóa tất cả",
+          "trigger": "ON_CLICK",
+          "action": "SWAP",
+          "destId": "983:1299",
+          "destName": "Bộ lọc sản phẩm · Overlay",
+          "url": null
+        },
+        {
+          "fromFrame": "Bộ lọc · FNC-03",
+          "label": "Áp dụng bộ lọc",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "983:1850",
+          "destName": "Kết quả · Rửa chén thủ công",
+          "url": null
+        },
+        {
+          "fromFrame": "Kết quả · Rửa chén thủ công",
+          "label": "Rửa chén thủ công ×",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "112:1851",
+          "destName": "TẤT CẢ SẢN PHẨM",
+          "url": null
+        },
+        {
+          "fromFrame": "Kết quả · Rửa chén thủ công",
+          "label": "Bộ lọc",
+          "trigger": "ON_CLICK",
+          "action": "OVERLAY",
+          "destId": "983:1770",
+          "destName": "Bộ lọc · FNC-03",
+          "url": null
+        },
+        {
+          "fromFrame": "Kết quả · Rửa chén thủ công",
+          "label": "Rectangle",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "584:1053",
+          "destName": "Nước rửa chén Fuwa3e",
+          "url": null
+        },
+        {
+          "fromFrame": "Kết quả · Rửa chén thủ công",
+          "label": "Xem thông tin",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "584:1053",
+          "destName": "Nước rửa chén Fuwa3e",
+          "url": null
+        },
+        {
+          "fromFrame": "Kết quả · Rửa chén thủ công",
+          "label": "Vệ sinh nhà cửa",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "112:2051",
+          "destName": "VỆ SINH NHÀ CỬA",
+          "url": null
+        },
+        {
+          "fromFrame": "Kết quả · Rửa chén thủ công",
+          "label": "Vệ sinh nhà bếp",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "611:2220",
+          "destName": "VỆ SINH NHÀ BẾP",
+          "url": null
+        },
+        {
+          "fromFrame": "Kết quả · Rửa chén thủ công",
+          "label": "Vệ sinh hằng ngày",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "1046:2953",
+          "destName": "VỆ SINH HÀNG NGÀY",
+          "url": null
+        },
+        {
+          "fromFrame": "Bộ lọc · FNC-04",
+          "label": "×",
+          "trigger": "ON_CLICK",
+          "action": "CLOSE",
+          "destId": null,
+          "destName": null,
+          "url": null
+        },
+        {
+          "fromFrame": "Bộ lọc · FNC-04",
+          "label": "Lau sàn & bề mặt",
+          "trigger": "ON_CLICK",
+          "action": "SWAP",
+          "destId": "983:1384",
+          "destName": "Bộ lọc · FNC-01",
+          "url": null
+        },
+        {
+          "fromFrame": "Bộ lọc · FNC-04",
+          "label": "Vệ sinh nhà tắm",
+          "trigger": "ON_CLICK",
+          "action": "SWAP",
+          "destId": "983:1591",
+          "destName": "Bộ lọc · FNC-02",
+          "url": null
+        },
+        {
+          "fromFrame": "Bộ lọc · FNC-04",
+          "label": "Rửa chén thủ công",
+          "trigger": "ON_CLICK",
+          "action": "SWAP",
+          "destId": "983:1770",
+          "destName": "Bộ lọc · FNC-03",
+          "url": null
+        },
+        {
+          "fromFrame": "Bộ lọc · FNC-04",
+          "label": "✓",
+          "trigger": "ON_CLICK",
+          "action": "SWAP",
+          "destId": "983:1299",
+          "destName": "Bộ lọc sản phẩm · Overlay",
+          "url": null
+        },
+        {
+          "fromFrame": "Bộ lọc · FNC-04",
+          "label": "Rửa thực phẩm",
+          "trigger": "ON_CLICK",
+          "action": "SWAP",
+          "destId": "983:2160",
+          "destName": "Bộ lọc · FNC-05",
+          "url": null
+        },
+        {
+          "fromFrame": "Bộ lọc · FNC-04",
+          "label": "Giặt giũ",
+          "trigger": "ON_CLICK",
+          "action": "SWAP",
+          "destId": "983:2339",
+          "destName": "Bộ lọc · FNC-06",
+          "url": null
+        },
+        {
+          "fromFrame": "Bộ lọc · FNC-04",
+          "label": "Vệ sinh cá nhân",
+          "trigger": "ON_CLICK",
+          "action": "SWAP",
+          "destId": "983:2542",
+          "destName": "Bộ lọc · FNC-07",
+          "url": null
+        },
+        {
+          "fromFrame": "Bộ lọc · FNC-04",
+          "label": "Dưới 50.000đ",
+          "trigger": "ON_CLICK",
+          "action": "SWAP",
+          "destId": "983:2733",
+          "destName": "Bộ lọc · PRC-01",
+          "url": null
+        },
+        {
+          "fromFrame": "Bộ lọc · FNC-04",
+          "label": "50.000đ – dưới 100.000đ",
+          "trigger": "ON_CLICK",
+          "action": "SWAP",
+          "destId": "983:2993",
+          "destName": "Bộ lọc · PRC-02",
+          "url": null
+        },
+        {
+          "fromFrame": "Bộ lọc · FNC-04",
+          "label": "100.000đ – dưới 150.000đ",
+          "trigger": "ON_CLICK",
+          "action": "SWAP",
+          "destId": "983:3184",
+          "destName": "Bộ lọc · PRC-03",
+          "url": null
+        },
+        {
+          "fromFrame": "Bộ lọc · FNC-04",
+          "label": "Từ 150.000đ trở lên",
+          "trigger": "ON_CLICK",
+          "action": "SWAP",
+          "destId": "983:3390",
+          "destName": "Bộ lọc · PRC-04",
+          "url": null
+        },
+        {
+          "fromFrame": "Bộ lọc · FNC-04",
+          "label": "Xóa tất cả",
+          "trigger": "ON_CLICK",
+          "action": "SWAP",
+          "destId": "983:1299",
+          "destName": "Bộ lọc sản phẩm · Overlay",
+          "url": null
+        },
+        {
+          "fromFrame": "Bộ lọc · FNC-04",
+          "label": "Áp dụng bộ lọc",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "983:2033",
+          "destName": "Kết quả · Dùng cho máy rửa chén",
+          "url": null
+        },
+        {
+          "fromFrame": "Kết quả · Dùng cho máy rửa chén",
+          "label": "Dùng cho máy rửa chén ×",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "112:1851",
+          "destName": "TẤT CẢ SẢN PHẨM",
+          "url": null
+        },
+        {
+          "fromFrame": "Kết quả · Dùng cho máy rửa chén",
+          "label": "Bộ lọc",
+          "trigger": "ON_CLICK",
+          "action": "OVERLAY",
+          "destId": "983:1953",
+          "destName": "Bộ lọc · FNC-04",
+          "url": null
+        },
+        {
+          "fromFrame": "Kết quả · Dùng cho máy rửa chén",
+          "label": "GEL RỬA CHÉN CHO MÁY",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "611:1273",
+          "destName": "Gel rửa chén cho máy Fuwa3e",
+          "url": null
+        },
+        {
+          "fromFrame": "Kết quả · Dùng cho máy rửa chén",
+          "label": "Xem thông tin",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "611:1273",
+          "destName": "Gel rửa chén cho máy Fuwa3e",
+          "url": null
+        },
+        {
+          "fromFrame": "Kết quả · Dùng cho máy rửa chén",
+          "label": "MUỐI RỬA CHÉN CHO MÁY",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "611:1485",
+          "destName": "Muối rửa chén cho máy Fuwa3e",
+          "url": null
+        },
+        {
+          "fromFrame": "Kết quả · Dùng cho máy rửa chén",
+          "label": "Xem thông tin",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "611:1485",
+          "destName": "Muối rửa chén cho máy Fuwa3e",
+          "url": null
+        },
+        {
+          "fromFrame": "Kết quả · Dùng cho máy rửa chén",
+          "label": "NƯỚC HỖ TRỢ XẢ VÀ LÀM BÓNG",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "611:1706",
+          "destName": "Nước hỗ trợ xả và làm bóng",
+          "url": null
+        },
+        {
+          "fromFrame": "Kết quả · Dùng cho máy rửa chén",
+          "label": "Xem thông tin",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "611:1706",
+          "destName": "Nước hỗ trợ xả và làm bóng",
+          "url": null
+        },
+        {
+          "fromFrame": "Kết quả · Dùng cho máy rửa chén",
+          "label": "Vệ sinh nhà cửa",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "112:2051",
+          "destName": "VỆ SINH NHÀ CỬA",
+          "url": null
+        },
+        {
+          "fromFrame": "Kết quả · Dùng cho máy rửa chén",
+          "label": "Vệ sinh nhà bếp",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "611:2220",
+          "destName": "VỆ SINH NHÀ BẾP",
+          "url": null
+        },
+        {
+          "fromFrame": "Kết quả · Dùng cho máy rửa chén",
+          "label": "Vệ sinh hằng ngày",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "1046:2953",
+          "destName": "VỆ SINH HÀNG NGÀY",
+          "url": null
+        },
+        {
+          "fromFrame": "Bộ lọc · FNC-05",
+          "label": "×",
+          "trigger": "ON_CLICK",
+          "action": "CLOSE",
+          "destId": null,
+          "destName": null,
+          "url": null
+        },
+        {
+          "fromFrame": "Bộ lọc · FNC-05",
+          "label": "Lau sàn & bề mặt",
+          "trigger": "ON_CLICK",
+          "action": "SWAP",
+          "destId": "983:1384",
+          "destName": "Bộ lọc · FNC-01",
+          "url": null
+        },
+        {
+          "fromFrame": "Bộ lọc · FNC-05",
+          "label": "Vệ sinh nhà tắm",
+          "trigger": "ON_CLICK",
+          "action": "SWAP",
+          "destId": "983:1591",
+          "destName": "Bộ lọc · FNC-02",
+          "url": null
+        },
+        {
+          "fromFrame": "Bộ lọc · FNC-05",
+          "label": "Rửa chén thủ công",
+          "trigger": "ON_CLICK",
+          "action": "SWAP",
+          "destId": "983:1770",
+          "destName": "Bộ lọc · FNC-03",
+          "url": null
+        },
+        {
+          "fromFrame": "Bộ lọc · FNC-05",
+          "label": "Dùng cho máy rửa chén",
+          "trigger": "ON_CLICK",
+          "action": "SWAP",
+          "destId": "983:1953",
+          "destName": "Bộ lọc · FNC-04",
+          "url": null
+        },
+        {
+          "fromFrame": "Bộ lọc · FNC-05",
+          "label": "✓",
+          "trigger": "ON_CLICK",
+          "action": "SWAP",
+          "destId": "983:1299",
+          "destName": "Bộ lọc sản phẩm · Overlay",
+          "url": null
+        },
+        {
+          "fromFrame": "Bộ lọc · FNC-05",
+          "label": "Giặt giũ",
+          "trigger": "ON_CLICK",
+          "action": "SWAP",
+          "destId": "983:2339",
+          "destName": "Bộ lọc · FNC-06",
+          "url": null
+        },
+        {
+          "fromFrame": "Bộ lọc · FNC-05",
+          "label": "Vệ sinh cá nhân",
+          "trigger": "ON_CLICK",
+          "action": "SWAP",
+          "destId": "983:2542",
+          "destName": "Bộ lọc · FNC-07",
+          "url": null
+        },
+        {
+          "fromFrame": "Bộ lọc · FNC-05",
+          "label": "Dưới 50.000đ",
+          "trigger": "ON_CLICK",
+          "action": "SWAP",
+          "destId": "983:2733",
+          "destName": "Bộ lọc · PRC-01",
+          "url": null
+        },
+        {
+          "fromFrame": "Bộ lọc · FNC-05",
+          "label": "50.000đ – dưới 100.000đ",
+          "trigger": "ON_CLICK",
+          "action": "SWAP",
+          "destId": "983:2993",
+          "destName": "Bộ lọc · PRC-02",
+          "url": null
+        },
+        {
+          "fromFrame": "Bộ lọc · FNC-05",
+          "label": "100.000đ – dưới 150.000đ",
+          "trigger": "ON_CLICK",
+          "action": "SWAP",
+          "destId": "983:3184",
+          "destName": "Bộ lọc · PRC-03",
+          "url": null
+        },
+        {
+          "fromFrame": "Bộ lọc · FNC-05",
+          "label": "Từ 150.000đ trở lên",
+          "trigger": "ON_CLICK",
+          "action": "SWAP",
+          "destId": "983:3390",
+          "destName": "Bộ lọc · PRC-04",
+          "url": null
+        },
+        {
+          "fromFrame": "Bộ lọc · FNC-05",
+          "label": "Xóa tất cả",
+          "trigger": "ON_CLICK",
+          "action": "SWAP",
+          "destId": "983:1299",
+          "destName": "Bộ lọc sản phẩm · Overlay",
+          "url": null
+        },
+        {
+          "fromFrame": "Bộ lọc · FNC-05",
+          "label": "Áp dụng bộ lọc",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "983:2240",
+          "destName": "Kết quả · Rửa thực phẩm",
+          "url": null
+        },
+        {
+          "fromFrame": "Kết quả · Rửa thực phẩm",
+          "label": "Rửa thực phẩm ×",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "112:1851",
+          "destName": "TẤT CẢ SẢN PHẨM",
+          "url": null
+        },
+        {
+          "fromFrame": "Kết quả · Rửa thực phẩm",
+          "label": "Bộ lọc",
+          "trigger": "ON_CLICK",
+          "action": "OVERLAY",
+          "destId": "983:2160",
+          "destName": "Bộ lọc · FNC-05",
+          "url": null
+        },
+        {
+          "fromFrame": "Kết quả · Rửa thực phẩm",
+          "label": "NƯỚC NGÂM RỬA THỰC PHẨM",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "611:2008",
+          "destName": "Nước ngâm rửa thực phẩm",
+          "url": null
+        },
+        {
+          "fromFrame": "Kết quả · Rửa thực phẩm",
+          "label": "Xem thông tin",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "611:2008",
+          "destName": "Nước ngâm rửa thực phẩm",
+          "url": null
+        },
+        {
+          "fromFrame": "Kết quả · Rửa thực phẩm",
+          "label": "Vệ sinh nhà cửa",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "112:2051",
+          "destName": "VỆ SINH NHÀ CỬA",
+          "url": null
+        },
+        {
+          "fromFrame": "Kết quả · Rửa thực phẩm",
+          "label": "Vệ sinh nhà bếp",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "611:2220",
+          "destName": "VỆ SINH NHÀ BẾP",
+          "url": null
+        },
+        {
+          "fromFrame": "Kết quả · Rửa thực phẩm",
+          "label": "Vệ sinh hằng ngày",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "1046:2953",
+          "destName": "VỆ SINH HÀNG NGÀY",
+          "url": null
+        },
+        {
+          "fromFrame": "Bộ lọc · FNC-06",
+          "label": "×",
+          "trigger": "ON_CLICK",
+          "action": "CLOSE",
+          "destId": null,
+          "destName": null,
+          "url": null
+        },
+        {
+          "fromFrame": "Bộ lọc · FNC-06",
+          "label": "Lau sàn & bề mặt",
+          "trigger": "ON_CLICK",
+          "action": "SWAP",
+          "destId": "983:1384",
+          "destName": "Bộ lọc · FNC-01",
+          "url": null
+        },
+        {
+          "fromFrame": "Bộ lọc · FNC-06",
+          "label": "Vệ sinh nhà tắm",
+          "trigger": "ON_CLICK",
+          "action": "SWAP",
+          "destId": "983:1591",
+          "destName": "Bộ lọc · FNC-02",
+          "url": null
+        },
+        {
+          "fromFrame": "Bộ lọc · FNC-06",
+          "label": "Rửa chén thủ công",
+          "trigger": "ON_CLICK",
+          "action": "SWAP",
+          "destId": "983:1770",
+          "destName": "Bộ lọc · FNC-03",
+          "url": null
+        },
+        {
+          "fromFrame": "Bộ lọc · FNC-06",
+          "label": "Dùng cho máy rửa chén",
+          "trigger": "ON_CLICK",
+          "action": "SWAP",
+          "destId": "983:1953",
+          "destName": "Bộ lọc · FNC-04",
+          "url": null
+        },
+        {
+          "fromFrame": "Bộ lọc · FNC-06",
+          "label": "Rửa thực phẩm",
+          "trigger": "ON_CLICK",
+          "action": "SWAP",
+          "destId": "983:2160",
+          "destName": "Bộ lọc · FNC-05",
+          "url": null
+        },
+        {
+          "fromFrame": "Bộ lọc · FNC-06",
+          "label": "✓",
+          "trigger": "ON_CLICK",
+          "action": "SWAP",
+          "destId": "983:1299",
+          "destName": "Bộ lọc sản phẩm · Overlay",
+          "url": null
+        },
+        {
+          "fromFrame": "Bộ lọc · FNC-06",
+          "label": "Vệ sinh cá nhân",
+          "trigger": "ON_CLICK",
+          "action": "SWAP",
+          "destId": "983:2542",
+          "destName": "Bộ lọc · FNC-07",
+          "url": null
+        },
+        {
+          "fromFrame": "Bộ lọc · FNC-06",
+          "label": "Dưới 50.000đ",
+          "trigger": "ON_CLICK",
+          "action": "SWAP",
+          "destId": "983:2733",
+          "destName": "Bộ lọc · PRC-01",
+          "url": null
+        },
+        {
+          "fromFrame": "Bộ lọc · FNC-06",
+          "label": "50.000đ – dưới 100.000đ",
+          "trigger": "ON_CLICK",
+          "action": "SWAP",
+          "destId": "983:2993",
+          "destName": "Bộ lọc · PRC-02",
+          "url": null
+        },
+        {
+          "fromFrame": "Bộ lọc · FNC-06",
+          "label": "100.000đ – dưới 150.000đ",
+          "trigger": "ON_CLICK",
+          "action": "SWAP",
+          "destId": "983:3184",
+          "destName": "Bộ lọc · PRC-03",
+          "url": null
+        },
+        {
+          "fromFrame": "Bộ lọc · FNC-06",
+          "label": "Từ 150.000đ trở lên",
+          "trigger": "ON_CLICK",
+          "action": "SWAP",
+          "destId": "983:3390",
+          "destName": "Bộ lọc · PRC-04",
+          "url": null
+        },
+        {
+          "fromFrame": "Bộ lọc · FNC-06",
+          "label": "Xóa tất cả",
+          "trigger": "ON_CLICK",
+          "action": "SWAP",
+          "destId": "983:1299",
+          "destName": "Bộ lọc sản phẩm · Overlay",
+          "url": null
+        }
+      ]
+    },
+    "page3": {
+      "pageId": "421:135991",
+      "pageName": "Bài viết",
+      "flows": [
+        {
+          "nodeId": "421:135992",
+          "name": "Flow 1"
+        }
+      ],
+      "totalReactionCount": 565,
+      "capturedReactionCount": 200,
+      "truncated": true,
+      "subNavs": [
+        {
+          "id": "1277:8470",
+          "name": "Điều hướng phụ_Tất cả",
+          "type": "COMPONENT",
+          "texts": [
+            "Tất cả bài viết",
+            "Cẩm nang sản phẩm tẩy rửa",
+            "Mẹo vặt vệ sinh nhà cửa",
+            "Tin tức - Sự kiện"
+          ]
+        },
+        {
+          "id": "1277:8471",
+          "name": "Điều hướng phụ_Tẩy rửa",
+          "type": "COMPONENT",
+          "texts": [
+            "Cẩm nang sản phẩm tẩy rửa",
+            "Mẹo vặt vệ sinh nhà cửa",
+            "Tin tức - Sự kiện",
+            "Tất cả bài viết"
+          ]
+        },
+        {
+          "id": "1277:8473",
+          "name": "Điều hướng phụ_Tin tức",
+          "type": "COMPONENT",
+          "texts": [
+            "Cẩm nang sản phẩm tẩy rửa",
+            "Mẹo vặt vệ sinh nhà cửa",
+            "Tất cả bài viết",
+            "Tin tức - Sự kiện"
+          ]
+        },
+        {
+          "id": "1277:8472",
+          "name": "Điều hướng phụ_Mẹo vặt",
+          "type": "COMPONENT",
+          "texts": [
+            "Cẩm nang sản phẩm tẩy rửa",
+            "Tin tức - Sự kiện",
+            "Tất cả bài viết",
+            "Mẹo vặt vệ sinh nhà cửa"
+          ]
+        }
+      ],
+      "navigationLinks": [
+        {
+          "fromFrame": "BÀI VIẾT",
+          "label": "Refill FUWA3E: Hành trình sống xanh với hơn 200 tr",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "1023:3289",
+          "destName": "TIN TỨC SỰ KIỆN BÀI 2",
+          "url": null
+        },
+        {
+          "fromFrame": "BÀI VIẾT",
+          "label": "Rectangle 3",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "1023:3289",
+          "destName": "TIN TỨC SỰ KIỆN BÀI 2",
+          "url": null
+        },
+        {
+          "fromFrame": "BÀI VIẾT",
+          "label": "Thành phần nước giặt xả: 2 bí mật nhãn hàng không ",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "1023:2759",
+          "destName": "MẸO GIẶT GIŨ BÀI 5",
+          "url": null
+        },
+        {
+          "fromFrame": "BÀI VIẾT",
+          "label": "Rectangle 3",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "1023:2759",
+          "destName": "MẸO GIẶT GIŨ BÀI 5",
+          "url": null
+        },
+        {
+          "fromFrame": "BÀI VIẾT",
+          "label": "Eco-Enzyme vỏ dứa FUWA3E: Hành trình tái sinh phụ ",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "1023:2952",
+          "destName": "TIN TỨC SỰ KIỆN BÀI 1",
+          "url": null
+        },
+        {
+          "fromFrame": "BÀI VIẾT",
+          "label": "Thumbnail",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "1023:2952",
+          "destName": "TIN TỨC SỰ KIỆN BÀI 1",
+          "url": null
+        },
+        {
+          "fromFrame": "BÀI VIẾT",
+          "label": "Tổng hợp toàn bộ bài viết từ cẩm nang, mẹo vặt đến",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "421:136456",
+          "destName": "TẤT CẢ BÀI VIẾT_01",
+          "url": null
+        },
+        {
+          "fromFrame": "BÀI VIẾT",
+          "label": "Tổng hợp toàn bộ bài viết từ cẩm nang, mẹo vặt đến",
+          "trigger": "ON_DRAG",
+          "action": "NAVIGATE",
+          "destId": "421:136456",
+          "destName": "TẤT CẢ BÀI VIẾT_01",
+          "url": null
+        },
+        {
+          "fromFrame": "BÀI VIẾT",
+          "label": "Cập nhật hoạt động, sự kiện và những câu chuyện mớ",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "826:1579",
+          "destName": "TIN TỨC SỰ KIỆN",
+          "url": null
+        },
+        {
+          "fromFrame": "BÀI VIẾT",
+          "label": "Chia sẻ các mẹo làm sạch tự nhiên, đơn giản và tiế",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "748:368",
+          "destName": "MẸO VẶT",
+          "url": null
+        },
+        {
+          "fromFrame": "BÀI VIẾT",
+          "label": "Hướng dẫn sử dụng, công dụng và lưu ý để phát huy ",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "477:2415",
+          "destName": "CẨM NANG",
+          "url": null
+        },
+        {
+          "fromFrame": "TẤT CẢ BÀI VIẾT_01",
+          "label": "2",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "1110:1157",
+          "destName": "TẤT CẢ BÀI VIẾT_02",
+          "url": null
+        },
+        {
+          "fromFrame": "TẤT CẢ BÀI VIẾT_01",
+          "label": "3",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "1110:1326",
+          "destName": "TẤT CẢ BÀI VIẾT_03",
+          "url": null
+        },
+        {
+          "fromFrame": "TẤT CẢ BÀI VIẾT_01",
+          "label": "4",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "1208:2432",
+          "destName": "TẤT CẢ BÀI VIẾT_04",
+          "url": null
+        },
+        {
+          "fromFrame": "TẤT CẢ BÀI VIẾT_01",
+          "label": "arrow.forward.to.line 1",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "1110:1157",
+          "destName": "TẤT CẢ BÀI VIẾT_02",
+          "url": null
+        },
+        {
+          "fromFrame": "TẤT CẢ BÀI VIẾT_01",
+          "label": "Cách đọc giá FUWA3E theo dung tích, combo và giải ",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "903:627",
+          "destName": "BÀI VIẾT CHI TIẾT ĐGAT 1",
+          "url": null
+        },
+        {
+          "fromFrame": "TẤT CẢ BÀI VIẾT_01",
+          "label": "FUWA3E khác gì? Cách nhận diện greenwashing bằng d",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "908:951",
+          "destName": "BÀI VIẾT CHI TIẾT ĐGAT 3",
+          "url": null
+        },
+        {
+          "fromFrame": "TẤT CẢ BÀI VIẾT_01",
+          "label": "Sản phẩm thân thiện môi trường FUWA3E Bio có gì đặ",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "907:791",
+          "destName": "BÀI VIẾT CHI TIẾT ĐGAT 2",
+          "url": null
+        },
+        {
+          "fromFrame": "TẤT CẢ BÀI VIẾT_01",
+          "label": "Da tay bị khô: Chọn nước rửa tay dưỡng ẩm cho da n",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "896:2369",
+          "destName": "BÀI VIẾT CHI TIẾT CNSP 4",
+          "url": null
+        },
+        {
+          "fromFrame": "TẤT CẢ BÀI VIẾT_01",
+          "label": "Da tay bị khô: Chọn nước rửa tay dưỡng ẩm cho da n",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "896:2369",
+          "destName": "BÀI VIẾT CHI TIẾT CNSP 4",
+          "url": null
+        },
+        {
+          "fromFrame": "TẤT CẢ BÀI VIẾT_01",
+          "label": "Cách làm Enzyme từ vỏ dứa và 5 công thức tẩy rửa t",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "897:2529",
+          "destName": "BÀI VIẾT CHI TIẾT CNSP 5",
+          "url": null
+        },
+        {
+          "fromFrame": "TẤT CẢ BÀI VIẾT_01",
+          "label": "Cách làm Enzyme từ vỏ dứa và 5 công thức tẩy rửa t",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "897:2529",
+          "destName": "BÀI VIẾT CHI TIẾT CNSP 5",
+          "url": null
+        },
+        {
+          "fromFrame": "TẤT CẢ BÀI VIẾT_01",
+          "label": "Phụ phẩm nông nghiệp và 4 cách dùng baking soda tẩ",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "901:467",
+          "destName": "BÀI VIẾT CHI TIẾT CNSP 6",
+          "url": null
+        },
+        {
+          "fromFrame": "TẤT CẢ BÀI VIẾT_01",
+          "label": "Phụ phẩm nông nghiệp và 4 cách dùng baking soda tẩ",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "901:467",
+          "destName": "BÀI VIẾT CHI TIẾT CNSP 6",
+          "url": null
+        },
+        {
+          "fromFrame": "TẤT CẢ BÀI VIẾT_01",
+          "label": "Cách đọc nhãn thành phần sản phẩm FUWA3E chuẩn xác",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "702:317",
+          "destName": "BÀI VIẾT CHI TIẾT CNSP 1",
+          "url": null
+        },
+        {
+          "fromFrame": "TẤT CẢ BÀI VIẾT_01",
+          "label": "Cách đọc nhãn thành phần sản phẩm FUWA3E chuẩn xác",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "702:317",
+          "destName": "BÀI VIẾT CHI TIẾT CNSP 1",
+          "url": null
+        },
+        {
+          "fromFrame": "TẤT CẢ BÀI VIẾT_01",
+          "label": "Cẩm nang sản phẩm tẩy rửa | 30/09/2026",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "856:1572",
+          "destName": "BÀI VIẾT CHI TIẾT CNSP 2",
+          "url": null
+        },
+        {
+          "fromFrame": "TẤT CẢ BÀI VIẾT_01",
+          "label": "Cơ chế làm sạch của xà phòng và nước rửa tay y tế ",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "866:2118",
+          "destName": "BÀI VIẾT CHI TIẾT CNSP 3",
+          "url": null
+        },
+        {
+          "fromFrame": "TẤT CẢ BÀI VIẾT_01",
+          "label": "Cẩm nang sản phẩm tẩy rửa",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "477:2415",
+          "destName": "CẨM NANG",
+          "url": null
+        },
+        {
+          "fromFrame": "TẤT CẢ BÀI VIẾT_01",
+          "label": "Mẹo vặt vệ sinh nhà cửa",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "748:368",
+          "destName": "MẸO VẶT",
+          "url": null
+        },
+        {
+          "fromFrame": "TẤT CẢ BÀI VIẾT_01",
+          "label": "Tin tức - Sự kiện",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "826:1579",
+          "destName": "TIN TỨC SỰ KIỆN",
+          "url": null
+        },
+        {
+          "fromFrame": "TẤT CẢ BÀI VIẾT_02",
+          "label": "1",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "421:136456",
+          "destName": "TẤT CẢ BÀI VIẾT_01",
+          "url": null
+        },
+        {
+          "fromFrame": "TẤT CẢ BÀI VIẾT_02",
+          "label": "3",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "1110:1326",
+          "destName": "TẤT CẢ BÀI VIẾT_03",
+          "url": null
+        },
+        {
+          "fromFrame": "TẤT CẢ BÀI VIẾT_02",
+          "label": "4",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "1208:2432",
+          "destName": "TẤT CẢ BÀI VIẾT_04",
+          "url": null
+        },
+        {
+          "fromFrame": "TẤT CẢ BÀI VIẾT_02",
+          "label": "arrow.forward.to.line 1",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "1208:2432",
+          "destName": "TẤT CẢ BÀI VIẾT_04",
+          "url": null
+        },
+        {
+          "fromFrame": "TẤT CẢ BÀI VIẾT_02",
+          "label": "arrow.forward.to.line 2",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "421:136456",
+          "destName": "TẤT CẢ BÀI VIẾT_01",
+          "url": null
+        },
+        {
+          "fromFrame": "TẤT CẢ BÀI VIẾT_02",
+          "label": "Cách dùng nước rửa rau củ và 3 nhóm giải pháp khử ",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "967:4131",
+          "destName": "MẸO VỆ SINH NHÀ CỬA - MVSNB 4",
+          "url": null
+        },
+        {
+          "fromFrame": "TẤT CẢ BÀI VIẾT_02",
+          "label": "Nước rửa rau củ enzyme: Cách ngâm rửa thực phẩm sạ",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "1003:4581",
+          "destName": "MẸO VỆ SINH NHÀ CỬA - MVSNB 5",
+          "url": null
+        },
+        {
+          "fromFrame": "TẤT CẢ BÀI VIẾT_02",
+          "label": "Nước rửa chén không mùi: Giải pháp dịu nhẹ cho da ",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "1003:4846",
+          "destName": "MẸO VỆ SINH NHÀ CỬA - MVSNB 6",
+          "url": null
+        },
+        {
+          "fromFrame": "TẤT CẢ BÀI VIẾT_02",
+          "label": "FUWA3E Home Care gồm những gì? Chọn theo chuẩn an ",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "915:1498",
+          "destName": "BÀI VIẾT CHI TIẾT ĐGAT 6",
+          "url": null
+        },
+        {
+          "fromFrame": "TẤT CẢ BÀI VIẾT_02",
+          "label": "FUWA3E có tốt không? Đọc giấy kiểm định chất lượng",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "908:1114",
+          "destName": "BÀI VIẾT CHI TIẾT ĐGAT 4",
+          "url": null
+        },
+        {
+          "fromFrame": "TẤT CẢ BÀI VIẾT_02",
+          "label": "Nước giặt FUWA3E: Đọc thành phần nước giặt theo nh",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "913:1313",
+          "destName": "BÀI VIẾT CHI TIẾT ĐGAT 5",
+          "url": null
+        },
+        {
+          "fromFrame": "TẤT CẢ BÀI VIẾT_02",
+          "label": "Cách dùng nước rửa rau củ và 3 nhóm giải pháp khử ",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "967:4131",
+          "destName": "MẸO VỆ SINH NHÀ CỬA - MVSNB 4",
+          "url": null
+        },
+        {
+          "fromFrame": "TẤT CẢ BÀI VIẾT_02",
+          "label": "Cách dùng nước rửa rau củ và 3 nhóm giải pháp khử ",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "967:4131",
+          "destName": "MẸO VỆ SINH NHÀ CỬA - MVSNB 4",
+          "url": null
+        },
+        {
+          "fromFrame": "TẤT CẢ BÀI VIẾT_02",
+          "label": "Nước rửa chén không mùi: Giải pháp dịu nhẹ cho da ",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "1003:4846",
+          "destName": "MẸO VỆ SINH NHÀ CỬA - MVSNB 6",
+          "url": null
+        },
+        {
+          "fromFrame": "TẤT CẢ BÀI VIẾT_02",
+          "label": "Nước rửa chén không mùi: Giải pháp dịu nhẹ cho da ",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "1003:4846",
+          "destName": "MẸO VỆ SINH NHÀ CỬA - MVSNB 6",
+          "url": null
+        },
+        {
+          "fromFrame": "TẤT CẢ BÀI VIẾT_02",
+          "label": "Nước rửa chén cho máy rửa chén: Chọn sao để sạch, ",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "928:549",
+          "destName": "MẸO VỆ SINH NHÀ CỬA - MVSNB 1 ",
+          "url": null
+        },
+        {
+          "fromFrame": "TẤT CẢ BÀI VIẾT_02",
+          "label": "Nước rửa chén cho máy rửa chén: Chọn sao để sạch, ",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "928:549",
+          "destName": "MẸO VỆ SINH NHÀ CỬA - MVSNB 1 ",
+          "url": null
+        },
+        {
+          "fromFrame": "TẤT CẢ BÀI VIẾT_02",
+          "label": "Gel rửa bát loại nào tốt? Cách chọn chuẩn cho khí ",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "957:3053",
+          "destName": "MẸO VỆ SINH NHÀ CỬA - MVSNB 2 ",
+          "url": null
+        },
+        {
+          "fromFrame": "TẤT CẢ BÀI VIẾT_02",
+          "label": "Gel rửa bát loại nào tốt? Cách chọn chuẩn cho khí ",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "957:3053",
+          "destName": "MẸO VỆ SINH NHÀ CỬA - MVSNB 2 ",
+          "url": null
+        },
+        {
+          "fromFrame": "TẤT CẢ BÀI VIẾT_02",
+          "label": "Nước rửa rau củ và mẹo khử mùi tanh cá nhanh tại b",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "967:3673",
+          "destName": "MẸO VỆ SINH NHÀ CỬA - MVSNB 3",
+          "url": null
+        },
+        {
+          "fromFrame": "TẤT CẢ BÀI VIẾT_02",
+          "label": "Nước rửa rau củ và mẹo khử mùi tanh cá nhanh tại b",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "967:3673",
+          "destName": "MẸO VỆ SINH NHÀ CỬA - MVSNB 3",
+          "url": null
+        },
+        {
+          "fromFrame": "TẤT CẢ BÀI VIẾT_02",
+          "label": "Cẩm nang sản phẩm tẩy rửa",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "477:2415",
+          "destName": "CẨM NANG",
+          "url": null
+        },
+        {
+          "fromFrame": "TẤT CẢ BÀI VIẾT_02",
+          "label": "Mẹo vặt vệ sinh nhà cửa",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "748:368",
+          "destName": "MẸO VẶT",
+          "url": null
+        },
+        {
+          "fromFrame": "TẤT CẢ BÀI VIẾT_02",
+          "label": "Tin tức - Sự kiện",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "826:1579",
+          "destName": "TIN TỨC SỰ KIỆN",
+          "url": null
+        },
+        {
+          "fromFrame": "TẤT CẢ BÀI VIẾT_03",
+          "label": "1",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "421:136456",
+          "destName": "TẤT CẢ BÀI VIẾT_01",
+          "url": null
+        },
+        {
+          "fromFrame": "TẤT CẢ BÀI VIẾT_03",
+          "label": "2",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "1110:1157",
+          "destName": "TẤT CẢ BÀI VIẾT_02",
+          "url": null
+        },
+        {
+          "fromFrame": "TẤT CẢ BÀI VIẾT_03",
+          "label": "4",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "1208:2432",
+          "destName": "TẤT CẢ BÀI VIẾT_04",
+          "url": null
+        },
+        {
+          "fromFrame": "TẤT CẢ BÀI VIẾT_03",
+          "label": "arrow.forward.to.line 1",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "1208:2432",
+          "destName": "TẤT CẢ BÀI VIẾT_04",
+          "url": null
+        },
+        {
+          "fromFrame": "TẤT CẢ BÀI VIẾT_03",
+          "label": "arrow.forward.to.line 2",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "1110:1157",
+          "destName": "TẤT CẢ BÀI VIẾT_02",
+          "url": null
+        },
+        {
+          "fromFrame": "TẤT CẢ BÀI VIẾT_03",
+          "label": "Thành phần nước lau sàn: Cách đọc nhãn để chọn loạ",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "968:1035",
+          "destName": "MẸO VỆ SINH NHÀ CỬA - MVSNC 1 ",
+          "url": null
+        },
+        {
+          "fromFrame": "TẤT CẢ BÀI VIẾT_03",
+          "label": "Nước lau sàn sinh học: Giải pháp làm sạch an toàn ",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "952:645",
+          "destName": "MẸO VỆ SINH NHÀ CỬA - MDDNC 2 ",
+          "url": null
+        },
+        {
+          "fromFrame": "TẤT CẢ BÀI VIẾT_03",
+          "label": "Nước lau sàn chanh sả: Cách chọn loại an toàn, hỗ ",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "1000:1317",
+          "destName": "MẸO VỆ SINH NHÀ CỬA - MVSNC 3 ",
+          "url": null
+        },
+        {
+          "fromFrame": "TẤT CẢ BÀI VIẾT_03",
+          "label": "Dung dịch vệ sinh nhà tắm: 5 sai lầm tẩy rửa cần t",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "967:4131",
+          "destName": "MẸO VỆ SINH NHÀ CỬA - MVSNB 4",
+          "url": null
+        },
+        {
+          "fromFrame": "TẤT CẢ BÀI VIẾT_03",
+          "label": "Dung dịch vệ sinh nhà tắm: 5 sai lầm tẩy rửa cần t",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "1000:1554",
+          "destName": "MẸO VỆ SINH NHÀ CỬA - MVSNC  4 ",
+          "url": null
+        },
+        {
+          "fromFrame": "TẤT CẢ BÀI VIẾT_03",
+          "label": "Nước lau sàn loại nào thơm? Top các loại nước lau ",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "1003:4581",
+          "destName": "MẸO VỆ SINH NHÀ CỬA - MVSNB 5",
+          "url": null
+        },
+        {
+          "fromFrame": "TẤT CẢ BÀI VIẾT_03",
+          "label": "Nước lau sàn loại nào thơm? Top các loại nước lau ",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "1000:1842",
+          "destName": "MẸO VỆ SINH NHÀ CỬA - MVSNC 5",
+          "url": null
+        },
+        {
+          "fromFrame": "TẤT CẢ BÀI VIẾT_03",
+          "label": "Nước lau sàn nào tốt? Top đại lý nước lau sàn uy t",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "1015:2164",
+          "destName": "MẸO VỆ SINH NHÀ CỬA - MVSNC 6",
+          "url": null
+        },
+        {
+          "fromFrame": "TẤT CẢ BÀI VIẾT_03",
+          "label": "Nước lau sàn nào tốt? Top đại lý nước lau sàn uy t",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "1015:2164",
+          "destName": "MẸO VỆ SINH NHÀ CỬA - MVSNC 6",
+          "url": null
+        },
+        {
+          "fromFrame": "TẤT CẢ BÀI VIẾT_03",
+          "label": "Cách dùng nước rửa rau củ và 3 nhóm giải pháp khử ",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "967:4131",
+          "destName": "MẸO VỆ SINH NHÀ CỬA - MVSNB 4",
+          "url": null
+        },
+        {
+          "fromFrame": "TẤT CẢ BÀI VIẾT_03",
+          "label": "Cách dùng nước rửa rau củ và 3 nhóm giải pháp khử ",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "967:4131",
+          "destName": "MẸO VỆ SINH NHÀ CỬA - MVSNB 4",
+          "url": null
+        },
+        {
+          "fromFrame": "TẤT CẢ BÀI VIẾT_03",
+          "label": "Nước rửa rau củ enzyme: Cách ngâm rửa thực phẩm sạ",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "1003:4581",
+          "destName": "MẸO VỆ SINH NHÀ CỬA - MVSNB 5",
+          "url": null
+        },
+        {
+          "fromFrame": "TẤT CẢ BÀI VIẾT_03",
+          "label": "Nước rửa chén không mùi: Giải pháp dịu nhẹ cho da ",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "1003:4846",
+          "destName": "MẸO VỆ SINH NHÀ CỬA - MVSNB 6",
+          "url": null
+        },
+        {
+          "fromFrame": "TẤT CẢ BÀI VIẾT_03",
+          "label": "Nước rửa chén không mùi: Giải pháp dịu nhẹ cho da ",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "1003:4846",
+          "destName": "MẸO VỆ SINH NHÀ CỬA - MVSNB 6",
+          "url": null
+        },
+        {
+          "fromFrame": "TẤT CẢ BÀI VIẾT_03",
+          "label": "Cẩm nang sản phẩm tẩy rửa",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "477:2415",
+          "destName": "CẨM NANG",
+          "url": null
+        },
+        {
+          "fromFrame": "TẤT CẢ BÀI VIẾT_03",
+          "label": "Mẹo vặt vệ sinh nhà cửa",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "748:368",
+          "destName": "MẸO VẶT",
+          "url": null
+        },
+        {
+          "fromFrame": "TẤT CẢ BÀI VIẾT_03",
+          "label": "Tin tức - Sự kiện",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "826:1579",
+          "destName": "TIN TỨC SỰ KIỆN",
+          "url": null
+        },
+        {
+          "fromFrame": "TẤT CẢ BÀI VIẾT_04",
+          "label": "1",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "421:136456",
+          "destName": "TẤT CẢ BÀI VIẾT_01",
+          "url": null
+        },
+        {
+          "fromFrame": "TẤT CẢ BÀI VIẾT_04",
+          "label": "2",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "1110:1157",
+          "destName": "TẤT CẢ BÀI VIẾT_02",
+          "url": null
+        },
+        {
+          "fromFrame": "TẤT CẢ BÀI VIẾT_04",
+          "label": "3",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "1110:1326",
+          "destName": "TẤT CẢ BÀI VIẾT_03",
+          "url": null
+        },
+        {
+          "fromFrame": "TẤT CẢ BÀI VIẾT_04",
+          "label": "arrow.forward.to.line 2",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "1110:1326",
+          "destName": "TẤT CẢ BÀI VIẾT_03",
+          "url": null
+        },
+        {
+          "fromFrame": "TẤT CẢ BÀI VIẾT_04",
+          "label": "Thành phần nước giặt hữu cơ: Cách nhận biết và nơi",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "985:1929",
+          "destName": "MẸO GIẶT GIŨ BÀI 1",
+          "url": null
+        },
+        {
+          "fromFrame": "TẤT CẢ BÀI VIẾT_04",
+          "label": "Thành phần nước giặt hữu cơ: Cách nhận biết và nơi",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "985:1929",
+          "destName": "MẸO GIẶT GIŨ BÀI 1",
+          "url": null
+        },
+        {
+          "fromFrame": "TẤT CẢ BÀI VIẾT_04",
+          "label": "Mẹo vệ sinh nhà cửa | 19/09/2026",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "1021:2206",
+          "destName": "MẸO GIẶT GIŨ BÀI 2",
+          "url": null
+        },
+        {
+          "fromFrame": "TẤT CẢ BÀI VIẾT_04",
+          "label": "Mẹo vệ sinh nhà cửa | 19/09/2026",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "1021:2206",
+          "destName": "MẸO GIẶT GIŨ BÀI 2",
+          "url": null
+        },
+        {
+          "fromFrame": "TẤT CẢ BÀI VIẾT_04",
+          "label": "Nước giặt đồ lót: 4 lưu ý quan trọng bảo vệ sức kh",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "1021:2388",
+          "destName": "MẸO GIẶT GIŨ BÀI 3",
+          "url": null
+        },
+        {
+          "fromFrame": "TẤT CẢ BÀI VIẾT_04",
+          "label": "Nước giặt đồ lót: 4 lưu ý quan trọng bảo vệ sức kh",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "1021:2388",
+          "destName": "MẸO GIẶT GIŨ BÀI 3",
+          "url": null
+        },
+        {
+          "fromFrame": "TẤT CẢ BÀI VIẾT_04",
+          "label": "Nước giặt cửa trước: Cách chọn chuẩn ít bọt, sạch ",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "1023:2569",
+          "destName": "MẸO GIẶT GIŨ BÀI 4",
+          "url": null
+        },
+        {
+          "fromFrame": "TẤT CẢ BÀI VIẾT_04",
+          "label": "Nước giặt cửa trước: Cách chọn chuẩn ít bọt, sạch ",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "1023:2569",
+          "destName": "MẸO GIẶT GIŨ BÀI 4",
+          "url": null
+        },
+        {
+          "fromFrame": "TẤT CẢ BÀI VIẾT_04",
+          "label": "Thành phần nước giặt xả: 2 bí mật nhãn hàng không ",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "1023:2759",
+          "destName": "MẸO GIẶT GIŨ BÀI 5",
+          "url": null
+        },
+        {
+          "fromFrame": "TẤT CẢ BÀI VIẾT_04",
+          "label": "Thành phần nước giặt xả: 2 bí mật nhãn hàng không ",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "1023:2759",
+          "destName": "MẸO GIẶT GIŨ BÀI 5",
+          "url": null
+        },
+        {
+          "fromFrame": "TẤT CẢ BÀI VIẾT_04",
+          "label": "Eco-Enzyme vỏ dứa FUWA3E: Hành trình tái sinh phụ ",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "1023:2952",
+          "destName": "TIN TỨC SỰ KIỆN BÀI 1",
+          "url": null
+        },
+        {
+          "fromFrame": "TẤT CẢ BÀI VIẾT_04",
+          "label": "Eco-Enzyme vỏ dứa FUWA3E: Hành trình tái sinh phụ ",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "1023:2952",
+          "destName": "TIN TỨC SỰ KIỆN BÀI 1",
+          "url": null
+        },
+        {
+          "fromFrame": "TẤT CẢ BÀI VIẾT_04",
+          "label": "Refill FUWA3E: Hành trình sống xanh với hơn 200 tr",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "1023:3289",
+          "destName": "TIN TỨC SỰ KIỆN BÀI 2",
+          "url": null
+        },
+        {
+          "fromFrame": "TẤT CẢ BÀI VIẾT_04",
+          "label": "Refill FUWA3E: Hành trình sống xanh với hơn 200 tr",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "1023:3289",
+          "destName": "TIN TỨC SỰ KIỆN BÀI 2",
+          "url": null
+        },
+        {
+          "fromFrame": "TẤT CẢ BÀI VIẾT_04",
+          "label": "Cẩm nang sản phẩm tẩy rửa",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "477:2415",
+          "destName": "CẨM NANG",
+          "url": null
+        },
+        {
+          "fromFrame": "TẤT CẢ BÀI VIẾT_04",
+          "label": "Mẹo vặt vệ sinh nhà cửa",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "748:368",
+          "destName": "MẸO VẶT",
+          "url": null
+        },
+        {
+          "fromFrame": "TẤT CẢ BÀI VIẾT_04",
+          "label": "Tin tức - Sự kiện",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "826:1579",
+          "destName": "TIN TỨC SỰ KIỆN",
+          "url": null
+        },
+        {
+          "fromFrame": "TIN TỨC SỰ KIỆN",
+          "label": "Eco-Enzyme vỏ dứa FUWA3E: Hành trình tái sinh phụ ",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "1023:2952",
+          "destName": "TIN TỨC SỰ KIỆN BÀI 1",
+          "url": null
+        },
+        {
+          "fromFrame": "TIN TỨC SỰ KIỆN",
+          "label": "Refill FUWA3E: Hành trình sống xanh với hơn 200 tr",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "1023:3289",
+          "destName": "TIN TỨC SỰ KIỆN BÀI 2",
+          "url": null
+        },
+        {
+          "fromFrame": "TIN TỨC SỰ KIỆN",
+          "label": "Cẩm nang sản phẩm tẩy rửa",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "477:2415",
+          "destName": "CẨM NANG",
+          "url": null
+        },
+        {
+          "fromFrame": "TIN TỨC SỰ KIỆN",
+          "label": "Mẹo vặt vệ sinh nhà cửa",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "748:368",
+          "destName": "MẸO VẶT",
+          "url": null
+        },
+        {
+          "fromFrame": "TIN TỨC SỰ KIỆN",
+          "label": "Tất cả bài viết",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "421:136456",
+          "destName": "TẤT CẢ BÀI VIẾT_01",
+          "url": null
+        },
+        {
+          "fromFrame": "BÀI VIẾT CHI TIẾT",
+          "label": "Cẩm nang sản phẩm tẩy rửa > Đánh giá an toàn",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "477:2415",
+          "destName": "CẨM NANG",
+          "url": null
+        },
+        {
+          "fromFrame": "BÀI VIẾT CHI TIẾT",
+          "label": "1. Eco-enzyme là gì và liên quan thế nào đến vỏ dứ",
+          "trigger": "ON_CLICK",
+          "action": "SCROLL_TO",
+          "destId": "583:344",
+          "destName": null,
+          "url": null
+        },
+        {
+          "fromFrame": "BÀI VIẾT CHI TIẾT",
+          "label": "1.1 Tiêu đề 2 là gì thì viết vào đây",
+          "trigger": "ON_CLICK",
+          "action": "SCROLL_TO",
+          "destId": "583:344",
+          "destName": null,
+          "url": null
+        },
+        {
+          "fromFrame": "BÀI VIẾT CHI TIẾT",
+          "label": "1.2 Tiêu đề 2 là gì thì viết vào đây",
+          "trigger": "ON_CLICK",
+          "action": "SCROLL_TO",
+          "destId": "583:352",
+          "destName": null,
+          "url": null
+        },
+        {
+          "fromFrame": "BÀI VIẾT CHI TIẾT",
+          "label": "2. Công nghệ lên men từ phụ phẩm nông nghiệp được ",
+          "trigger": "ON_CLICK",
+          "action": "SCROLL_TO",
+          "destId": "583:356",
+          "destName": null,
+          "url": null
+        },
+        {
+          "fromFrame": "BÀI VIẾT CHI TIẾT",
+          "label": "2.1 Tiêu đề 2 là gì thì viết vào đây",
+          "trigger": "ON_CLICK",
+          "action": "SCROLL_TO",
+          "destId": "583:354",
+          "destName": null,
+          "url": null
+        },
+        {
+          "fromFrame": "BÀI VIẾT CHI TIẾT CNSP 1",
+          "label": "Cẩm nang sản phẩm tẩy rửa 30/09/2026",
+          "trigger": "ON_CLICK",
+          "action": "NAVIGATE",
+          "destId": "856:1572",
+          "destName": "BÀI VIẾT CHI TIẾT CNSP 2",
+          "url": null
+        }
+      ]
+    }
+  }
+}

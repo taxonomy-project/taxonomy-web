@@ -7,10 +7,20 @@ Kho npm Workspaces cho hai ứng dụng Next.js App Router dùng chung cơ sở 
 - `apps/web` và `apps/admin` chạy, build và triển khai độc lập. Không import qua lại giữa hai ứng dụng.
 - Đặt route và layout tại `src/app`, phần giao diện dùng lại tại `src/components`, logic nghiệp vụ tại `src/features`, hạ tầng kỹ thuật tại `src/lib`.
 - `packages/shared` giữ kiểu dữ liệu, schema Zod, quyền và hợp đồng analytics. Export chính dùng được trong trình duyệt.
-- Next.js, React, TypeScript strict, Tailwind và Vitest là mặc định. Web dùng component Tailwind tự viết, Admin dùng shadcn/ui. Dùng Server Component mặc định.
+- `packages/ui` (`@taxonomy/ui`) giữ bộ Design Tokens (`@taxonomy/ui/tokens.css`) và 23 common components FUWA3E theo `docs/design.md`.
+- Next.js, React, TypeScript strict, Tailwind và Vitest là mặc định. Web dùng component Tailwind từ `@taxonomy/ui` (và component đặc thù tự viết khi cần), Admin dùng shadcn/ui. Dùng Server Component mặc định.
 - Dùng tên kỹ thuật tiếng Anh, SQL snake_case, UI và tài liệu tiếng Việt. Giữ mã đơn giản, hạn chế dependency.
 - Kiểm tra dữ liệu ngoài ở biên máy chủ và tái sử dụng schema chung. Giữ nguyên thay đổi của người khác và giới hạn phạm vi sửa.
 - Nếu có `.codegraph/`, tra cứu CodeGraph trước grep hoặc đọc mã. Nếu chưa có, không tự tạo index.
+
+## Giao diện, Design Tokens và Blueprint
+
+- **UI Blueprint (xem trước toàn bộ tokens & 23 components):** route ẩn `/dev/blueprint` trên `apps/admin` — mở cục bộ tại `http://localhost:3001/dev/blueprint` khi chạy `npm run dev` hoặc `npm run dev:admin`. Mã nguồn tại `apps/admin/src/app/dev/blueprint/page.tsx` và `apps/admin/src/features/blueprint/blueprint-showcase.tsx`; đặc tả chi tiết tại `docs/design.md`. Không gắn link `/dev/blueprint` vào menu chính Admin; trên production route này yêu cầu quyền `readOrders` và đặt `robots: noindex, nofollow`.
+- **Quy tắc sử dụng Design Tokens:** `packages/ui/src/tokens.css` là nguồn chuẩn duy nhất (Single Source of Truth). Khi dựng UI FUWA3E, import `@taxonomy/ui/tokens.css` và thêm `@source '../../../../packages/ui/src';` trong `globals.css` của app, cấu hình `transpilePackages: ['@taxonomy/shared', '@taxonomy/ui']` trong `next.config.ts`, và bọc gốc giao diện bằng `.fuwa-scope`. Dùng CSS variables qua Tailwind arbitrary values (vd: `bg-[var(--color-brand-yellow)]`, `rounded-[var(--radius-pill)]`, `shadow-[var(--shadow-card)]`) thay vì hardcode mã hex, radius, shadow hay spacing tùy tiện. Không sao chép các mã màu lệch từ Figma (`#000000`, `#43733B`, `#502F30`, `#FFF9DB`, `#FFCF33`) — luôn theo chuẩn đã gộp ở `docs/design.md §2 & §6`.
+- **Quy tắc sử dụng Component:**
+  - `apps/web`: Ưu tiên tái sử dụng component từ `@taxonomy/ui` (`FuwaButton`, `FuwaCheckbox`, `SiteNavbar`, `ProductCard`, `ProductFilterOverlay`, ...); không tự viết lại component đã có trong gói dùng chung.
+  - `apps/admin`: Các trang nghiệp vụ (`(dashboard)`, `login`) chỉ dùng `shadcn/ui` tại `apps/admin/src/components/ui` và token trung tính của Admin trong `apps/admin/src/app/globals.css`; không trộn component/token FUWA3E ngoài route `/dev/blueprint`.
+  - Component thuộc Design System hoặc dùng lại nhiều màn hình đặt trong `packages/ui/src/components/{layout,controls,cards,widgets}`, giữ thuần trình bày (nhận dữ liệu qua props/callback, không gọi Supabase/API, không import từ `apps/*`), export qua `packages/ui/src/index.ts`, đồng bộ `docs/design.md` và bổ sung mẫu vào `/dev/blueprint`. Component đặc thù cho một route/nghiệp vụ đặt trong `src/features` hoặc `src/components` của app tương ứng.
 
 ## Dữ liệu và bảo mật
 

@@ -1,0 +1,2083 @@
+{
+  "_meta": {
+    "folderName": "DELIVER",
+    "folderId": "1aIwV4SceRSobAqqJo5OKIaq50OY6xJ5C",
+    "sourceUrl": "https://drive.google.com/drive/folders/1aIwV4SceRSobAqqJo5OKIaq50OY6xJ5C",
+    "sheetSitemapUrl": "https://docs.google.com/spreadsheets/d/1e0z4D9SpyTewEN0JYzVR8-0Fnj7KSODawQIyGdbLno8/edit?gid=0#gid=0",
+    "syncedAt": "2026-12-17T21:38:00+07:00",
+    "totalFolders": 72,
+    "totalFiles": 224,
+    "mimeTypes": {
+      "image/png": 110,
+      "image/webp": 31,
+      "image/jpeg": 83
+    }
+  },
+  "tree": {
+    "id": "1aIwV4SceRSobAqqJo5OKIaq50OY6xJ5C",
+    "name": "DELIVER",
+    "isFolder": true,
+    "children": [
+      {
+        "id": "1GM7jjviJDX5nNVTYQ-U5V_tovWnha5QH",
+        "name": "1. TRANG CHỦ",
+        "isFolder": true,
+        "children": [
+          {
+            "id": "1TwmN40NkYl1PE5ZvMGht6RgYfOuZ8N0L",
+            "name": "1. BANNER",
+            "isFolder": true,
+            "children": [
+              {
+                "id": "1-HqUInZfIMj6XBdAPpLeu2_geruZlxii",
+                "name": "Banner.png",
+                "mimeType": "image/png",
+                "isFolder": false,
+                "size": 3059177
+              }
+            ]
+          },
+          {
+            "id": "1VXX3jOFRjNMsGrfaFOsOV59_skmuZYeL",
+            "name": "10. SPECIAL OFFER",
+            "isFolder": true,
+            "children": [
+              {
+                "id": "1kp3fux6TYlb0pa3lM7Oyoy44IPrkbicT",
+                "name": "BANNER 1",
+                "mimeType": "image/png",
+                "isFolder": false,
+                "size": 1826158
+              },
+              {
+                "id": "1v3rDF4eE9VNJqpDQdVs--S6mbsSsgzaV",
+                "name": "BANNER 2",
+                "mimeType": "image/png",
+                "isFolder": false,
+                "size": 1765895
+              },
+              {
+                "id": "1V5P6CS-1TeE7lei242yv1e3-nEbd9Y8c",
+                "name": "VOUCHER 1.png",
+                "mimeType": "image/png",
+                "isFolder": false,
+                "size": 1569709
+              },
+              {
+                "id": "1J7yVPvhfA43KLu22vxxQC8lP7zgicban",
+                "name": "VOUCHER 2.png",
+                "mimeType": "image/png",
+                "isFolder": false,
+                "size": 1656947
+              },
+              {
+                "id": "1h0YIpQ3d2bXhqAVKSulJAXxNLK8LwJq-",
+                "name": "VOUCHER 3.png",
+                "mimeType": "image/png",
+                "isFolder": false,
+                "size": 1771527
+              }
+            ]
+          },
+          {
+            "id": "10Pl7ZeOt-R738GHXZFSwidMSjRlEmJao",
+            "name": "2. DANH MỤC SP",
+            "isFolder": true,
+            "children": [
+              {
+                "id": "18dfSHx0TeKVC8yZ8havLSdf_DeWqWLJs",
+                "name": "GRC_100ML.png",
+                "mimeType": "image/png",
+                "isFolder": false,
+                "size": 6961807
+              },
+              {
+                "id": "1QnWZJZDc0Iio09252lqVW_54DbVPYouM",
+                "name": "GRCCM_500ml.png",
+                "mimeType": "image/png",
+                "isFolder": false,
+                "size": 3716234
+              },
+              {
+                "id": "1cCZTvEb941nmahEesE8BnQNrxyszXKXh",
+                "name": "Làm bóng.png",
+                "mimeType": "image/png",
+                "isFolder": false,
+                "size": 3530125
+              },
+              {
+                "id": "1UDlZ3ldbBfXwwsKCsNCu6KIudgqm9hnL",
+                "name": "LBT_500ml.png",
+                "mimeType": "image/png",
+                "isFolder": false,
+                "size": 3010912
+              },
+              {
+                "id": "1zBvj9nEnbRnMXiv7mcA7EgNQDpdAB2z6",
+                "name": "LDN_500ml.png",
+                "mimeType": "image/png",
+                "isFolder": false,
+                "size": 4186912
+              },
+              {
+                "id": "1NoQDPJ3e-94PljdFsjbiK8zwpayRfUAe",
+                "name": "muoi-rua-chen.png",
+                "mimeType": "image/png",
+                "isFolder": false,
+                "size": 335487
+              },
+              {
+                "id": "1GETLHMzN9lHvV5i99S2IlkUXU_cTWAzb",
+                "name": "NGBH_100ML.png",
+                "mimeType": "image/png",
+                "isFolder": false,
+                "size": 6893076
+              },
+              {
+                "id": "1TzZkV4rnNPLt8mKKQB9bv0VrZDp5mc6K",
+                "name": "NGBH_3,5L.png",
+                "mimeType": "image/png",
+                "isFolder": false,
+                "size": 4459569
+              },
+              {
+                "id": "18-zFV-LaeCtbh_hZF6nhQwq60T56N0LV",
+                "name": "NGBH_500ml.png",
+                "mimeType": "image/png",
+                "isFolder": false,
+                "size": 3725569
+              },
+              {
+                "id": "140eeY9Fkci79Wj3WoJAbp1wqNiht0h1d",
+                "name": "NGC_100ML.png",
+                "mimeType": "image/png",
+                "isFolder": false,
+                "size": 6875348
+              },
+              {
+                "id": "1IzAmENoWBVOEitYwOJyTGMith8UKoEPT",
+                "name": "NGHC_3,5L.png",
+                "mimeType": "image/png",
+                "isFolder": false,
+                "size": 5065666
+              },
+              {
+                "id": "16wJOHRcGpJ14-8iOXaOFiA-7AMFVp0-3",
+                "name": "NGHC_500ml.png",
+                "mimeType": "image/png",
+                "isFolder": false,
+                "size": 3723981
+              },
+              {
+                "id": "1m6sXj-fxKFXaFlGlEQQiaegCh3Wb7uAC",
+                "name": "NGĐL_500ml.png",
+                "mimeType": "image/png",
+                "isFolder": false,
+                "size": 3741396
+              },
+              {
+                "id": "1-daLpFtk9RX8v3hHWaEDjT3ItNiNxq2i",
+                "name": "NLSHQ_500ml.png",
+                "mimeType": "image/png",
+                "isFolder": false,
+                "size": 3747236
+              },
+              {
+                "id": "1491deS07ZUt1ypNLV3gTOnD1rvTR_Ebt",
+                "name": "NLSSC_100ML.png",
+                "mimeType": "image/png",
+                "isFolder": false,
+                "size": 6837162
+              },
+              {
+                "id": "1stYcmjcn6F36VhT3KppLvC7VgaWs6U8y",
+                "name": "NLSSC_500ml.png",
+                "mimeType": "image/png",
+                "isFolder": false,
+                "size": 3726856
+              },
+              {
+                "id": "1VnYwxawvMZnPyeK6Im2dWtBh-edOOa3U",
+                "name": "NRC_100ML.png",
+                "mimeType": "image/png",
+                "isFolder": false,
+                "size": 6946412
+              },
+              {
+                "id": "1MoWw-KyJ6IIsi2BoKjkMQk3ypjBdhO_6",
+                "name": "NRC_500ml.png",
+                "mimeType": "image/png",
+                "isFolder": false,
+                "size": 3737083
+              },
+              {
+                "id": "1L5Q_ikm0on4FyDidCutVrsFO1tYMm6u9",
+                "name": "NRT_300ML.png",
+                "mimeType": "image/png",
+                "isFolder": false,
+                "size": 3473661
+              },
+              {
+                "id": "1f8CFUs--FtMB0VL5dxmHZgXGvD_HL3b9",
+                "name": "NRTDB_500ml.png",
+                "mimeType": "image/png",
+                "isFolder": false,
+                "size": 2987332
+              },
+              {
+                "id": "1il8u98MwSzE3j3-e3oQV-c6ztDs3Rdy0",
+                "name": "NRTP_100ML.png",
+                "mimeType": "image/png",
+                "isFolder": false,
+                "size": 6894704
+              },
+              {
+                "id": "1B7b0BUmVBN2EP8K_HGXDuswPM2XtYEVl",
+                "name": "NRTP_1L.png",
+                "mimeType": "image/png",
+                "isFolder": false,
+                "size": 9137301
+              },
+              {
+                "id": "1P0FEJGXUSoOpma_TxMRQypia4tae8Al6",
+                "name": "VSNT\\u0026TL_100ML.png",
+                "mimeType": "image/png",
+                "isFolder": false,
+                "size": 6870065
+              },
+              {
+                "id": "18Oz92CdcqNLenWuShFh9-4Uo8pi0GEDJ",
+                "name": "VSNT\\u0026TL_500ml.png",
+                "mimeType": "image/png",
+                "isFolder": false,
+                "size": 3654938
+              }
+            ]
+          },
+          {
+            "id": "1JhvOJYHbjP-coMZc2HWaMgMKKsy7iH_l",
+            "name": "3. CAM KẾT",
+            "isFolder": true,
+            "children": [
+              {
+                "id": "1eCf0W9J2t4kp0ePwK1NUZIi4KRDwuFao",
+                "name": "DEMO (1).png",
+                "mimeType": "image/png",
+                "isFolder": false,
+                "size": 210893
+              }
+            ]
+          },
+          {
+            "id": "1idZHzED3slWkdunimFuwoBT9TRrexdGj",
+            "name": "4. SẢN PHẨM BÁN CHẠY",
+            "isFolder": true,
+            "children": [
+              {
+                "id": "133_vb5hgqLYXCL9UZoD6RexyojnGqhmo",
+                "name": "NGHC_500ml.png",
+                "mimeType": "image/png",
+                "isFolder": false,
+                "size": 3723981
+              },
+              {
+                "id": "1dXhhZcjeJdUZz_MypGQ9GgaMXvc9AcNj",
+                "name": "NRC_500ml.png",
+                "mimeType": "image/png",
+                "isFolder": false,
+                "size": 3737083
+              },
+              {
+                "id": "1rPrSOngJMeQKa8gh7qaW_3bS94BjJosU",
+                "name": "NRTDB_500ml.png",
+                "mimeType": "image/png",
+                "isFolder": false,
+                "size": 2987332
+              }
+            ]
+          },
+          {
+            "id": "1hHTJz-vWp0uBryNnqshoqMrffCjrvY9w",
+            "name": "5. TẠO KHÁC BIỆT",
+            "isFolder": true,
+            "children": [
+              {
+                "id": "1pjdGs9cIW-jqRuhA1EPVRonb-WSyilPN",
+                "name": "fermentation-pineapple.webp",
+                "mimeType": "image/webp",
+                "isFolder": false,
+                "size": 252142
+              }
+            ]
+          },
+          {
+            "id": "1yuFcxmE7U-QuQpghQ5rVJEki09yDUif3",
+            "name": "6. CHỨNG NHẬN VÀ GIẢI THƯỞNG",
+            "isFolder": true,
+            "children": [
+              {
+                "id": "130R94HiYKJoQsC6uLi4mqbv4e1I83CPr",
+                "name": "HACCP.png",
+                "mimeType": "image/png",
+                "isFolder": false,
+                "size": 22465
+              },
+              {
+                "id": "1xNhoX2kRNH_mEEkN973F-WKtlPS5qrzs",
+                "name": "Hàng VN.png",
+                "mimeType": "image/png",
+                "isFolder": false,
+                "size": 20864
+              },
+              {
+                "id": "1tBe7un7-G1DoKzKFXz1BldR288sl7xbX",
+                "name": "ISO.png",
+                "mimeType": "image/png",
+                "isFolder": false,
+                "size": 22643
+              },
+              {
+                "id": "1c--GGL6yZU6yLRhRnjvNx41iM4qEt9Sm",
+                "name": "OCOP.png",
+                "mimeType": "image/png",
+                "isFolder": false,
+                "size": 15749
+              },
+              {
+                "id": "1JYigNq4czsngMWHPxzzIj2vwxFQhpKkS",
+                "name": "Vegan trademark.png",
+                "mimeType": "image/png",
+                "isFolder": false,
+                "size": 16748
+              }
+            ]
+          },
+          {
+            "id": "1748y1W3FJInm4cSBIbv9vpJpYDsvSxYw",
+            "name": "7. DEAL HOT",
+            "isFolder": true,
+            "children": [
+              {
+                "id": "1LQecJL8x743e_GOXBQw2l1TTyN9jaREr",
+                "name": "image (3).png",
+                "mimeType": "image/png",
+                "isFolder": false,
+                "size": 933499
+              },
+              {
+                "id": "1uoVhoKlCGYO7ZjuWf9jS1KGr1cIGR7E4",
+                "name": "image (4).png",
+                "mimeType": "image/png",
+                "isFolder": false,
+                "size": 924336
+              }
+            ]
+          },
+          {
+            "id": "1G2RMCoy2XhEFda-ywqE5ilKYqIWucu_j",
+            "name": "8. TÁI SINH TỪ VỎ DỨA",
+            "isFolder": true,
+            "children": [
+              {
+                "id": "1NfGRds7zb3c5yX_fsyUV0uQpSTxQP6E4",
+                "name": "ChatGPT Image Dec 8, 2026, 01_03_02 AM.png",
+                "mimeType": "image/png",
+                "isFolder": false,
+                "size": 2976361
+              }
+            ]
+          },
+          {
+            "id": "1vsQE_5kXVw_jO8nz1KzMEQmtGVdS9vRQ",
+            "name": "9. BÀI VIẾT",
+            "isFolder": true,
+            "children": [
+              {
+                "id": "1q6TVHYP-Mx4VXS-9lKgWVxhlXCxdba7G",
+                "name": "Ảnh minh họa 1.png",
+                "mimeType": "image/png",
+                "isFolder": false,
+                "size": 785690
+              },
+              {
+                "id": "1n3LIqcKm7VqOVKTTJIp5bW-PYQ9YZdpq",
+                "name": "Ảnh minh họa 2.png",
+                "mimeType": "image/png",
+                "isFolder": false,
+                "size": 290220
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "1HEiRfuU4eAp5XLJjoeIZaQu73-P2gbaX",
+        "name": "2. VỀ FUWA3E",
+        "isFolder": true,
+        "children": [
+          {
+            "id": "18FTf5aA22FH1-tLs6Z7jW0jmwlRwdK_P",
+            "name": "1. STORY",
+            "isFolder": true,
+            "children": [
+              {
+                "id": "12plLajIPIAYMuB3WWFkL6kplZp5EV6G_",
+                "name": "Banner.png",
+                "mimeType": "image/png",
+                "isFolder": false,
+                "size": 10154606
+              },
+              {
+                "id": "1dVSpMLqrVvXFfjRgQ9ZZoxXrREfboRDI",
+                "name": "Giám đốc.png",
+                "mimeType": "image/png",
+                "isFolder": false,
+                "size": 2791023
+              },
+              {
+                "id": "1FPS3Dno41ET6qPNU39nfdgbrfXHD6ZHL",
+                "name": "Story.png",
+                "mimeType": "image/png",
+                "isFolder": false,
+                "size": 2976361
+              }
+            ]
+          },
+          {
+            "id": "1sBhZQxOl8v5tx5ZoXPknszqHyaGXnSp7",
+            "name": "2. MISSION",
+            "isFolder": true,
+            "children": [
+              {
+                "id": "1RYpHwnYOCDgx27NJv6HkyMC4ZqaFn5GR",
+                "name": "Aerial Patchwork Farmland Panorama.png",
+                "mimeType": "image/png",
+                "isFolder": false,
+                "size": 3567380
+              },
+              {
+                "id": "111QOQPJyN2WvhcIduqtSaR8eNKpLy0BL",
+                "name": "Aquaculture Worker Sifting Shellfish.png",
+                "mimeType": "image/png",
+                "isFolder": false,
+                "size": 3014087
+              },
+              {
+                "id": "1stHl3x391cOvfSSALJhBZ_T4hOLF21fT",
+                "name": "Focused Bottle Inspection at a Modern Filling Line.png",
+                "mimeType": "image/png",
+                "isFolder": false,
+                "size": 2718551
+              },
+              {
+                "id": "1kWK9kRxkHFHrkkKthvbMw08c99qHAt1r",
+                "name": "Gemini_Generated_Image_ft5w81ft5w81ft5w.png",
+                "mimeType": "image/png",
+                "isFolder": false,
+                "size": 9868559
+              },
+              {
+                "id": "1eMW1zMsQ103oUB6J8YUTjWZtA6yj4IkK",
+                "name": "Workers Sorting Food Waste Among Blue Barrels.png",
+                "mimeType": "image/png",
+                "isFolder": false,
+                "size": 2615742
+              }
+            ]
+          },
+          {
+            "id": "1jd3PutfXaFJ3d0Oa3NojYTOOFGB74Pqb",
+            "name": "3. HISTORY",
+            "isFolder": true,
+            "children": [
+              {
+                "id": "16YL3pk8kUXmIQ_KaX7x0YtU_bcnn5i3U",
+                "name": "image (3).png",
+                "mimeType": "image/png",
+                "isFolder": false,
+                "size": 1396961
+              },
+              {
+                "id": "1qgLgCPksMhPaln5ifuPgygA3svvQWh6G",
+                "name": "image (4).png",
+                "mimeType": "image/png",
+                "isFolder": false,
+                "size": 2294961
+              },
+              {
+                "id": "1y7vOm0RnLWPv_l7753zBjSTmfd7YXXza",
+                "name": "image (5).png",
+                "mimeType": "image/png",
+                "isFolder": false,
+                "size": 773506
+              },
+              {
+                "id": "1Yt84JLmlwF4h3PnxYkeunA8NE8Itt9oR",
+                "name": "image (6).png",
+                "mimeType": "image/png",
+                "isFolder": false,
+                "size": 2610264
+              },
+              {
+                "id": "1BpRVigAhLuQBsjNjlB2pUH0mKKQodagz",
+                "name": "image (7).png",
+                "mimeType": "image/png",
+                "isFolder": false,
+                "size": 2039779
+              },
+              {
+                "id": "1GG0QIIYYkh6pWlAPzwMYSP9UJyqz2hzr",
+                "name": "image (8).png",
+                "mimeType": "image/png",
+                "isFolder": false,
+                "size": 2140770
+              },
+              {
+                "id": "1r8vd_uV77A0kKCdMv8Q-NZutWvr3MG5q",
+                "name": "image (9).png",
+                "mimeType": "image/png",
+                "isFolder": false,
+                "size": 3095720
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "1ulA8_Y3ikgXiaWgtJbqZUDORlNf2Xlxz",
+        "name": "3. CHỨNG NHẬN VÀ GIẢI THƯỞNG",
+        "isFolder": true,
+        "children": [
+          {
+            "id": "16T3CD0bwp91KBT2VD6cH3l3Q35qKFfMb",
+            "name": "1. CHỨNG NHẬN",
+            "isFolder": true,
+            "children": [
+              {
+                "id": "1qWyszMQw9JXhgQr6KO3flaPqzNxoc3mp",
+                "name": "HACCP.png",
+                "mimeType": "image/png",
+                "isFolder": false,
+                "size": 22465
+              },
+              {
+                "id": "1nLWFxvPIjBrNMyNMjKo38SADY3TP1Gdd",
+                "name": "Hàng VN.png",
+                "mimeType": "image/png",
+                "isFolder": false,
+                "size": 20864
+              },
+              {
+                "id": "155MRahJ2vsyYGKmdIuov_8jA72joqVxh",
+                "name": "ISO.png",
+                "mimeType": "image/png",
+                "isFolder": false,
+                "size": 22643
+              },
+              {
+                "id": "1q0s0HHgoBG6auHHmF8I5spEkhlBvwxXQ",
+                "name": "OCOP.png",
+                "mimeType": "image/png",
+                "isFolder": false,
+                "size": 15749
+              },
+              {
+                "id": "17ENiCazb6eSnQHOUv1En-k0l9YlVLh-r",
+                "name": "Vegan trademark.png",
+                "mimeType": "image/png",
+                "isFolder": false,
+                "size": 16748
+              }
+            ]
+          },
+          {
+            "id": "1FiJ2bZk1xOculQHVzbatMA8PHi9vy6W6",
+            "name": "2. GIẢI THƯỞNG",
+            "isFolder": true,
+            "children": [
+              {
+                "id": "1D7IwbD9c0L6Z0LRhpoUZ19l2w2k4JHDF",
+                "name": "BLUE VENTURE.png",
+                "mimeType": "image/png",
+                "isFolder": false,
+                "size": 12766
+              },
+              {
+                "id": "1KVUzhjjVlrtTYJyxFx02Wp5Vkzg8QIjd",
+                "name": "Climate Launchpad.png",
+                "mimeType": "image/png",
+                "isFolder": false,
+                "size": 10962
+              },
+              {
+                "id": "16ic8MZow7-DwMB8o7znP8KYbSaeWwbRQ",
+                "name": "Ecothon.png",
+                "mimeType": "image/png",
+                "isFolder": false,
+                "size": 9771
+              },
+              {
+                "id": "145sMXmEWD-FNMRBva_rl1Zx9QxzoDuBE",
+                "name": "Giải thưởng vì cộng đồng.png",
+                "mimeType": "image/png",
+                "isFolder": false,
+                "size": 21927
+              },
+              {
+                "id": "1PagiV7JS9wfHm4Su6MKa_QBOs1Qy7109",
+                "name": "LHPNVN.png",
+                "mimeType": "image/png",
+                "isFolder": false,
+                "size": 16931
+              },
+              {
+                "id": "1BGmtFfk0Iu-nXze3YRk7N-f-fLO6mhsu",
+                "name": "SBC.png",
+                "mimeType": "image/png",
+                "isFolder": false,
+                "size": 12954
+              },
+              {
+                "id": "1CHz6sTCUxT2O-2sl_qOGazkF2O2Zyioc",
+                "name": "SIB CONNECT.png",
+                "mimeType": "image/png",
+                "isFolder": false,
+                "size": 8379
+              },
+              {
+                "id": "1Mu_XjyHwhxQ_N9XjmS8wAjBW4_PXBBEd",
+                "name": "TECHFEST.png",
+                "mimeType": "image/png",
+                "isFolder": false,
+                "size": 6293
+              },
+              {
+                "id": "1K0W5F8BEDVIuoo9KSb19o7shAwNy09Ci",
+                "name": "Youth colab.png",
+                "mimeType": "image/png",
+                "isFolder": false,
+                "size": 7808
+              }
+            ]
+          },
+          {
+            "id": "14l4si6qcwhHMO2hYuZfoS-gO2nP1zneb",
+            "name": "Banner.jpg",
+            "mimeType": "image/jpeg",
+            "isFolder": false,
+            "size": 1147909
+          }
+        ]
+      },
+      {
+        "id": "1XIPleHEn-4LZgqaA8gQuxxdQFF5olw1s",
+        "name": "4. SẢN PHẨM",
+        "isFolder": true,
+        "children": [
+          {
+            "id": "1BshuMIqG-M7RN9OSpI3DqpQjhF2QTldD",
+            "name": "4.1 SPECIAL OFFERS",
+            "isFolder": true,
+            "children": []
+          },
+          {
+            "id": "1_5qivdt_pZQ9r-JtDuBr7rCOfYl-OkVE",
+            "name": "4.2 TẤT CẢ SẢN PHẨM VÀ DANH MỤC SẢN PHẨM",
+            "isFolder": true,
+            "children": []
+          },
+          {
+            "id": "196Y5YV1ggBljw5LGDkLEo0fIuU9gdnKX",
+            "name": "4.3 VỆ SINH NHÀ CỬA",
+            "isFolder": true,
+            "children": [
+              {
+                "id": "18kB-hONSJiJAv8O6U8dBjjdsLpuHDHAC",
+                "name": "Lau đa năng",
+                "isFolder": true,
+                "children": [
+                  {
+                    "id": "1KsJtLIHQz5ybzb_DytnccRIpAZLSo0TH",
+                    "name": "LĐN 1.png",
+                    "mimeType": "image/png",
+                    "isFolder": false,
+                    "size": 1949694
+                  },
+                  {
+                    "id": "197LMmZ5vMwPsJqtxiNxjuBusJgQBDR1r",
+                    "name": "LĐN 2.png",
+                    "mimeType": "image/png",
+                    "isFolder": false,
+                    "size": 1971344
+                  },
+                  {
+                    "id": "1_HcgAQAGcNdmTG6r3lOvN4dr45H1xg8S",
+                    "name": "LĐN 2.png",
+                    "mimeType": "image/png",
+                    "isFolder": false,
+                    "size": 1878134
+                  }
+                ]
+              },
+              {
+                "id": "1mOdRsk0ccO9m463c2Qt5SWnQOehqTANT",
+                "name": "Nước lau bàn thờ",
+                "isFolder": true,
+                "children": [
+                  {
+                    "id": "1VpESM3nlCJHLReVcW3imW55Z6hRUypJn",
+                    "name": "LBT 1.png",
+                    "mimeType": "image/png",
+                    "isFolder": false,
+                    "size": 2111451
+                  },
+                  {
+                    "id": "1G993q0MajrIeUwsPtHYt1V9ZfJg4Tf4A",
+                    "name": "LBT 2.png",
+                    "mimeType": "image/png",
+                    "isFolder": false,
+                    "size": 3183935
+                  },
+                  {
+                    "id": "1mNjahbGYQCWZSwQHBgl5S0Ggpk-THodF",
+                    "name": "LBT 3.png",
+                    "mimeType": "image/png",
+                    "isFolder": false,
+                    "size": 2286301
+                  }
+                ]
+              },
+              {
+                "id": "1IapgH03vz_kOMUVHM7I-bgkCPlZZZHnQ",
+                "name": "Nước lau sàn",
+                "isFolder": true,
+                "children": [
+                  {
+                    "id": "15Zh8AKSOka0y9BEmCIUgP_Q3FAk3-SiG",
+                    "name": "NLS 1png",
+                    "mimeType": "image/png",
+                    "isFolder": false,
+                    "size": 2005716
+                  },
+                  {
+                    "id": "1jy5DN1X_LxpKZS2Wl_b-jtQkgoHk9ddT",
+                    "name": "NLS 2.png",
+                    "mimeType": "image/png",
+                    "isFolder": false,
+                    "size": 1955495
+                  },
+                  {
+                    "id": "1k9SaIMAoDB-OJmvaw1YuMAE7kHVzUG8I",
+                    "name": "NLS 3.png",
+                    "mimeType": "image/png",
+                    "isFolder": false,
+                    "size": 1992895
+                  },
+                  {
+                    "id": "1HsR10MgrjtW8MZOwo7EGgD9dj2Cn42t7",
+                    "name": "NLS 4.png",
+                    "mimeType": "image/png",
+                    "isFolder": false,
+                    "size": 1935489
+                  }
+                ]
+              },
+              {
+                "id": "1pLvMXk99tfWytCvUtE2aNpGg7F7-QgVM",
+                "name": "Vệ sinh nhà tắm và toilet",
+                "isFolder": true,
+                "children": [
+                  {
+                    "id": "1PoB0J8xqHfCJ3KwEIXdTpM7VYTykoVcC",
+                    "name": "VSNT 1.png",
+                    "mimeType": "image/png",
+                    "isFolder": false,
+                    "size": 2312395
+                  },
+                  {
+                    "id": "1t8kQmH7R1Rlo0GQGionieeseRGjVir4h",
+                    "name": "VSNT 2.png",
+                    "mimeType": "image/png",
+                    "isFolder": false,
+                    "size": 2120722
+                  },
+                  {
+                    "id": "1sQhgSS_zkwIc2TI3sMxDv84ISuv2mC98",
+                    "name": "VSNT 3.png",
+                    "mimeType": "image/png",
+                    "isFolder": false,
+                    "size": 1943737
+                  },
+                  {
+                    "id": "1ouas3jdeKJNNJGG_MfSgRdByArlr7UqT",
+                    "name": "VSNT 4.png",
+                    "mimeType": "image/png",
+                    "isFolder": false,
+                    "size": 2058485
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "1Xb9m4DDzWGRV5XsaZ4Bee2bfkShf4l9G",
+            "name": "4.4 VỆ SINH NHÀ BẾP",
+            "isFolder": true,
+            "children": [
+              {
+                "id": "1BgIwi10sM-35i2Lo-LtUQK3k1772280k",
+                "name": "Gel rửa chén.png",
+                "mimeType": "image/png",
+                "isFolder": false,
+                "size": 6716889
+              },
+              {
+                "id": "1PrS2zNzKrvalNjac9uU7n-H3lwz1gkxa",
+                "name": "Muối rửa chén.png",
+                "mimeType": "image/png",
+                "isFolder": false,
+                "size": 7148924
+              },
+              {
+                "id": "1oBqpDmQ4Hm5WHfSO5nNToJnm21cyfhB5",
+                "name": "Nước hỗ trợ xả và làm bóng.png",
+                "mimeType": "image/png",
+                "isFolder": false,
+                "size": 6797035
+              },
+              {
+                "id": "1oNdCLWRGCvb5k9yNT3LH-e9kGRZ6nzY2",
+                "name": "Nước ngâm rửa thực phẩm.png",
+                "mimeType": "image/png",
+                "isFolder": false,
+                "size": 6987762
+              },
+              {
+                "id": "17YNsd5TGCpURhSjXt9RR46AjkSBgUeJY",
+                "name": "Nước rửa chén.png",
+                "mimeType": "image/png",
+                "isFolder": false,
+                "size": 6745381
+              }
+            ]
+          },
+          {
+            "id": "1eZVFKIslpdnIthleUNJNSGFgBF5rWi1-",
+            "name": "4.5 VỆ SINH HÀNG NGÀY",
+            "isFolder": true,
+            "children": [
+              {
+                "id": "1pZnSA4IoDNC6KBbRXxieDiGE5sUwr6vZ",
+                "name": "Nước rửa tay",
+                "isFolder": true,
+                "children": [
+                  {
+                    "id": "1ZNK6p4roaojiYl0FvD3N0wPzgX_8n8-K",
+                    "name": "Fuwa3e Handwash in a Fresh Bathroom.png",
+                    "mimeType": "image/png",
+                    "isFolder": false,
+                    "size": 1890285
+                  },
+                  {
+                    "id": "11q48fhVJEUiyGpVPHXTvOIOJjvxy5sPQ",
+                    "name": "Fuwa3e Handwash Under Natural Light.png",
+                    "mimeType": "image/png",
+                    "isFolder": false,
+                    "size": 2109365
+                  },
+                  {
+                    "id": "1msF19-_WUxTwHoWebc5kT7HswC9lFu7A",
+                    "name": "Fuwa3e Handwashing Liquid Showcase.png",
+                    "mimeType": "image/png",
+                    "isFolder": false,
+                    "size": 2088168
+                  }
+                ]
+              },
+              {
+                "id": "1IMyk6MGclozAZXVh97c1pTfyFdEfoSiK",
+                "name": "Nước rửa tay dạng bọt.png",
+                "mimeType": "image/png",
+                "isFolder": false,
+                "size": 6421421
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "1Xxz0oDz8gxmFrL30soTJm9GUsdAvkUir",
+        "name": "5. BÀI VIẾT",
+        "isFolder": true,
+        "children": [
+          {
+            "id": "1-aLzAie8DDtCfMUXILlFheinQSCnkDq_",
+            "name": "5.1 TẤT CẢ BÀI VIẾT \\u0026 DANH MỤC BÀI VIẾT",
+            "isFolder": true,
+            "children": []
+          },
+          {
+            "id": "1LqyDr1L7n6Z-4BmBUBuog7ZCFLz--LmN",
+            "name": "5.2 BÀI VIẾT",
+            "isFolder": true,
+            "children": [
+              {
+                "id": "1SApoaqVx0gfKJtCFHYCfAzvACqVBlhd2",
+                "name": "CNSPTR",
+                "isFolder": true,
+                "children": [
+                  {
+                    "id": "1MZChtM_CxgkGWBMaBkngbrg5DQhd5juP",
+                    "name": "Sản phẩm tẩy rửa",
+                    "isFolder": true,
+                    "children": [
+                      {
+                        "id": "199V1Q9l2X2ZIDORLR34gfLmQErBN9ZZ8",
+                        "name": "Bài 1 - 15",
+                        "isFolder": true,
+                        "children": [
+                          {
+                            "id": "1oOroDgP7zN9W-ErV0GV_wMmemr2x61a0",
+                            "name": "Chua-co-ten-1000-x-1000-px-28.jpg",
+                            "mimeType": "image/jpeg",
+                            "isFolder": false,
+                            "size": 145795
+                          },
+                          {
+                            "id": "1_av1gTcb1qZElLzgmbW-jEOJj_IMUc_P",
+                            "name": "Chua-co-ten-1000-x-1000-px-99.jpg",
+                            "mimeType": "image/jpeg",
+                            "isFolder": false,
+                            "size": 103444
+                          },
+                          {
+                            "id": "1uaqEikTk2uWmrh2V-EecDpSVAqbrd-Ne",
+                            "name": "THUMBNAIL.jpg",
+                            "mimeType": "image/jpeg",
+                            "isFolder": false,
+                            "size": 147041
+                          }
+                        ]
+                      },
+                      {
+                        "id": "1bfzSw9bmTQpiPaMNS9eP_8Bf0T0AJ43L",
+                        "name": "Bài 2 - 16",
+                        "isFolder": true,
+                        "children": [
+                          {
+                            "id": "1Rmz9AT4ItCvUpdRkEnjuTxTXCei-V-w3",
+                            "name": "13.jpg",
+                            "mimeType": "image/jpeg",
+                            "isFolder": false,
+                            "size": 147041
+                          },
+                          {
+                            "id": "1SuIMrN4nP6kJui6-tCy08TdNjCWbr6tz",
+                            "name": "3 (1).jpg",
+                            "mimeType": "image/jpeg",
+                            "isFolder": false,
+                            "size": 123741
+                          },
+                          {
+                            "id": "13LtfFNbiVUYDS34gipw0-au1XhGZ5vZS",
+                            "name": "THUMBNAIL.jpg",
+                            "mimeType": "image/jpeg",
+                            "isFolder": false,
+                            "size": 158171
+                          }
+                        ]
+                      },
+                      {
+                        "id": "1xqQiz9aZP5hE80YwrSUon_lNZvSv_TkF",
+                        "name": "Bài 3 - 17",
+                        "isFolder": true,
+                        "children": [
+                          {
+                            "id": "1AACt9jlYO6e2Vj6AAWddZ2uZIaumCvd8",
+                            "name": "Chua-co-ten-1000-x-1000-px-93.jpg",
+                            "mimeType": "image/jpeg",
+                            "isFolder": false,
+                            "size": 119610
+                          },
+                          {
+                            "id": "14o1LqgQ_m1K96jA2F1DW0qoKK61FgGkh",
+                            "name": "Chua-co-ten-1000-x-1000-px-94.jpg",
+                            "mimeType": "image/jpeg",
+                            "isFolder": false,
+                            "size": 103361
+                          },
+                          {
+                            "id": "1WqTbhXjxXr_rwfnDj1n3AEknfy2cwPJj",
+                            "name": "Chua-co-ten-1000-x-1000-px-95.jpg",
+                            "mimeType": "image/jpeg",
+                            "isFolder": false,
+                            "size": 128906
+                          },
+                          {
+                            "id": "1GCiLFr8yvdUhj8a6o6mMqJIusFjEblMk",
+                            "name": "THUMBNAIL.jpg",
+                            "mimeType": "image/jpeg",
+                            "isFolder": false,
+                            "size": 111366
+                          }
+                        ]
+                      },
+                      {
+                        "id": "1z541Qx12RfQGslaEV0DOExtu2Uu0r7xg",
+                        "name": "Bài 4 - 19",
+                        "isFolder": true,
+                        "children": [
+                          {
+                            "id": "1kuOwo7_o76xRgMjqeOF-3Mr_l_sS_8hh",
+                            "name": "Chua-co-ten-1000-x-1000-px-75-2.jpg",
+                            "mimeType": "image/jpeg",
+                            "isFolder": false,
+                            "size": 121321
+                          },
+                          {
+                            "id": "1Wto4ErvJCStE0Zc3efFFPzcIpMiOC0ck",
+                            "name": "Chua-co-ten-1000-x-1000-px-86.jpg",
+                            "mimeType": "image/jpeg",
+                            "isFolder": false,
+                            "size": 107188
+                          },
+                          {
+                            "id": "1F0ZwCUY_R6B1vOHmlWykFR74yBedTRmx",
+                            "name": "Chua-co-ten-1000-x-1000-px-88.jpg",
+                            "mimeType": "image/jpeg",
+                            "isFolder": false,
+                            "size": 93466
+                          },
+                          {
+                            "id": "1r3nGcS9u4OeymUf5jIi-b9YZGlqXMA9g",
+                            "name": "THUMBNAIKL.jpg",
+                            "mimeType": "image/jpeg",
+                            "isFolder": false,
+                            "size": 129717
+                          }
+                        ]
+                      },
+                      {
+                        "id": "1hZi00O84u9iUp4EOelo8KoSA5O5cygMD",
+                        "name": "Bài 5 - 40",
+                        "isFolder": true,
+                        "children": [
+                          {
+                            "id": "1Za0MSNJVHnW_ghbVsh_UXJ_0h1qAVw8B",
+                            "name": "Chua-co-ten-1000-x-1000-px-100.jpg",
+                            "mimeType": "image/jpeg",
+                            "isFolder": false,
+                            "size": 102131
+                          },
+                          {
+                            "id": "1rFEjTQnsBDX-c9N95PZ8rS7YNxEW1tYn",
+                            "name": "Chua-co-ten-1000-x-1000-px-2026-06-19T231648.655.jpg",
+                            "mimeType": "image/jpeg",
+                            "isFolder": false,
+                            "size": 115012
+                          },
+                          {
+                            "id": "1jq_MoguK0h0fkAUFNqBhwQaYuZR0laRy",
+                            "name": "Chua-co-ten-1000-x-1000-px-2026-06-19T231802.641.jpg",
+                            "mimeType": "image/jpeg",
+                            "isFolder": false,
+                            "size": 111343
+                          },
+                          {
+                            "id": "18fTi2u-FE_sxcK8zNhUu3F63VV8tWZCn",
+                            "name": "THUMBNAIL.jpg",
+                            "mimeType": "image/jpeg",
+                            "isFolder": false,
+                            "size": 128868
+                          }
+                        ]
+                      },
+                      {
+                        "id": "14tBY0Y-IU9rtuXpmbimRTrz_Elb9xlwg",
+                        "name": "Bài 6 - 41",
+                        "isFolder": true,
+                        "children": [
+                          {
+                            "id": "17JzEuwjjyQxWMQmqujHoS4aHw6iCX-LH",
+                            "name": "Chua-co-ten-1000-x-1000-px-88 (1).jpg",
+                            "mimeType": "image/jpeg",
+                            "isFolder": false,
+                            "size": 127640
+                          },
+                          {
+                            "id": "1uy4YE6r0rG6aLccUWy_QmKnU7cNaDZTs",
+                            "name": "Chua-co-ten-1000-x-1000-px-89.jpg",
+                            "mimeType": "image/jpeg",
+                            "isFolder": false,
+                            "size": 112330
+                          },
+                          {
+                            "id": "1pC0IU4v2Y51lVuN7WUgBCCe8VF6b5icS",
+                            "name": "Chua-co-ten-1000-x-1000-px-91.jpg",
+                            "mimeType": "image/jpeg",
+                            "isFolder": false,
+                            "size": 104302
+                          },
+                          {
+                            "id": "1GS-SEhdErIPkq3RLBDZxAHQoDuodCKO-",
+                            "name": "THUMBNAIL.jpg",
+                            "mimeType": "image/jpeg",
+                            "isFolder": false,
+                            "size": 109452
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "id": "12Pv4OHW8voevxGgdSk3xMNFAfXv0Jkqj",
+                    "name": "Đánh giá an toàn",
+                    "isFolder": true,
+                    "children": [
+                      {
+                        "id": "1jPvCSWAvpg8w4kFHjEMR3ef7MS9WRI_8",
+                        "name": "Bài 1",
+                        "isFolder": true,
+                        "children": [
+                          {
+                            "id": "1PFkIAKFdZqoN6caFtSdeWhDyNAa-OQhM",
+                            "name": "post-008-h2-2-10-b2c-context.webp",
+                            "mimeType": "image/webp",
+                            "isFolder": false,
+                            "size": 61064
+                          },
+                          {
+                            "id": "1-EV8I--v-Z_TJRnKfuBsb2LrQrqw1gLE",
+                            "name": "post-008-h2-3-08-cong-dong.webp",
+                            "mimeType": "image/webp",
+                            "isFolder": false,
+                            "size": 90038
+                          },
+                          {
+                            "id": "1xKmx9bpwtL4b-Vh8rM2DM95A2ZxCy5hC",
+                            "name": "post-008-h2-4-07-workshop.webp",
+                            "mimeType": "image/webp",
+                            "isFolder": false,
+                            "size": 101072
+                          },
+                          {
+                            "id": "1rYMZLeWbv1BxclLi42U6FWahHYwaOITt",
+                            "name": "THUMBNAIL.webp",
+                            "mimeType": "image/webp",
+                            "isFolder": false,
+                            "size": 97028
+                          }
+                        ]
+                      },
+                      {
+                        "id": "11lsTAc20z7le7wvqzBP1vSFLWtLq9PQM",
+                        "name": "Bài 2",
+                        "isFolder": true,
+                        "children": [
+                          {
+                            "id": "1XwhPY2KC5nuWlmOOGIldcIqADTdLEFvi",
+                            "name": "post-007-h2-3-export-new-01.webp",
+                            "mimeType": "image/webp",
+                            "isFolder": false,
+                            "size": 53050
+                          },
+                          {
+                            "id": "1TPer6R78MQxi0VWoMfK-eb1v6YXBbunX",
+                            "name": "post-007-h2-4-09-doi-ngu.webp",
+                            "mimeType": "image/webp",
+                            "isFolder": false,
+                            "size": 97254
+                          },
+                          {
+                            "id": "1-_B-tL6DWC4yzhbRXvliDgv8rrHUUhyF",
+                            "name": "post-008-h2-2-10-b2c-context.webp",
+                            "mimeType": "image/webp",
+                            "isFolder": false,
+                            "size": 61064
+                          },
+                          {
+                            "id": "1Tvdj-7HMcLe59G8Vw_TxTJraX1GXuT4C",
+                            "name": "post-008-h2-4-07-workshop.webp",
+                            "mimeType": "image/webp",
+                            "isFolder": false,
+                            "size": 101072
+                          }
+                        ]
+                      },
+                      {
+                        "id": "1GJP-l887LPU7HwVDtjYudpS5LHVQ49I8",
+                        "name": "Bài 3",
+                        "isFolder": true,
+                        "children": [
+                          {
+                            "id": "1iDT2uphGvMLauV_xKd3cRL6L3jFuU5Hd",
+                            "name": "post-006-h2-1-02-nguyen-lieu.webp",
+                            "mimeType": "image/webp",
+                            "isFolder": false,
+                            "size": 99726
+                          },
+                          {
+                            "id": "12zqXjd7SVSg3iVoG0QNZZJxmXCA_8Lry",
+                            "name": "post-006-h2-3-03-nghien-cuu.webp",
+                            "mimeType": "image/webp",
+                            "isFolder": false,
+                            "size": 40908
+                          },
+                          {
+                            "id": "1uP_A75zudbcPS7k_nvq6CJcsCQw-WqZt",
+                            "name": "post-006-h2-4-05-nha-may.webp",
+                            "mimeType": "image/webp",
+                            "isFolder": false,
+                            "size": 89286
+                          },
+                          {
+                            "id": "1HtSN2S0iTC0L-h6J6DjuvXJmgLu117Zm",
+                            "name": "post-008-h2-1-01-vung-dua.webp",
+                            "mimeType": "image/webp",
+                            "isFolder": false,
+                            "size": 97028
+                          }
+                        ]
+                      },
+                      {
+                        "id": "1qN5ijsUcNkQ_CIe8gvzxyc-bFQCbwk2P",
+                        "name": "Bài 4",
+                        "isFolder": true,
+                        "children": [
+                          {
+                            "id": "1qalxPGwB7IqUsL8rpZDJenSDa4Y7dE3x",
+                            "name": "post-006-h2-3-03-nghien-cuu.webp",
+                            "mimeType": "image/webp",
+                            "isFolder": false,
+                            "size": 40908
+                          },
+                          {
+                            "id": "1DJQcb21DBo3WrJCuK2nv36goM0LVVn6i",
+                            "name": "post-006-h2-4-05-nha-may.webp",
+                            "mimeType": "image/webp",
+                            "isFolder": false,
+                            "size": 89286
+                          },
+                          {
+                            "id": "1ev4sCwBaVQknu-EksgfnK6-vt1rC2YBs",
+                            "name": "post-008-h2-2-10-b2c-context.webp",
+                            "mimeType": "image/webp",
+                            "isFolder": false,
+                            "size": 61064
+                          },
+                          {
+                            "id": "17abG2yrXSmPbOezWeJaJrjwmRLZLSVpI",
+                            "name": "THUMBNAIL.webp",
+                            "mimeType": "image/webp",
+                            "isFolder": false,
+                            "size": 82416
+                          }
+                        ]
+                      },
+                      {
+                        "id": "1sl8z6xb063LbCsuCagBthWCPgItbLAUj",
+                        "name": "Bài 5",
+                        "isFolder": true,
+                        "children": [
+                          {
+                            "id": "16_byqzoMCI8zVl-lKiME2JHZXaUjGesY",
+                            "name": "post-004-h2-4-04-hanh-trinh.webp",
+                            "mimeType": "image/webp",
+                            "isFolder": false,
+                            "size": 82416
+                          },
+                          {
+                            "id": "120KFL9pcS2FmNzJEEt1FUeJ5RnBdX9H3",
+                            "name": "post-006-h2-3-03-nghien-cuu.webp",
+                            "mimeType": "image/webp",
+                            "isFolder": false,
+                            "size": 40908
+                          },
+                          {
+                            "id": "15KDl7yUh7XqnbVGtIkquRgaSY0WdwNEv",
+                            "name": "post-008-h2-2-10-b2c-context.webp",
+                            "mimeType": "image/webp",
+                            "isFolder": false,
+                            "size": 61064
+                          },
+                          {
+                            "id": "1Fwn7bzf3FcwoTpdQzH24Xeb2ITjgrrAt",
+                            "name": "THUMBNAIL.webp",
+                            "mimeType": "image/webp",
+                            "isFolder": false,
+                            "size": 92946
+                          }
+                        ]
+                      },
+                      {
+                        "id": "1BRIwc2dW4MRz6paN8g__ws3JtnyJeZD2",
+                        "name": "Bài 6",
+                        "isFolder": true,
+                        "children": [
+                          {
+                            "id": "1v08GiMeFJnrlL8vd2cmVqO13843nqPSm",
+                            "name": "post-003-h2-3-process-step-3.webp",
+                            "mimeType": "image/webp",
+                            "isFolder": false,
+                            "size": 66660
+                          },
+                          {
+                            "id": "1QS9lG9O3FNHGt-bfgZH8mhh61W2vGmMb",
+                            "name": "post-004-h2-4-04-hanh-trinh.webp",
+                            "mimeType": "image/webp",
+                            "isFolder": false,
+                            "size": 82416
+                          },
+                          {
+                            "id": "1Wl8qQxPSd4kYV6-jZkvV9uQE6j3EhmKv",
+                            "name": "post-008-h2-2-10-b2c-context.webp",
+                            "mimeType": "image/webp",
+                            "isFolder": false,
+                            "size": 61064
+                          },
+                          {
+                            "id": "19Oldi2b1ftdD2-YfCQ2CcUSKBluTqtrf",
+                            "name": "THUMBNAIL.webp",
+                            "mimeType": "image/webp",
+                            "isFolder": false,
+                            "size": 53050
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "1FM0AXGeOBY04Gm2JLjnORE-zO_uCpQcZ",
+                "name": "Mẹo vệ sinh nhà cửa",
+                "isFolder": true,
+                "children": [
+                  {
+                    "id": "1WCeXrDQbg3wAhiOEGKt16o4uL9u-BAdN",
+                    "name": "Mẹo dọn dẹp nhà cửa",
+                    "isFolder": true,
+                    "children": [
+                      {
+                        "id": "1DdBvj8ic8mVOAtrOT1ol6leAzA-CmvK8",
+                        "name": "1",
+                        "isFolder": true,
+                        "children": [
+                          {
+                            "id": "1XDD_JA_6_Ac5iwKVo_zLMjFlqv7hKdWZ",
+                            "name": "Anh-dai-dien-Fuwa-2.jpg",
+                            "mimeType": "image/jpeg",
+                            "isFolder": false,
+                            "size": 123760
+                          },
+                          {
+                            "id": "1FYZa7OuE0kzERbaw5td77U0obFtqwJB0",
+                            "name": "nuoc-lau-san-cong-nghiep-co-an-toan-khong.jpg",
+                            "mimeType": "image/jpeg",
+                            "isFolder": false,
+                            "size": 432054
+                          },
+                          {
+                            "id": "1aGgBMFtzj7yMTyc6zX43U24oFkYD1jy4",
+                            "name": "THUMB.jpg",
+                            "mimeType": "image/jpeg",
+                            "isFolder": false,
+                            "size": 246578
+                          }
+                        ]
+                      },
+                      {
+                        "id": "1dVLPNHEEIOYHAwcQZxzzNDUYyAZoVR1n",
+                        "name": "2",
+                        "isFolder": true,
+                        "children": [
+                          {
+                            "id": "1za8aIFDZ7uy5_TntkmwxhxhBLYP7jeTM",
+                            "name": "nen-su-dung-nuoc-lau-san-cong-nghiep-dung-cach.jpg",
+                            "mimeType": "image/jpeg",
+                            "isFolder": false,
+                            "size": 246578
+                          },
+                          {
+                            "id": "1ApUXEdpvQehbStwB1qn4jVzqmajHWh6L",
+                            "name": "nuoc-tay-lau-san-la-bien-phap-phong-benh-huu-ich.jpg",
+                            "mimeType": "image/jpeg",
+                            "isFolder": false,
+                            "size": 313445
+                          },
+                          {
+                            "id": "15zQmggE3luTq_59W-NvE5alPWSseC3hM",
+                            "name": "THUMB.jpg",
+                            "mimeType": "image/jpeg",
+                            "isFolder": false,
+                            "size": 123683
+                          }
+                        ]
+                      },
+                      {
+                        "id": "1YZCqjDcR5tI6xvrL37-BbCIy5YaENz-v",
+                        "name": "3",
+                        "isFolder": true,
+                        "children": [
+                          {
+                            "id": "16vAVgVOj5VJu1th-earyLYwYHOQUi3Vi",
+                            "name": "benh-vien-su-dung-cac-loai-nuoc-lau-san-diet-khuan-chong-con-trung.jpg",
+                            "mimeType": "image/jpeg",
+                            "isFolder": false,
+                            "size": 271344
+                          },
+                          {
+                            "id": "19iJDiqOTiN3W_Fr_alvcgh7MYpEHCrG4",
+                            "name": "nuoc-lau-san-chong-muoi-cua-benh-vien-fuwa3e-co-gi-dac-biet.jpg",
+                            "mimeType": "image/jpeg",
+                            "isFolder": false,
+                            "size": 203531
+                          },
+                          {
+                            "id": "1IFAl49uqxiAF210dkBeSbKHfAPNv290G",
+                            "name": "THUMB.jpg",
+                            "mimeType": "image/jpeg",
+                            "isFolder": false,
+                            "size": 311757
+                          }
+                        ]
+                      },
+                      {
+                        "id": "1vBjREHbuvLESCo66sBvSsoJRM9F2o-_L",
+                        "name": "4",
+                        "isFolder": true,
+                        "children": [
+                          {
+                            "id": "1TKAtSRIaMSC6ujUSWw593iWt0TY7pD9e",
+                            "name": "cac-buc-tuong-phong-tam-la-noi-chua-nhieu-vi-khuan.jpg",
+                            "mimeType": "image/jpeg",
+                            "isFolder": false,
+                            "size": 192516
+                          },
+                          {
+                            "id": "1wO_sEzAuhHLWRnAiVfleAEDoYluuk2AN",
+                            "name": "do-truc-tiep-nuoc-tay-rua-tren-san-nha-khong-giup-tang-hieu-qua-lam-sach.jpg",
+                            "mimeType": "image/jpeg",
+                            "isFolder": false,
+                            "size": 170722
+                          },
+                          {
+                            "id": "1J9_HFnvl-f8CJUNxHXY52fk6J9Zifq7T",
+                            "name": "THUMB.jpg",
+                            "mimeType": "image/jpeg",
+                            "isFolder": false,
+                            "size": 244977
+                          }
+                        ]
+                      },
+                      {
+                        "id": "1Im4agcx_tddz8b5Trl2CN97OY0U-s8qI",
+                        "name": "5",
+                        "isFolder": true,
+                        "children": [
+                          {
+                            "id": "10RCU6tilkxfHe_fm6dYR2KM9aDUsAOYw",
+                            "name": "Anh-dai-dien-Fuwa-2.jpg",
+                            "mimeType": "image/jpeg",
+                            "isFolder": false,
+                            "size": 123760
+                          },
+                          {
+                            "id": "1zt0TcwVLs6XVIncyXBwtv6hAB9HkArY7",
+                            "name": "nuoc-lau-san-diet-khuan-duoi-muoi-anti-in.jpg",
+                            "mimeType": "image/jpeg",
+                            "isFolder": false,
+                            "size": 152647
+                          },
+                          {
+                            "id": "1a2_Cykr0lMtr93l-_8HvQ9YRqlBmWx4j",
+                            "name": "nuoc-lau-san-gift.jpg",
+                            "mimeType": "image/jpeg",
+                            "isFolder": false,
+                            "size": 122402
+                          },
+                          {
+                            "id": "1U-rGGLOMVepx7Em0YFofRQLAClyT4AKf",
+                            "name": "nuoc-lau-san-nha-net-huong-bac-ha.jpg",
+                            "mimeType": "image/jpeg",
+                            "isFolder": false,
+                            "size": 127742
+                          },
+                          {
+                            "id": "1yt9dxH3iN4xkWKZIhIeGf1A6JG9QGqJv",
+                            "name": "THUMB.jpg",
+                            "mimeType": "image/jpeg",
+                            "isFolder": false,
+                            "size": 262209
+                          }
+                        ]
+                      },
+                      {
+                        "id": "19eMkhRixCVJ48iXC_eUMekGbrij3DoTm",
+                        "name": "6",
+                        "isFolder": true,
+                        "children": [
+                          {
+                            "id": "1Ht0FidEU0r6RvEEZDcV2FOOU3UHSMLbB",
+                            "name": "nuc-lau-san-fuwa3e-1.jpg",
+                            "mimeType": "image/jpeg",
+                            "isFolder": false,
+                            "size": 292291
+                          },
+                          {
+                            "id": "16tIDrbrwQxU9n5JX2zixddDfFLMWRrNh",
+                            "name": "nuoc-lau-san-organic-an-toan-hon-nuoc-lau-san-cong-nghiep.jpg",
+                            "mimeType": "image/jpeg",
+                            "isFolder": false,
+                            "size": 277689
+                          },
+                          {
+                            "id": "1eHtvAonweYD8PXXyQqUmUG9gp0qI7nHM",
+                            "name": "nuoc-lau-san-sinh-hoc-fuwa3e-an-toan-cho-tre-nho.jpg",
+                            "mimeType": "image/jpeg",
+                            "isFolder": false,
+                            "size": 262319
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "id": "1Pat8gA2E8dLEjZY774GsM4R7H-nXe7k3",
+                    "name": "Mẹo giặt giũ và chăm sóc quần áo",
+                    "isFolder": true,
+                    "children": []
+                  },
+                  {
+                    "id": "1wRMq94Lg2cF6onEJFCfhF85AeSMIaYur",
+                    "name": "Mẹo vệ sinh nhà bếp",
+                    "isFolder": true,
+                    "children": [
+                      {
+                        "id": "1Yiou5xXcgTt8QlVm2ukHTDzn0KhWTl_7",
+                        "name": "bot-rua-chen.jpg",
+                        "mimeType": "image/jpeg",
+                        "isFolder": false,
+                        "size": 100156
+                      },
+                      {
+                        "id": "1Y3GVAXjfFPPsR5TgPp-WLmbzuKQVutw2",
+                        "name": "dung-dich-tu-chanh-va-giam-khu-mui-tanh-ca-hieu-qua.jpg",
+                        "mimeType": "image/jpeg",
+                        "isFolder": false,
+                        "size": 206405
+                      },
+                      {
+                        "id": "1ZwpnC-m-2rkQ0ojkRpDoPSgwEJ_wbom4",
+                        "name": "gel-rua-chen-cho-may-1.jpg",
+                        "mimeType": "image/jpeg",
+                        "isFolder": false,
+                        "size": 248238
+                      },
+                      {
+                        "id": "1i67EeJgIbSQBOMtRoS5F02QWs6oDkUM1",
+                        "name": "khu-mui-tanh-ca-bang-dung-dich-enzyme-sinh-hoc.jpg",
+                        "mimeType": "image/jpeg",
+                        "isFolder": false,
+                        "size": 558277
+                      },
+                      {
+                        "id": "17lLKsT74PAc7tDEPM9J6IqlayGox3oyI",
+                        "name": "khu-mui-tanh-ca-bang-gung.jpg",
+                        "mimeType": "image/jpeg",
+                        "isFolder": false,
+                        "size": 245765
+                      },
+                      {
+                        "id": "1MiRxqrbs5IAQHSOcoeOk4xtW5gaJ5DUJ",
+                        "name": "khu-mui-tanh-ca-truoc-khi-che-bien.jpg",
+                        "mimeType": "image/jpeg",
+                        "isFolder": false,
+                        "size": 296032
+                      },
+                      {
+                        "id": "1g8vLXZF39RJJyJivAiumwp3SNAr84nZ-",
+                        "name": "nuoc-ngam-khu-doc-thuc-pham-enzyco.jpg",
+                        "mimeType": "image/jpeg",
+                        "isFolder": false,
+                        "size": 216537
+                      },
+                      {
+                        "id": "1LzDhwWpcDUj2K7Rzct1bnUAKABjv7D3W",
+                        "name": "nuoc-ngam-khu-doc-thuc-pham-resparkle.jpg",
+                        "mimeType": "image/jpeg",
+                        "isFolder": false,
+                        "size": 230753
+                      },
+                      {
+                        "id": "1Lnpv9mONbEnICfYu8lrSrjixLRnsXtfI",
+                        "name": "nuoc-ngam-rua-thuc-pham-3.jpg",
+                        "mimeType": "image/jpeg",
+                        "isFolder": false,
+                        "size": 303562
+                      },
+                      {
+                        "id": "1gddz7mb7Q7BsImJ6OwVNB75qIxxiSDj0",
+                        "name": "nuoc-rua-chen-fuwa3e-duoc-trung-bay-tai-mot-cua-hang-dai-ly.jpg",
+                        "mimeType": "image/jpeg",
+                        "isFolder": false,
+                        "size": 160371
+                      },
+                      {
+                        "id": "1OPP7-bFSijvbbI3zP8HlUI0IOsR5GTh-",
+                        "name": "nuoc-rua-chen-huu-co-bo-hon-ecocare.jpg",
+                        "mimeType": "image/jpeg",
+                        "isFolder": false,
+                        "size": 230984
+                      },
+                      {
+                        "id": "1D88PuqkBDLDl-WpH0YKWsH0_i19Ek4-A",
+                        "name": "nuoc-rua-chen-huu-co-lerutan.jpg",
+                        "mimeType": "image/jpeg",
+                        "isFolder": false,
+                        "size": 357797
+                      },
+                      {
+                        "id": "1E3iJofpQSxeXzTinuqrEuv6_sHU-RuQi",
+                        "name": "Nuoc-rua-chen.png",
+                        "mimeType": "image/png",
+                        "isFolder": false,
+                        "size": 2440518
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "1aFR-L1ZUcMai6E_cosZXlBR8rqw2rozs",
+                "name": "Tin tức - Sự kiện",
+                "isFolder": true,
+                "children": []
+              }
+            ]
+          },
+          {
+            "id": "1Hyc3DALgGWClk6bkpyAhB1HvMtp8NozH",
+            "name": "ẢNH THUMBNAIL CHO TỪNG BÀI VIẾT",
+            "isFolder": true,
+            "children": [
+              {
+                "id": "17enMhyRa0r--veLo5qNGt5JPBpgZBf1G",
+                "name": "CẨM NANG SẢN PHẨM TẨY RỬA",
+                "isFolder": true,
+                "children": [
+                  {
+                    "id": "1DXYPZZNDBsz7n-taHIklTqUYCs2wwD0S",
+                    "name": "THUMB SẢN PHẨM TẨY RỬA",
+                    "isFolder": true,
+                    "children": [
+                      {
+                        "id": "1ZRyCrDAbL8Qe3d7yBzS5nSPPmm5plTyF",
+                        "name": "Bài 15: Cách đọc nhãn thành phần sản phẩm FUWA3E Bio chuẩn xác",
+                        "mimeType": "image/jpeg",
+                        "isFolder": false,
+                        "size": 147041
+                      },
+                      {
+                        "id": "14ZQ0nSrJNXg4jFqAdpyMSLee-le2d6cj",
+                        "name": "Bài 16: Sản phẩm thân thiện môi trường FUWA3E Bio có gì đặc biệt?.jpg",
+                        "mimeType": "image/jpeg",
+                        "isFolder": false,
+                        "size": 158171
+                      },
+                      {
+                        "id": "1xda-pvxdvsZqmgCtOMPn2sORMq6jmJ9S",
+                        "name": "Bài 17: Cơ chế làm sạch của xà phòng và nước rửa tay y tế khác gì?.jpg",
+                        "mimeType": "image/jpeg",
+                        "isFolder": false,
+                        "size": 111366
+                      },
+                      {
+                        "id": "1nazJgHePKXPZBwLSdA1lpwLo9LAkqFN2",
+                        "name": "Bài 19: Da tay bị khô: Chọn nước rửa tay dưỡng ẩm cho da nhạy cảm.jpg",
+                        "mimeType": "image/jpeg",
+                        "isFolder": false,
+                        "size": 129717
+                      },
+                      {
+                        "id": "1fy5ZMAQ8yBxHNKFrUFuQhSLr7WgF_E5i",
+                        "name": "Bài 40: Cách làm enzyme từ vỏ dứa và 5 công thức tẩy rửa tự nhiên.jpg",
+                        "mimeType": "image/jpeg",
+                        "isFolder": false,
+                        "size": 128868
+                      },
+                      {
+                        "id": "1gZLD0Bs3UgxMdzmAA8nUkyB91ry9oNJ-",
+                        "name": "Bài 41: Phụ phẩm nông nghiệp và 4 cách dùng baking soda tẩy rửa tại nhà.jpg",
+                        "mimeType": "image/jpeg",
+                        "isFolder": false,
+                        "size": 109452
+                      }
+                    ]
+                  },
+                  {
+                    "id": "1LA5xqjqgupcF6gpRDH0cLYfe9E1VFz6i",
+                    "name": "THUMB ĐÁNH GIÁ AN TOÀN",
+                    "isFolder": true,
+                    "children": [
+                      {
+                        "id": "13x5BNJsbF4fLtvdOvTaek0eIuBElLAp5",
+                        "name": "Bài 78: Cách đọc giá FUWA3E theo dung tích, combo và giải pháp nạp lại.webp",
+                        "mimeType": "image/webp",
+                        "isFolder": false,
+                        "size": 97028
+                      },
+                      {
+                        "id": "1tBqTp6oYqdUvG-GK_1zkdIZzlioS8Uvk",
+                        "name": "Bài 79: Mua FUWA3E ở đâu? Cách kiểm tra kênh chính hãng và điểm refill.webp",
+                        "mimeType": "image/webp",
+                        "isFolder": false,
+                        "size": 61064
+                      },
+                      {
+                        "id": "1G8FDdHPiSzK-cEfawfg1JnDE2lqsorNR",
+                        "name": "Bài 80: FUWA3E khác gì? Cách nhận diện greenwashing bằng dữ liệu.webp",
+                        "mimeType": "image/webp",
+                        "isFolder": false,
+                        "size": 99726
+                      },
+                      {
+                        "id": "10aTZ-AboOZ38nwyWucSdhaSNEpIDZjCD",
+                        "name": "Bài 81: FUWA3E có tốt không? Đọc giấy kiểm định chất lượng sản phẩm.webp",
+                        "mimeType": "image/webp",
+                        "isFolder": false,
+                        "size": 82416
+                      },
+                      {
+                        "id": "1fMTd6PmZw5TnULTkdx04w5u-xyrIT8l7",
+                        "name": "Bài 82: Nước giặt FUWA3E: Đọc thành phần nước giặt theo nhu cầu.webp",
+                        "mimeType": "image/webp",
+                        "isFolder": false,
+                        "size": 92946
+                      },
+                      {
+                        "id": "1GODyY886RF6P9HPVQ47HJLYwrrUZQtN2",
+                        "name": "Bài 83: FUWA3E Home Care gồm những gì? Chọn theo chuẩn an toàn sinh học.webp",
+                        "mimeType": "image/webp",
+                        "isFolder": false,
+                        "size": 53050
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "1u4tiy2CZXm_9fhGH6aSHEj3k4qFft4jK",
+                "name": "MẸO VỆ SINH NHÀ CỬA",
+                "isFolder": true,
+                "children": [
+                  {
+                    "id": "1ZGSUeNisgQxNDFYl1wGsmtheQAbloPI1",
+                    "name": "THUMB MẸO DỌN DẸP NHÀ CỬA",
+                    "isFolder": true,
+                    "children": [
+                      {
+                        "id": "1zc-zZBN7N0kxFYan2sIQYUe98_-mkU6Y",
+                        "name": "Bài 1: Thành phần nước lau sàn: Cách đọc nhãn để chọn loại an toàn.jpg",
+                        "mimeType": "image/jpeg",
+                        "isFolder": false,
+                        "size": 246578
+                      },
+                      {
+                        "id": "1QFExgQCiWlbyndQYm64EOhCKbXfzzKEA",
+                        "name": "Bài 2: Nước lau sàn sinh học: Giải pháp làm sạch an toàn cho cả gia đình.jpg",
+                        "mimeType": "image/jpeg",
+                        "isFolder": false,
+                        "size": 123683
+                      },
+                      {
+                        "id": "1T2QfzTx_Fph71IJFD7F49H8zuhyN0uot",
+                        "name": "Bài 3: Nước lau sàn chanh sả: Cách chọn loại an toàn, hỗ trợ đuổi muỗi.jpg",
+                        "mimeType": "image/jpeg",
+                        "isFolder": false,
+                        "size": 311757
+                      },
+                      {
+                        "id": "1iIdC9mO7lNbpZiZrDU-xRbNbUKqg_Rbk",
+                        "name": "Bài 4: Dung dịch vệ sinh nhà tắm: 5 sai lầm tẩy rửa cần tránh ngay.jpg",
+                        "mimeType": "image/jpeg",
+                        "isFolder": false,
+                        "size": 244977
+                      },
+                      {
+                        "id": "1gRkwXSpMtMjO5BVA5sJXsLFkpAF1HJqs",
+                        "name": "Bài 5: Nước lau sàn loại nào thơm? Top các loại nước lau sàn được ưa chuộng.jpg",
+                        "mimeType": "image/jpeg",
+                        "isFolder": false,
+                        "size": 262209
+                      },
+                      {
+                        "id": "1dKyONvZty1SaSyCD5CDXBHrh0x15Uw6f",
+                        "name": "Bài 6: Nước lau sàn nào tốt? Top đại lý nước lau sàn uy tín hiện nay.jpg",
+                        "mimeType": "image/jpeg",
+                        "isFolder": false,
+                        "size": 277689
+                      }
+                    ]
+                  },
+                  {
+                    "id": "1idSPnw6VmUhssSPaS0YVJhOQlwtc2otS",
+                    "name": "THUMB MẸO GIẶT GIŨ \\u0026 CHĂM SÓC QUẦN ÁO",
+                    "isFolder": true,
+                    "children": [
+                      {
+                        "id": "1awodriwU_RhPhrO6YT-I12X3ZtMzmy_v",
+                        "name": "Bài 1: Thành phần nước giặt hữu cơ: Cách nhận biết và nơi mua uy tín.jpg",
+                        "mimeType": "image/jpeg",
+                        "isFolder": false,
+                        "size": 144134
+                      },
+                      {
+                        "id": "1tZT-mtWq7C2wdFbCwiDFo0KtXt9kRHE0",
+                        "name": "Bài 2: Thành phần nước giặt không chất tẩy hóa học: Top 3 sự thật cần biết",
+                        "mimeType": "image/jpeg",
+                        "isFolder": false,
+                        "size": 210573
+                      },
+                      {
+                        "id": "1aYsZKN11naVXZGs2z0nlWc-4QeEDoAXf",
+                        "name": "Bài 3: Nước giặt đồ lót: 4 lưu ý quan trọng bảo vệ sức khỏe vùng nhạy cảm.jpg",
+                        "mimeType": "image/jpeg",
+                        "isFolder": false,
+                        "size": 182855
+                      },
+                      {
+                        "id": "12h5nUMGvctRdi2qhMyoHiJcIjcATyjdu",
+                        "name": "Bài 4: Nước giặt cửa trước: Cách chọn chuẩn ít bọt, sạch sâu, bền máy.jpg",
+                        "mimeType": "image/jpeg",
+                        "isFolder": false,
+                        "size": 271596
+                      },
+                      {
+                        "id": "1VToYOWBI6UjkrNeHNdAn7Hs8TDp1JiPR",
+                        "name": "Bài 5: Thành phần nước giặt xả: 2 bí mật nhãn hàng không muốn bạn biết.jpg",
+                        "mimeType": "image/jpeg",
+                        "isFolder": false,
+                        "size": 297910
+                      }
+                    ]
+                  },
+                  {
+                    "id": "1RZcuH3FZSE9o7kyIZJcS8154wGF17ySV",
+                    "name": "THUMB MẸO VỆ SINH NHÀ BẾP",
+                    "isFolder": true,
+                    "children": [
+                      {
+                        "id": "1mMLULfA0qSZdpLBPPwVQrEuca-KoFbHp",
+                        "name": "Bài 1: Nước rửa chén cho máy rửa chén: Chọn sao để sạch, an toàn?.jpg",
+                        "mimeType": "image/jpeg",
+                        "isFolder": false,
+                        "size": 248238
+                      },
+                      {
+                        "id": "12_6n27k95RPdlRDQGZcDNGx_xSzJ52L5",
+                        "name": "Bài 2: Gel rửa bát loại nào tốt? Cách chọn chuẩn cho khí hậu ẩm VN.jpg",
+                        "mimeType": "image/jpeg",
+                        "isFolder": false,
+                        "size": 100156
+                      },
+                      {
+                        "id": "1B5c5-9ATxjITEMUV9yEi7L3B3b5iNqG8",
+                        "name": "Bài 3: Nước rửa rau củ và 7 mẹo khử mùi tanh cá nhanh tại bếp.jpg",
+                        "mimeType": "image/jpeg",
+                        "isFolder": false,
+                        "size": 558277
+                      },
+                      {
+                        "id": "1Y_NIVqiaBzihTmnD7ZHotgXmV5FOTR02",
+                        "name": "Bài 4: Cách dùng nước rửa rau củ và 3 nhóm giải pháp khử mùi tanh cá.jpg",
+                        "mimeType": "image/jpeg",
+                        "isFolder": false,
+                        "size": 296032
+                      },
+                      {
+                        "id": "1aTpeK2g-8ZlEYU9CaihHtValD0ksGq2m",
+                        "name": "Bài 5: Nước rửa rau củ enzyme: Cách ngâm rửa thực phẩm sạch an toàn.jpg",
+                        "mimeType": "image/jpeg",
+                        "isFolder": false,
+                        "size": 303562
+                      },
+                      {
+                        "id": "1Ldm242OqwSn2odLknVv13fP5GjyhQ5xw",
+                        "name": "Bài 6: Nước rửa chén không mùi: Giải pháp dịu nhẹ cho da nhạy cảm.jpg",
+                        "mimeType": "image/jpeg",
+                        "isFolder": false,
+                        "size": 38807
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "1UcmC9WLTX9rb4FHMBg_gbJE_xCw0YTP9",
+                "name": "TIN TỨC - SỰ KIỆN",
+                "isFolder": true,
+                "children": [
+                  {
+                    "id": "1SGEPYZInv1UHEN7nwfJ3IXAnrxJpQhrc",
+                    "name": "Bài 1: Eco-Enzyme vỏ dứa FUWA3E: Hành trình tái sinh phụ phẩm bền vững.jpg",
+                    "mimeType": "image/jpeg",
+                    "isFolder": false,
+                    "size": 112325
+                  },
+                  {
+                    "id": "11fHhTa3vIw4EOKb57vIx9Bt6NHwJYnnr",
+                    "name": "Bài 2: Refill FUWA3E: Hành trình sống xanh với hơn 200 trạm đong đầy.jpg",
+                    "mimeType": "image/jpeg",
+                    "isFolder": false,
+                    "size": 351239
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "1Z2fCWqAnr4-O3ZyMl47W_JD5Zpq4rX6L",
+        "name": "FOOTER",
+        "isFolder": true,
+        "children": [
+          {
+            "id": "1fOA9GeDntwGvK8Uim7jWn6XS5rqMh_LG",
+            "name": "3x",
+            "isFolder": true,
+            "children": [
+              {
+                "id": "1Xjz3k6Hpkho5CLPVrd41hFAY7TSyvcJo",
+                "name": "Facebook@3x.png",
+                "mimeType": "image/png",
+                "isFolder": false,
+                "size": 15639
+              },
+              {
+                "id": "13TGxx8xb0WrUiBPBJijlxtApV8ORtoVF",
+                "name": "Ins@3x.png",
+                "mimeType": "image/png",
+                "isFolder": false,
+                "size": 23522
+              },
+              {
+                "id": "1LJS3aYk-6G_0aGtIh_w0_bCGwRx3h3pP",
+                "name": "Linked@3x.png",
+                "mimeType": "image/png",
+                "isFolder": false,
+                "size": 12256
+              },
+              {
+                "id": "1_K_tga841hDY61vCwURfofwriN26kzRk",
+                "name": "Tiktok@3x.png",
+                "mimeType": "image/png",
+                "isFolder": false,
+                "size": 16793
+              },
+              {
+                "id": "1J0mLR9Rle95yRW2N_734_jQ0EfXPiYBK",
+                "name": "Twitter@3x.png",
+                "mimeType": "image/png",
+                "isFolder": false,
+                "size": 14000
+              },
+              {
+                "id": "1VCrFcLObsKJKS1ofzSjo7G2jrigIf7AY",
+                "name": "Youtube@3x.png",
+                "mimeType": "image/png",
+                "isFolder": false,
+                "size": 12709
+              },
+              {
+                "id": "1sY7RWJ-uiUgi0nMrce_GTVdxM7yITiiH",
+                "name": "Zalo@3x.png",
+                "mimeType": "image/png",
+                "isFolder": false,
+                "size": 17251
+              }
+            ]
+          },
+          {
+            "id": "1Ye-pcKRk7ExAESGtHkdImRhngJ6pslyR",
+            "name": "eco.jpg",
+            "mimeType": "image/jpeg",
+            "isFolder": false,
+            "size": 11063
+          },
+          {
+            "id": "1tpF_Rc0OooosNlPha4hs9A3bPjj-x90A",
+            "name": "fuselab.png",
+            "mimeType": "image/png",
+            "isFolder": false,
+            "size": 14111
+          },
+          {
+            "id": "1DYi6Q60iY9Pm7iQel9rV70c59-9csfTc",
+            "name": "pineboo.png",
+            "mimeType": "image/png",
+            "isFolder": false,
+            "size": 27539
+          },
+          {
+            "id": "1NJgqWmdSN6PBabSWHVEZqZa1EncDXcWW",
+            "name": "refill.jpg",
+            "mimeType": "image/jpeg",
+            "isFolder": false,
+            "size": 10560
+          },
+          {
+            "id": "15ZOoqLBmbMuAIxscMmQjYTSFv0r77lKj",
+            "name": "sweetie.jpg",
+            "mimeType": "image/jpeg",
+            "isFolder": false,
+            "size": 21595
+          }
+        ]
+      },
+      {
+        "id": "1DWn0AdUIUoZt3ncHA00yO1VTymHfI4kC",
+        "name": "ĐIỀU HƯỚNG CHÍNH",
+        "isFolder": true,
+        "children": [
+          {
+            "id": "1fH5fUboLIU-GcM4uzGPJVOGF0zQ6GS-5",
+            "name": "LOGO",
+            "isFolder": true,
+            "children": [
+              {
+                "id": "1OuQbeqgg46p6WYsEL6LexgQHU4siKgdZ",
+                "name": "LOGO WEBSITE.png",
+                "mimeType": "image/png",
+                "isFolder": false,
+                "size": 16519
+              }
+            ]
+          },
+          {
+            "id": "1HEq87iusyzKcSIK9ZPo1zu6bUVaNBrdt",
+            "name": "3255265-200.png",
+            "mimeType": "image/png",
+            "isFolder": false,
+            "size": 3355
+          },
+          {
+            "id": "1wuaK1S9-3PM40_4_qlZkAlZzbv5kYBzG",
+            "name": "44338.png",
+            "mimeType": "image/png",
+            "isFolder": false,
+            "size": 8893
+          },
+          {
+            "id": "13dFegeGF9JwEtTleo5QSDvG5G4qe3jQr",
+            "name": "9055398.png",
+            "mimeType": "image/png",
+            "isFolder": false,
+            "size": 5835
+          }
+        ]
+      }
+    ]
+  }
+}
