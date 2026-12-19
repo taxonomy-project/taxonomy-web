@@ -33,6 +33,13 @@ Kho npm Workspaces cho hai ứng dụng Next.js App Router dùng chung cơ sở 
 - Analytics dùng event và thuộc tính trong allowlist. Không ghi PII hoặc URL đầy đủ. Chỉ ghi success sau lưu đơn.
 - Không commit secret, cookie, file môi trường thật, bản sao dữ liệu, tài liệu SRS mật hoặc nội dung khách hàng chưa duyệt.
 
+## Bộ nhớ dự án
+
+- Khi bắt đầu nhiệm vụ, đọc [memory/README.md](memory/README.md) rồi mở các tệp memory liên quan. Với thay đổi kiến trúc, dữ liệu, thiết kế hoặc deploy, xem quyết định gần nhất về chủ đề đó.
+- Đối chiếu nội dung memory với tài liệu dự án, mã nguồn hiện hành và bằng chứng đã kiểm chứng. Phạm vi, quyền truy cập và hành vi ứng dụng lấy từ yêu cầu đã duyệt và nguồn tương ứng trong repo.
+- Trước khi kết thúc nhiệm vụ hoặc mở PR, rà soát thông tin cần giữ lại. Khi có thay đổi lâu dài, cập nhật đúng mục trong `memory/` cùng thay đổi hiện tại. Ghi quyết định đã chốt vào cuối `decisions.md` theo mẫu, bài học đã kiểm chứng vào `lessons.md`, quy ước lâu dài vào `preferences.md`, mục tiêu hoặc phân công đã xác nhận vào `user.md` hoặc `people.md`. Giữ lịch sử khi thay thế một quyết định.
+- Viết ngắn, dùng tiếng Việt, dẫn nguồn. Chỉ lưu thông tin phù hợp với repo công khai. Không chép secret, dữ liệu khách hàng hoặc nhật ký tiến độ từng việc.
+
 ## Kiểm tra và bàn giao
 
 - `npm ci`, `npm run dev`, `npm run dev:web`, `npm run dev:admin`.
