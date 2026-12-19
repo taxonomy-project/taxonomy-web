@@ -2,8 +2,8 @@
 
 ## Build từng workspace của Vercel
 
-- **Dấu hiệu** Build biên dịch xong nhưng Next.js báo thiếu TypeScript hoặc `@types/node` khi Vercel cài dependency theo từng app.
-- **Cách tránh lặp lại** Khai báo TypeScript, các gói kiểu cần thiết và Node.js `24.x` ở cả hai app. Với thay đổi liên quan đến dependency hoặc build, kiểm tra từng app sau khi cài riêng workspace với `--include-workspace-root=false`. Xem [cấu hình Web](../apps/web/package.json), [cấu hình Admin](../apps/admin/package.json) và [PR #1](https://github.com/taxonomy-project/taxonomy-web/pull/1).
+- **Dấu hiệu** Build biên dịch xong nhưng Next.js báo thiếu TypeScript, `@types/node` hoặc `vitest` (khi app có file `*.test.ts`) do Vercel cài dependency theo từng app mà không cài `devDependencies` ở root.
+- **Cách tránh lặp lại** Khai báo TypeScript, các gói kiểu cần thiết và Node.js `24.x` ở cả hai app, đồng thời tách `tsconfig.build.json` (loại `src/**/*.test.ts(x)`) qua `typescript.tsconfigPath` trong `next.config.ts` để `next build` không quét file test Vitest trong khi `npm run typecheck` ở local vẫn kiểm tra đủ. Với thay đổi liên quan đến dependency hoặc build, kiểm tra từng app sau khi cài riêng workspace với `--include-workspace-root=false`. Xem [cấu hình Web](../apps/web/package.json), [tsconfig build Web](../apps/web/tsconfig.build.json), [cấu hình Admin](../apps/admin/package.json) và [PR #1](https://github.com/taxonomy-project/taxonomy-web/pull/1).
 
 ## Cài dependency khi Next.js đang chạy trên Windows
 
