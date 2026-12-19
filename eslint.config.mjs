@@ -14,6 +14,12 @@ export default defineConfig([
     files: ['apps/admin/**/*.{ts,tsx}'],
     settings: { next: { rootDir: 'apps/admin' } },
   },
+  {
+    files: ['packages/ui/**/*.{ts,tsx}'],
+    rules: {
+      '@next/next/no-html-link-for-pages': 'off',
+    },
+  },
   globalIgnores([
     '**/.next/**',
     '**/next-env.d.ts',
