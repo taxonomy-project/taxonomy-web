@@ -39,3 +39,10 @@ Thêm quyết định mới ở cuối tệp. Ghi ngày chốt, lý do và ngu�
 - **Lý do và lựa chọn** Giữ URL ngắn đúng `docs/flow.md` mà không xung đột sibling dynamic routes của Next.js App Router, đồng thời hạn chế sửa file dùng chung khi hai nhánh feature triển khai song song.
 - **Hệ quả** Luồng 1 và Luồng 2 dùng chung hợp đồng từ PR Foundation; việc tải và gắn ảnh Drive tách sang PR riêng sau giai đoạn UI.
 - **Nguồn** [routes.ts](../apps/web/src/lib/routes.ts), [types.ts](../apps/web/src/data/types.ts), [TASK_SPLIT.md](../docs/TASK_SPLIT.md), [design.md](../docs/design.md).
+
+## 2026-12-19 - Tách Content Repository cho 11 mẫu trang Luồng 2
+
+- **Quyết định** Mọi trang Home, Về FUWA3E, Eco-Enzyme, Blog 32 bài, Liên hệ và 5 trang Chính sách đều đọc dữ liệu và validate form liên hệ qua tầng `apps/web/src/data/repositories/content.ts` thay vì import trực tiếp dữ liệu tĩnh trong JSX.
+- **Lý do và lựa chọn** Giữ ranh giới sạch với Luồng 1 (tạm tách 3 SP bán chạy & 2 Combo Home tại `data/home.ts`) và cho phép Track 3 đổi adapter sang bảng Supabase (`articles`, `contact_messages`) mà không phải sửa lại UI.
+- **Hệ quả** Khi Luồng 1 merge, chỉ cần nối import sản phẩm/combo Home sang `data/products.ts` và `data/promotions.ts`; khi Track 3 hoàn tất, thay implementation bên trong `content.ts`.
+- **Nguồn** [content.ts](../apps/web/src/data/repositories/content.ts), [TASK_SPLIT.md](../docs/TASK_SPLIT.md).
