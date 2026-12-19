@@ -1,6 +1,10 @@
+'use client';
+
+import type { MouseEvent } from 'react';
 import { cn } from '../../utils';
 
 export interface SiteFooterProps {
+  onNavigate?: (href: string) => void;
   className?: string;
 }
 
@@ -32,12 +36,21 @@ const ABOUT_LINKS = [
 const SUPPORT_LINKS = [
   { label: 'Hỏi đáp (FAQ)', href: '/chinh-sach/hoi-dap' },
   { label: 'Hướng dẫn mua hàng', href: '/chinh-sach/huong-dan-mua-hang' },
-  { label: 'Chính sách mua hàng', href: '/chinh-sach/chinh-sach-mua-hang' },
-  { label: 'Giải quyết khiếu nại', href: '/chinh-sach/khieu-nai' },
-  { label: 'Liên hệ với chúng tôi', href: '/lien-he' },
+  { label: 'Chính sách bán hàng', href: '/chinh-sach/chinh-sach-ban-hang' },
+  {
+    label: 'Chính sách giải quyết khiếu nại',
+    href: '/chinh-sach/giai-quyet-khieu-nai',
+  },
+  { label: 'Liên hệ chúng tôi', href: '/lien-he' },
 ];
 
-export function SiteFooter({ className }: SiteFooterProps) {
+export function SiteFooter({ onNavigate, className }: SiteFooterProps) {
+  const handleLinkClick = (e: MouseEvent<HTMLAnchorElement>, href: string) => {
+    if (!onNavigate) return;
+    e.preventDefault();
+    onNavigate(href);
+  };
+
   return (
     <footer
       className={cn(
@@ -68,6 +81,7 @@ export function SiteFooter({ className }: SiteFooterProps) {
                 <li key={link.href}>
                   <a
                     href={link.href}
+                    onClick={(e) => handleLinkClick(e, link.href)}
                     className="transition hover:text-[var(--color-brand-green)] hover:underline"
                   >
                     {link.label}
@@ -86,6 +100,7 @@ export function SiteFooter({ className }: SiteFooterProps) {
                 <li key={link.href}>
                   <a
                     href={link.href}
+                    onClick={(e) => handleLinkClick(e, link.href)}
                     className="transition hover:text-[var(--color-brand-green)] hover:underline"
                   >
                     {link.label}
@@ -104,6 +119,7 @@ export function SiteFooter({ className }: SiteFooterProps) {
                 <li key={link.href}>
                   <a
                     href={link.href}
+                    onClick={(e) => handleLinkClick(e, link.href)}
                     className="transition hover:text-[var(--color-brand-green)] hover:underline"
                   >
                     {link.label}
@@ -171,6 +187,7 @@ export function SiteFooter({ className }: SiteFooterProps) {
           </p>
           <a
             href="/chinh-sach/thong-bao-phap-ly"
+            onClick={(e) => handleLinkClick(e, '/chinh-sach/thong-bao-phap-ly')}
             className="shrink-0 font-extrabold underline underline-offset-2 hover:text-[var(--color-brand-green)]"
           >
             THÔNG BÁO PHÁP LÝ

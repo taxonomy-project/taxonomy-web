@@ -25,3 +25,17 @@ Thêm quyết định mới ở cuối tệp. Ghi ngày chốt, lý do và ngu�
 - **Quyết định** Storefront dùng tokens và component FUWA3E từ `@taxonomy/ui`. Admin dùng shadcn/ui cho trang nghiệp vụ và có Blueprint tại `/dev/blueprint`.
 - **Lý do và lựa chọn** Đặt tokens và component dùng chung trong một package giúp storefront và Blueprint cùng theo đặc tả. Sao chép component hoặc token sang từng app sẽ tạo nhiều nơi phải đồng bộ.
 - **Hệ quả** Khi thay đổi component dùng chung, cập nhật cả đặc tả và Blueprint. Xem [PR #2](https://github.com/taxonomy-project/taxonomy-web/pull/2), [đặc tả thiết kế](../docs/design.md) và [quy tắc UI](../AGENTS.md#giao-diện-design-tokens-và-blueprint).
+
+## 2026-12-19 - Auth khách hàng Storefront bằng Supabase SSR với cookie riêng
+
+- **Quyết định** Dùng Supabase Auth SSR (`@supabase/ssr`) với cookie `taxonomy-web-session` (`httpOnly`, `SameSite=Lax`), `apps/web/src/proxy.ts` và Server Actions thay vì mock auth; giữ giỏ hàng bằng `localStorage` cho cả khách chưa đăng nhập.
+- **Lý do và lựa chọn** Tránh phải viết lại hợp đồng Auth khi nối backend và tách biệt hoàn toàn cookie phiên của Web khỏi `taxonomy-admin-session` của Admin khi chạy song song.
+- **Hệ quả** Các route cá nhân và request có cookie phiên Web trả `Cache-Control: private, no-store`; cần cấu hình bật đăng ký công khai trên Supabase Cloud ở giai đoạn nối DB.
+- **Nguồn** [supabase-auth.ts](../apps/web/src/lib/supabase-auth.ts), [proxy.ts](../apps/web/src/proxy.ts), [actions.ts](../apps/web/src/features/auth/actions.ts).
+
+## 2026-12-19 - Khóa shell, hợp đồng route và dữ liệu dùng chung trong PR Foundation
+
+- **Quyết định** Chốt `routes.ts` (dùng một dynamic route `[slug]` kết hợp allowlist danh mục cho `/san-pham` và `/bai-viet`), `data/types.ts`, `CartContext`, helper ảnh placeholder SVG và nâng cấp `SiteNavbar`/`SiteFooter` trong `@taxonomy/ui` ngay tại PR Foundation trước khi tách hai luồng storefront.
+- **Lý do và lựa chọn** Giữ URL ngắn đúng `docs/flow.md` mà không xung đột sibling dynamic routes của Next.js App Router, đồng thời hạn chế sửa file dùng chung khi hai nhánh feature triển khai song song.
+- **Hệ quả** Luồng 1 và Luồng 2 dùng chung hợp đồng từ PR Foundation; việc tải và gắn ảnh Drive tách sang PR riêng sau giai đoạn UI.
+- **Nguồn** [routes.ts](../apps/web/src/lib/routes.ts), [types.ts](../apps/web/src/data/types.ts), [TASK_SPLIT.md](../docs/TASK_SPLIT.md), [design.md](../docs/design.md).

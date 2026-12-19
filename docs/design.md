@@ -234,15 +234,15 @@ Toàn bộ thiết kế Figma được dựng trên artboard Desktop **`1920px`*
 - **Cấu trúc:** Thanh thông báo toàn chiều rộng (`h: 40–44px`, `bg: --color-brand-yellow`), text căn giữa (`Be Vietnam Pro ExtraBold 14–18px`, `#FFFFFF`), hai nút mũi tên `<` `>` ở hai bên để chuyển thông điệp ưu đãi (vd: _"Miễn phí vận chuyển với đơn hàng 1,500,000đ"_).
 - **Props:** `messages: string[]`, `autoPlayMs?: number`.
 
-#### 2. `SiteNavbar` (từ Component Set `Điều hướng` — 10 variants)
+#### 2. `SiteNavbar` (từ Component Set `Điều hướng` `300:439` — 10 variants)
 
-- **Cấu trúc:** Sticky top (`h: 76–88px`, `bg: --color-bg-page`, `shadow: --shadow-nav`), bố cục 3 vùng đối xứng:
-  - **Trái:** `Sản phẩm` · `Special Offers` · `Về FUWA3E`
-  - **Giữa:** Logo FUWA3E (`aspect 297/88`)
-  - **Phải:** `Bài viết` · `Liên hệ` + 3 icon tiện ích (`Tìm kiếm`, `Tài khoản`, `Giỏ hàng` có badge số lượng).
+- **Cấu trúc:** Sticky top (`h: 76–88px`, `bg: --color-bg-page`, `shadow: --shadow-nav`), mặc định `layout="left-logo"` khớp Figma `300:439` (hỗ trợ tùy chọn `layout="centered-logo"`):
+  - **Trái:** Logo FUWA3E
+  - **Giữa:** 5 mục điều hướng đúng thứ tự Figma: `Sản phẩm` · `Về FUWA3E` · `Special Offers` · `Bài viết` · `Liên hệ`
+  - **Phải:** Icon tiện ích `Tài khoản` (hỗ trợ `userLabel` + menu Thông tin / Đăng xuất khi đã đăng nhập), `Giỏ hàng` (badge số lượng), và tùy chọn `showSearch`.
 - **Active State:** Mục đang chọn có nền hộp vàng `--color-brand-yellow`, chữ trắng `#FDFEFD` (`Danh mục đang chọn`).
-- **Mega-Menu Dropdown (`h: ~260–304px`):** Mở khi hover/click vào `Sản phẩm`, `Về FUWA3E`, `Bài viết` hoặc `Liên hệ` để điều hướng nhanh tới các trang con.
-- **Mobile:** Logo giữa, nút Hamburger trái (mở drawer), icon Tìm kiếm + Giỏ hàng phải.
+- **Mega-Menu Dropdown nhiều cột (`columns: NavColumn[]`):** Mở khi hover vào `Sản phẩm` (3 cột × 14 sản phẩm + link chân menu), `Về FUWA3E` (3 cột × 7 trang khớp 100% Figma), `Bài viết` (3 cột chuyên mục) hoặc `Liên hệ` (1 cột × 5 trang hỗ trợ).
+- **Mobile:** Nút Hamburger trái (mở drawer có accordion từng nhóm + lối tắt Tài khoản), Logo, icon Tài khoản + Giỏ hàng phải.
 
 #### 3. `SubNavBar` (Thanh điều hướng phụ)
 

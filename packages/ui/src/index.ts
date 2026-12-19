@@ -7,8 +7,10 @@ export {
 } from './components/layout/announcement-bar';
 export {
   SiteNavbar,
+  DEFAULT_NAV_ITEMS,
   type SiteNavbarProps,
   type NavItem,
+  type NavColumn,
   type NavSubItem,
 } from './components/layout/site-navbar';
 export {

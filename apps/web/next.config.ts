@@ -6,6 +6,7 @@ const storage = url ? URL.parse(url) : null;
 const config: NextConfig = {
   agentRules: false,
   experimental: { agentUpgrade: false },
+  typescript: { tsconfigPath: './tsconfig.build.json' },
   transpilePackages: ['@taxonomy/shared', '@taxonomy/ui'],
   images: {
     remotePatterns:

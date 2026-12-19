@@ -413,7 +413,7 @@ export function BlueprintShowcase({ adminLabel }: BlueprintShowcaseProps) {
 
           <ShowcaseBlock
             number="2"
-            name="SiteNavbar (Sticky + Mega-Menu + Mobile Drawer)"
+            name="SiteNavbar (Sticky + Mega-Menu 3 cột Figma 300:439 + Mobile Drawer)"
             specRef="docs/design.md §3.1 #2"
           >
             <div className="overflow-visible rounded-[var(--radius-md)] border border-[var(--color-border-subtle)]">
@@ -421,12 +421,13 @@ export function BlueprintShowcase({ adminLabel }: BlueprintShowcaseProps) {
                 sticky={false}
                 activeKey={navActiveKey}
                 cartCount={3}
+                userLabel="Minh Anh"
                 onNavigate={(href, key) => {
                   setNavActiveKey(key);
                   notify(`Chuyển điều hướng: ${href}`);
                 }}
-                onSearchClick={() => notify('Mở hộp tìm kiếm')}
                 onAccountClick={() => notify('Mở trang Tài khoản')}
+                onLogoutClick={() => notify('Đăng xuất tài khoản')}
                 onCartClick={() => notify('Mở Giỏ hàng (3 sản phẩm)')}
               />
             </div>
