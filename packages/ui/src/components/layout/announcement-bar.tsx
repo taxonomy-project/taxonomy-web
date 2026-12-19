@@ -15,15 +15,16 @@ export function AnnouncementBar({
   className,
 }: AnnouncementBarProps) {
   const [index, setIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
   const count = messages.length;
 
   useEffect(() => {
-    if (count <= 1 || !autoPlayMs) return;
+    if (count <= 1 || !autoPlayMs || paused) return;
     const timer = window.setInterval(() => {
       setIndex((prev) => (prev + 1) % count);
     }, autoPlayMs);
     return () => window.clearInterval(timer);
-  }, [count, autoPlayMs]);
+  }, [count, autoPlayMs, paused]);
 
   if (count === 0) return null;
 
@@ -35,6 +36,10 @@ export function AnnouncementBar({
     <div
       role="region"
       aria-label="Thông báo ưu đãi"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocusCapture={() => setPaused(true)}
+      onBlurCapture={() => setPaused(false)}
       className={cn(
         'w-full bg-[var(--color-brand-yellow)] text-white',
         className,
@@ -49,7 +54,7 @@ export function AnnouncementBar({
           type="button"
           onClick={goPrev}
           aria-label="Thông báo trước"
-          className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-white/95 transition hover:bg-black/10 disabled:opacity-40"
+          className="inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-full text-white/95 transition-colors hover:bg-black/10 active:scale-95 disabled:opacity-40"
           disabled={count <= 1}
         >
           <svg
@@ -67,15 +72,31 @@ export function AnnouncementBar({
           </svg>
         </button>
 
-        <p className="truncate text-center text-sm font-extrabold tracking-wide text-white sm:text-base">
-          {messages[safeIndex]}
-        </p>
+        <div className="relative h-6 flex-1 overflow-hidden">
+          {messages.map((message, i) => {
+            const isCurrent = i === safeIndex;
+            return (
+              <p
+                key={message}
+                aria-hidden={!isCurrent}
+                className={cn(
+                  'absolute inset-0 flex items-center justify-center truncate text-center text-sm font-extrabold tracking-wide text-white transition-all duration-300 ease-[var(--ease-standard)] sm:text-base',
+                  isCurrent
+                    ? 'translate-y-0 opacity-100'
+                    : 'pointer-events-none translate-y-2 opacity-0',
+                )}
+              >
+                {message}
+              </p>
+            );
+          })}
+        </div>
 
         <button
           type="button"
           onClick={goNext}
           aria-label="Thông báo tiếp theo"
-          className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-white/95 transition hover:bg-black/10 disabled:opacity-40"
+          className="inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-full text-white/95 transition-colors hover:bg-black/10 active:scale-95 disabled:opacity-40"
           disabled={count <= 1}
         >
           <svg
