@@ -1,16 +1,16 @@
 @import 'tailwindcss';
+@import '@taxonomy/ui/tokens.css';
+@source '../../../../packages/ui/src';
 
 :root {
   color-scheme: light;
-  --ink: #172b26;
-  --paper: #fbfaf6;
-  --accent: #12634f;
 }
+
+html {
+  scroll-behavior: smooth;
+}
+
 body {
-  background: var(--paper);
-  color: var(--ink);
-}
-:focus-visible {
-  outline: 3px solid #12634f;
-  outline-offset: 3px;
+  background-color: var(--color-bg-page);
+  color: var(--color-text-strong);
 }
