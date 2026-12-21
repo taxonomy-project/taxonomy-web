@@ -1,6 +1,6 @@
 import type { ComboDeal, PromoBanner } from './types';
-import { createPlaceholderImage } from '@/lib/placeholder-image';
-import { ROUTES } from '@/lib/routes';
+import { createPlaceholderImage } from '../lib/placeholder-image';
+import { ROUTES } from '../lib/routes';
 
 // Demo campaign ends at midnight on Monday in Vietnam.
 export function campaignDeadline(now: Date) {
@@ -9,6 +9,10 @@ export function campaignDeadline(now: Date) {
   local.setUTCHours(0, 0, 0, 0);
   local.setUTCDate(local.getUTCDate() + 7 - ((local.getUTCDay() + 6) % 7));
   return local.getTime() - offset;
+}
+
+export function campaignSeconds(now: Date) {
+  return Math.ceil((campaignDeadline(now) - now.getTime()) / 1000);
 }
 
 export const combos: ComboDeal[] = [

@@ -1,3 +1,5 @@
+import { products } from './products';
+import { combos, campaignSeconds } from './promotions';
 import type { CustomerReviewItem, PressQuote } from '@taxonomy/ui';
 import type { ComboDeal, Product } from './types';
 import { createPlaceholderImage } from '../lib/placeholder-image';
@@ -74,159 +76,6 @@ export interface HomeContentData {
   };
   pressQuotes: PressQuote[];
 }
-
-export const HOME_BEST_SELLERS: Product[] = [
-  {
-    id: 'prod-nuoc-rua-chen',
-    slug: 'nuoc-rua-chen',
-    name: 'NƯỚC RỬA CHÉN HỮU CƠ FUWA3E',
-    category: 've-sinh-nha-bep',
-    categoryLabel: 'Vệ sinh nhà bếp',
-    shortDescription:
-      'Làm sạch dầu mỡ nhanh bằng Eco-Enzyme vỏ dứa 90 ngày, dịu nhẹ và giữ ẩm cho da tay nhạy cảm.',
-    imageUrl: createPlaceholderImage({
-      label: 'Nước rửa chén FUWA3E',
-      subtitle: 'Eco-Enzyme vỏ dứa • 500ml',
-      width: 640,
-      height: 640,
-      tone: 'yellow',
-    }),
-    rating: 5,
-    reviewCount: 362,
-    isBestSeller: true,
-    badge: 'Best seller',
-    functionCodes: ['FNC-03'],
-    variants: [
-      {
-        id: 'nrc-500ml',
-        label: '500ml',
-        volume: '500ml',
-        scent: 'Tinh dầu cam',
-        price: 78000,
-        originalPrice: 95000,
-        inStock: true,
-      },
-      {
-        id: 'nrc-3800ml',
-        label: '3.8L',
-        volume: '3.8L',
-        scent: 'Tinh dầu cam',
-        price: 395000,
-        originalPrice: 440000,
-        inStock: true,
-      },
-    ],
-  },
-  {
-    id: 'prod-nuoc-lau-san',
-    slug: 'nuoc-lau-san',
-    name: 'NƯỚC LAU SÀN SINH HỌC FUWA3E',
-    category: 've-sinh-nha-cua',
-    categoryLabel: 'Vệ sinh nhà cửa',
-    shortDescription:
-      'Sạch bóng sàn gỗ và gạch men, khô nhanh không nhờn rít, hương sả chanh thiên nhiên hỗ trợ đuổi muỗi.',
-    imageUrl: createPlaceholderImage({
-      label: 'Nước lau sàn FUWA3E',
-      subtitle: 'Tinh dầu sả chanh • 1L',
-      width: 640,
-      height: 640,
-      tone: 'green',
-    }),
-    rating: 5,
-    reviewCount: 293,
-    isBestSeller: true,
-    badge: 'Best seller',
-    functionCodes: ['FNC-01'],
-    variants: [
-      {
-        id: 'nls-1l',
-        label: '1L',
-        volume: '1L',
-        scent: 'Sả chanh',
-        price: 98000,
-        originalPrice: 118000,
-        inStock: true,
-      },
-    ],
-  },
-  {
-    id: 'prod-nuoc-giat-cam',
-    slug: 'nuoc-giat-huong-cam',
-    name: 'NƯỚC GIẶT SINH HỌC HƯƠNG CAM',
-    category: 've-sinh-hang-ngay',
-    categoryLabel: 'Vệ sinh hàng ngày',
-    shortDescription:
-      'Công thức ít bọt chuẩn máy cửa trước và giặt tay, đánh bay vết bẩn sinh học mà vẫn mềm sợi vải.',
-    imageUrl: createPlaceholderImage({
-      label: 'Nước giặt hương cam',
-      subtitle: 'Ít bọt • Bền màu vải • 2L',
-      width: 640,
-      height: 640,
-      tone: 'cream',
-    }),
-    rating: 5,
-    reviewCount: 248,
-    isBestSeller: true,
-    badge: 'Best seller',
-    functionCodes: ['FNC-06'],
-    variants: [
-      {
-        id: 'ngc-2l',
-        label: '2L',
-        volume: '2L',
-        scent: 'Tinh dầu cam',
-        price: 185000,
-        originalPrice: 215000,
-        inStock: true,
-      },
-    ],
-  },
-];
-
-export const HOME_COMBO_DEALS: ComboDeal[] = [
-  {
-    id: 'combo-nha-bep-xanh',
-    slug: 'combo-nha-bep-xanh',
-    title: 'COMBO NHÀ BẾP XANH',
-    price: 219000,
-    originalPrice: 268000,
-    priceRangeText: '219.000đ',
-    description:
-      'Trọn bộ chăm sóc gian bếp sạch dầu mỡ và an toàn thực phẩm hằng ngày cho gia đình 4 người.',
-    savingsAmount: 49000,
-    optionA: 'Nước rửa chén 500ml + Ngâm rửa thực phẩm 500ml',
-    optionB: 'Gel rửa chén máy 500ml + Muối rửa chén 1.5kg',
-    giftText: '01 Nước rửa tay sinh học 100ml hương cam trị giá 35.000đ',
-    imageUrl: createPlaceholderImage({
-      label: 'Combo Nhà Bếp Xanh',
-      subtitle: 'Tiết kiệm 49.000đ + Quà tặng',
-      width: 720,
-      height: 420,
-      tone: 'yellow',
-    }),
-  },
-  {
-    id: 'combo-cham-soc-toan-dien',
-    slug: 'combo-cham-soc-toan-dien',
-    title: 'COMBO SẠCH SÂU TOÀN DIỆN',
-    price: 369000,
-    originalPrice: 445000,
-    priceRangeText: '369.000đ',
-    description:
-      'Giải pháp tẩy rửa sinh học trọn gói từ sàn nhà, phòng bếp đến quần áo — không hóa chất độc hại.',
-    savingsAmount: 76000,
-    optionA: 'Lau sàn 1L + Rửa chén 500ml + Giặt hương cam 2L',
-    optionB: 'Lau đa năng 500ml + Tẩy toilet 500ml + Giặt bạc hà 2L',
-    giftText: '01 Nước giặt đồ lót Eco-Enzyme 100ml + Túi vải FUWA3E',
-    imageUrl: createPlaceholderImage({
-      label: 'Combo Sạch Sâu Toàn Diện',
-      subtitle: 'Tiết kiệm 76.000đ + Quà tặng',
-      width: 720,
-      height: 420,
-      tone: 'green',
-    }),
-  },
-];
 
 export const HOME_CONTENT: HomeContentData = {
   hero: {
@@ -353,7 +202,7 @@ export const HOME_CONTENT: HomeContentData = {
         'Hơn 200 trạm đong đầy trên toàn quốc giúp tái sử dụng vỏ chai và cắt giảm hàng chục tấn rác thải nhựa mỗi năm.',
     },
   ],
-  bestSellers: HOME_BEST_SELLERS,
+  bestSellers: products.filter((p) => p.isBestSeller).slice(0, 3),
   ecoEnzyme: {
     badge: 'SỨC MẠNH CỦA ECO-ENZYMES',
     title: 'Khi thiên nhiên tự giải quyết vết bẩn cứng đầu',
@@ -436,11 +285,11 @@ export const HOME_CONTENT: HomeContentData = {
       id: 'review-2',
       productSlug: 'nuoc-rua-chen',
       productName: 'NƯỚC RỬA CHÉN HỮU CƠ FUWA3E',
-      price: 78000,
-      originalPrice: 95000,
+      price: 65000,
+      originalPrice: 79000,
       imageUrl: createPlaceholderImage({
         label: 'Nước rửa chén 500ml',
-        subtitle: '78.000đ (Gốc 95.000đ)',
+        subtitle: '65.000đ (Gốc 79.000đ)',
         width: 400,
         height: 400,
         tone: 'yellow',
@@ -455,11 +304,11 @@ export const HOME_CONTENT: HomeContentData = {
       id: 'review-3',
       productSlug: 'gel-rua-chen-cho-may',
       productName: 'GEL RỬA CHÉN CHO MÁY FUWA3E',
-      price: 165000,
-      originalPrice: 186000,
+      price: 175000,
+      originalPrice: 180000,
       imageUrl: createPlaceholderImage({
         label: 'Gel rửa chén máy',
-        subtitle: '165.000đ (Gốc 186.000đ)',
+        subtitle: '175.000đ (Gốc 180.000đ)',
         width: 400,
         height: 400,
         tone: 'cream',
@@ -475,8 +324,10 @@ export const HOME_CONTENT: HomeContentData = {
     title: 'Deal HOT!!!',
     subtitle:
       'Ưu đãi combo tiết kiệm dành riêng cho gian bếp và tổ ấm xanh — số lượng quà tặng có hạn.',
-    countdownSeconds: 2 * 86400 + 14 * 3600 + 36 * 60 + 25,
-    combos: HOME_COMBO_DEALS,
+    get countdownSeconds() {
+      return campaignSeconds(new Date());
+    },
+    combos,
   },
   rebirthStory: {
     eyebrow: 'HÀNH TRÌNH TÁI SINH TỪ PHỤ PHẨM NÔNG NGHIỆP',

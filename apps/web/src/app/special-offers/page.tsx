@@ -5,14 +5,14 @@ import {
   SectionHeading,
 } from '@taxonomy/ui';
 import Link from 'next/link';
-import { banners, campaignDeadline, combos } from '@/data/promotions';
-import { ComboPicker, OfferSlider } from './offers';
+import { banners, campaignSeconds, combos } from '@/data/promotions';
+import { ComboPicker } from '@/features/checkout/combo-picker';
+import { OfferSlider } from './offers';
 
 export const metadata = { title: 'Ưu đãi nổi bật' };
 export default async function OffersRoute() {
   await connection();
-  const now = new Date();
-  const remaining = Math.ceil((campaignDeadline(now) - now.getTime()) / 1000);
+  const remaining = campaignSeconds(new Date());
   return (
     <>
       <OfferSlider />
