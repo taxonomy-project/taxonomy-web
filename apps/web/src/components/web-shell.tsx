@@ -8,6 +8,7 @@ import {
   SiteFooter,
   SiteNavbar,
 } from '@taxonomy/ui';
+import { withReturn } from '@/features/account/navigation';
 import { useAuth } from '@/features/auth/auth-context';
 import { useCart } from '@/features/cart/cart-context';
 import { resolveActiveNavKey, ROUTES } from '@/lib/routes';
@@ -55,7 +56,13 @@ export function WebShell({ children }: { children: ReactNode }) {
         cartCount={totalCount}
         userLabel={userLabel}
         onNavigate={handleNavigate}
-        onAccountClick={() => router.push(ROUTES.ACCOUNT)}
+        onAccountClick={() =>
+          window.location.assign(
+            user
+              ? ROUTES.ACCOUNT
+              : withReturn(ROUTES.ACCOUNT, pathname + window.location.search),
+          )
+        }
         onLogoutClick={user ? handleLogout : undefined}
         onCartClick={() => router.push(ROUTES.CART)}
       />

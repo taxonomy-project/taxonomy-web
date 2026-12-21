@@ -4,16 +4,15 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import {
-  ComboDealCard,
   CountdownTimer,
   FuwaButton,
-  ProductCard,
   ReviewCarousel,
   SectionHeading,
 } from '@taxonomy/ui';
 import type { HomeCategoryRow, HomeReviewWithSlug } from '@/data/home';
 import type { ComboDeal, Product } from '@/data/types';
-import { useCart } from '@/features/cart/cart-context';
+import { ComboPicker } from '@/features/checkout/combo-picker';
+import { ProductGrid } from '@/features/catalog/product-grid';
 import { ROUTES } from '@/lib/routes';
 
 export function HomeCategoryShowcase({
@@ -98,33 +97,7 @@ export function HomeCategoryShowcase({
 }
 
 export function HomeBestSellersGrid({ products }: { products: Product[] }) {
-  const router = useRouter();
-
-  return (
-    <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
-      {products.map((product) => {
-        const primaryVariant = product.variants[0];
-        return (
-          <ProductCard
-            key={product.id}
-            variant="vertical"
-            name={product.name}
-            price={primaryVariant?.price ?? 0}
-            originalPrice={primaryVariant?.originalPrice}
-            categoryLabel={product.categoryLabel}
-            isBestSeller={product.isBestSeller}
-            rating={product.rating}
-            reviewCount={product.reviewCount}
-            soldText="Đã bán 15k+"
-            imageUrl={product.imageUrl}
-            onViewDetails={() =>
-              router.push(ROUTES.PRODUCT_DETAIL(product.slug))
-            }
-          />
-        );
-      })}
-    </div>
-  );
+  return <ProductGrid products={products} />;
 }
 
 export function HomeReviewSection({
@@ -161,24 +134,6 @@ export function HomeDealHotSection({
   countdownSeconds: number;
   combos: ComboDeal[];
 }) {
-  const { buyNow } = useCart();
-
-  const handleComboBuyNow = (combo: ComboDeal) => {
-    buyNow({
-      key: `${combo.id}::default`,
-      productId: combo.id,
-      slug: combo.slug,
-      name: combo.title,
-      variantId: 'combo-default',
-      variantLabel: combo.optionA,
-      unitPrice: combo.price,
-      originalUnitPrice: combo.originalPrice,
-      quantity: 1,
-      imageUrl: combo.imageUrl,
-      kind: 'combo',
-    });
-  };
-
   return (
     <div className="space-y-8">
       <div className="flex flex-col items-center gap-6 text-center">
@@ -188,18 +143,7 @@ export function HomeDealHotSection({
 
       <div className="grid gap-6 lg:grid-cols-2 lg:gap-8">
         {combos.map((combo) => (
-          <ComboDealCard
-            key={combo.id}
-            title={combo.title}
-            priceRangeText={combo.priceRangeText}
-            description={combo.description}
-            savingsAmount={combo.savingsAmount}
-            optionA={combo.optionA}
-            optionB={combo.optionB}
-            giftText={combo.giftText}
-            imageUrl={combo.imageUrl}
-            onBuyClick={() => handleComboBuyNow(combo)}
-          />
+          <ComboPicker key={combo.id} deal={combo} />
         ))}
       </div>
 

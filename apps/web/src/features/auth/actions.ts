@@ -1,5 +1,11 @@
 'use server';
 
+import { cookies, headers } from 'next/headers';
+import {
+  callbackPath,
+  returnCookie,
+  shoppingReturn,
+} from '@/features/account/navigation';
 import type { UserSession } from '@/data/types';
 import {
   getCurrentWebUser,
@@ -88,6 +94,7 @@ export async function loginAction(
 
 export async function registerAction(
   input: RegisterInput,
+  target?: string,
 ): Promise<AuthActionResult> {
   const parsed = registerInputSchema.safeParse(input);
   if (!parsed.success) {
@@ -106,10 +113,20 @@ export async function registerAction(
     };
   }
 
+  const requestHeaders = await headers();
+  const origin = requestHeaders.get('origin');
+  const callback =
+    origin &&
+    URL.canParse(origin) &&
+    new URL(origin).host ===
+      (requestHeaders.get('x-forwarded-host') ?? requestHeaders.get('host'))
+      ? new URL(callbackPath, origin).href
+      : undefined;
   const { data, error } = await client.auth.signUp({
     email: parsed.data.email,
     password: parsed.data.password,
     options: {
+      emailRedirectTo: callback,
       data: {
         full_name: parsed.data.fullName,
         phone: parsed.data.phone,
@@ -126,6 +143,13 @@ export async function registerAction(
 
   const hasActiveSession = Boolean(data.session && data.user);
   if (!hasActiveSession) {
+    (await cookies()).set(returnCookie, shoppingReturn(target), {
+      path: '/',
+      maxAge: 3600,
+      httpOnly: true,
+      sameSite: 'lax',
+      secure: process.env.VERCEL === '1',
+    });
     return {
       ok: true,
       user: null,
