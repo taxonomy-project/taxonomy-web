@@ -27,7 +27,10 @@ export interface AuthContextValue {
   isAuthenticated: boolean;
   isPending: boolean;
   login: (input: LoginInput) => Promise<AuthActionResult>;
-  register: (input: RegisterInput) => Promise<AuthActionResult>;
+  register: (
+    input: RegisterInput,
+    target?: string,
+  ) => Promise<AuthActionResult>;
   logout: () => Promise<AuthActionResult>;
   refreshSession: () => Promise<void>;
 }
@@ -66,8 +69,11 @@ export function AuthProvider({ initialUser, children }: AuthProviderProps) {
   );
 
   const register = useCallback(
-    async (input: RegisterInput): Promise<AuthActionResult> => {
-      const result = await registerAction(input);
+    async (
+      input: RegisterInput,
+      target?: string,
+    ): Promise<AuthActionResult> => {
+      const result = await registerAction(input, target);
       if (result.ok && result.user) {
         setUser(result.user);
         startTransition(() => {
@@ -94,6 +100,20 @@ export function AuthProvider({ initialUser, children }: AuthProviderProps) {
     const session = await getSessionAction();
     setUser(session);
   }, []);
+
+  useEffect(() => {
+    const refresh = () => router.refresh();
+    const channel =
+      typeof BroadcastChannel === 'function'
+        ? new BroadcastChannel('fuwa-session')
+        : null;
+    channel?.addEventListener('message', refresh);
+    window.addEventListener('focus', refresh);
+    return () => {
+      window.removeEventListener('focus', refresh);
+      channel?.close();
+    };
+  }, [router]);
 
   const value = useMemo<AuthContextValue>(
     () => ({
