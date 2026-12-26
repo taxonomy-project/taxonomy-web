@@ -2,6 +2,8 @@
 
 Supabase là nguồn chính. Checkout ghi một lượt mở khi giỏ tải xong. Báo cáo theo sản phẩm tính một lượt cho từng sản phẩm khác nhau trong giỏ. Tổng ngày đếm một lượt cho cả biểu mẫu. Thay đổi số lượng, nhập voucher và render lại không tạo thêm lượt mở. Tải lại trang là lượt mở mới. Sự kiện bắt đầu nhập chỉ ghi nhận lần đầu nhập thông tin giao hàng có nội dung, không lưu giá trị trường.
 
+Khi lưu đơn COD, máy chủ đối chiếu lượt mở với khách, phiên và tập sản phẩm trong cùng phạm vi. Nguồn chuyển đổi lấy từ sự kiện mở đã lưu. Đơn gắn với lượt mở qua `form_attempt_id`. Gửi lại cùng yêu cầu không tạo thêm sự kiện. Nếu lượt mở bị thiếu hoặc không khớp, đơn vẫn lưu nhưng không được gán nguồn. Không suy đoán nguồn cho đơn cũ.
+
 Chỉ bật `ANALYTICS_ENABLED=true` sau khi duyệt thông báo quyền riêng tư, phạm vi thu thập và thời hạn lưu. Gắn điều kiện đồng ý của người tham gia trước khi render `PageTracking`, truyền cờ vào biểu mẫu và cho endpoint máy chủ chấp nhận sự kiện nếu quy trình yêu cầu xác nhận từng người. Bản hiện tại có công tắc theo môi trường.
 
 | Event                  | Thời điểm                                                 | Thuộc tính bổ sung                       |

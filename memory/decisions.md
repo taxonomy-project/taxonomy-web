@@ -81,3 +81,10 @@ Thêm quyết định mới ở cuối tệp. Ghi ngày chốt, lý do và ngu�
 - **Lý do** Tránh nhân số lượt mở khi giỏ có nhiều biến thể và giữ tương thích với biểu mẫu cũ.
 - **Hệ quả** Migration 1000 áp dụng qua SQL Editor. Biến ANALYTICS_ENABLED của Web Production tách khỏi Preview. Đổi biến cần triển khai lại. Giữ nguyên phạm vi dữ liệu do máy chủ chọn.
 - **Nguồn** [Đo lường](../docs/ANALYTICS.md), [Migration 1000](../supabase/migrations/20261210001000_checkout_opens.sql).
+
+## 2026-12-26 - Liên kết đơn COD với nguồn truy cập
+
+- **Quyết định** checkout_with_attempt chỉ liên kết đơn mới với lượt mở chưa dùng, cùng khách, phiên, phạm vi và tập sản phẩm. Nguồn lấy từ sự kiện mở đã lưu.
+- **Lý do** Báo cáo nguồn cần liên kết đơn với lượt mở và sự kiện gửi, đồng thời tránh đếm trùng khi thử lại.
+- **Hệ quả** Áp dụng migration 1100 trước Web. Giữ checkout_cart cho luồng tắt đo lường và phiên bản cũ. Đơn thiếu lượt mở vẫn được lưu.
+- **Nguồn** [Migration 1100](../supabase/migrations/20261210001100_checkout_attribution.sql), [Đo lường](../docs/ANALYTICS.md).

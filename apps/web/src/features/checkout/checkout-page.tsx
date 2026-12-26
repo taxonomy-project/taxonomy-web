@@ -13,7 +13,7 @@ import {
   formatVnd,
 } from '@taxonomy/ui';
 import type { OrderConfirmation, UserSession } from '@/data/types';
-import { track } from '../analytics/tracking';
+import { getIdentity, track } from '../analytics/tracking';
 import { useCart } from '@/features/cart/cart-context';
 import { ROUTES } from '@/lib/routes';
 import {
@@ -59,7 +59,7 @@ export function CheckoutPage({
     attemptId: string;
     productId: string;
     opening: Promise<void>;
-    started: boolean;
+    starting?: Promise<void>;
   } | null>(null);
 
   useEffect(() => {
@@ -79,7 +79,6 @@ export function CheckoutPage({
     attempt.current = {
       productId,
       attemptId,
-      started: false,
       opening: track({
         name: 'order_form_opened',
         productId,
@@ -94,7 +93,7 @@ export function CheckoutPage({
     const input = event.target;
     if (
       !current ||
-      current.started ||
+      current.starting ||
       !(
         input instanceof HTMLInputElement ||
         input instanceof HTMLTextAreaElement
@@ -102,9 +101,8 @@ export function CheckoutPage({
       !input.value.trim()
     )
       return;
-    current.started = true;
     const { productId, attemptId } = current;
-    void current.opening.then(() =>
+    current.starting = current.opening.then(() =>
       track({ name: 'order_form_started', productId, attemptId }),
     );
   }
@@ -154,10 +152,20 @@ export function CheckoutPage({
       const signature = JSON.stringify(payload);
       if (retry.current?.signature !== signature)
         retry.current = { signature, key: crypto.randomUUID() };
-      const result = await placeOrder({
-        ...payload,
-        requestKey: retry.current.key,
-      });
+      const current = attempt.current;
+      if (current) {
+        // A slow analytics endpoint must not block a purchase indefinitely.
+        await Promise.race([
+          current.starting ?? current.opening,
+          new Promise((resolve) => setTimeout(resolve, 1500)),
+        ]);
+      }
+      const result = await placeOrder(
+        { ...payload, requestKey: retry.current.key },
+        current
+          ? { ...getIdentity(), attemptId: current.attemptId }
+          : undefined,
+      );
       if ('error' in result) {
         setError(result.error);
         return;
