@@ -1,3 +1,4 @@
+import { analyticsEnabled } from '@/lib/supabase';
 import { redirect } from 'next/navigation';
 import { AuthGuard } from '@/features/auth/auth-context';
 import { CheckoutPage } from '@/features/checkout/checkout-page';
@@ -10,7 +11,7 @@ export default async function CheckoutRoute() {
   if (!user) redirect(buildLoginRedirectUrl(ROUTES.CHECKOUT));
   return (
     <AuthGuard redirectTo={ROUTES.CHECKOUT}>
-      <CheckoutPage user={user} />
+      <CheckoutPage trackingEnabled={analyticsEnabled()} user={user} />
     </AuthGuard>
   );
 }

@@ -74,3 +74,10 @@ Thêm quyết định mới ở cuối tệp. Ghi ngày chốt, lý do và ngu�
 - **Lý do** Một giỏ có thể chứa nhiều sản phẩm và nhiều biến thể của cùng một sản phẩm.
 - **Hệ quả** Tổng theo ngày vẫn đếm đơn một lần. Không cộng các hàng sản phẩm để suy ra số đơn. Migration 900 đã áp dụng qua SQL Editor, cần đối chiếu trước khi chạy CLI.
 - **Nguồn** [Migration 900](../supabase/migrations/20261210000900_checkout_analytics.sql), [Báo cáo Admin](../apps/admin/src/features/dashboard/report-content.tsx).
+
+## 2026-12-26 - Đo lượt mở checkout nhiều sản phẩm
+
+- **Quyết định** Một lần hiển thị checkout có hàng tạo một lượt mở với danh sách UUID sản phẩm duy nhất. Báo cáo ngày đếm biểu mẫu, báo cáo theo sản phẩm đếm từng sản phẩm một lần.
+- **Lý do** Tránh nhân số lượt mở khi giỏ có nhiều biến thể và giữ tương thích với biểu mẫu cũ.
+- **Hệ quả** Migration 1000 áp dụng qua SQL Editor. Biến ANALYTICS_ENABLED của Web Production tách khỏi Preview. Đổi biến cần triển khai lại. Giữ nguyên phạm vi dữ liệu do máy chủ chọn.
+- **Nguồn** [Đo lường](../docs/ANALYTICS.md), [Migration 1000](../supabase/migrations/20261210001000_checkout_opens.sql).

@@ -33,6 +33,7 @@ type FormAttemptRow = {
   visitor_id: string;
   session_id: string;
   product_id: string;
+  checkout_products: string[] | null;
   opened_at: string;
   started_at: string | null;
   submitted_at: string | null;
@@ -139,7 +140,7 @@ export type Database = {
       >;
       form_attempts: Table<
         FormAttemptRow,
-        'opened_at' | 'started_at' | 'submitted_at'
+        'checkout_products' | 'opened_at' | 'started_at' | 'submitted_at'
       >;
       analytics_events: Table<
         AnalyticsRow,
@@ -197,6 +198,18 @@ export type Database = {
           requested_id: string;
           requested_scope: DataScope;
           requested_status: OrderStatus;
+        };
+        Returns: boolean;
+      };
+      record_checkout_open: {
+        Args: {
+          scope: DataScope;
+          event_id: string;
+          visitor: string;
+          session_id: string;
+          source: TrafficSource;
+          products: string[];
+          attempt: string;
         };
         Returns: boolean;
       };

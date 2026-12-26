@@ -55,6 +55,33 @@ describe('analytics', () => {
     name: 'product_viewed',
     productId: id,
   };
+  it('accepts one checkout open per unique product list without contact details', () => {
+    const productId = crypto.randomUUID();
+    const opened = {
+      eventId: crypto.randomUUID(),
+      visitorId: crypto.randomUUID(),
+      sessionId: crypto.randomUUID(),
+      source: 'direct',
+      name: 'order_form_opened',
+      attemptId: crypto.randomUUID(),
+      productId,
+      checkoutProducts: [productId, crypto.randomUUID()],
+    };
+    expect(analyticsEvent.safeParse(opened).success).toBe(true);
+    for (const checkoutProducts of [
+      [],
+      [productId, productId],
+      [crypto.randomUUID()],
+      Array.from({ length: 101 }, () => crypto.randomUUID()),
+    ]) {
+      expect(
+        analyticsEvent.safeParse({ ...opened, checkoutProducts }).success,
+      ).toBe(false);
+    }
+    expect(
+      analyticsEvent.safeParse({ ...opened, address: 'private' }).success,
+    ).toBe(false);
+  });
   it('validates events and rejects personal fields and forged success', () => {
     expect(analyticsEvent.safeParse(view).success).toBe(true);
     expect(
