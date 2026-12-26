@@ -170,7 +170,7 @@ function ShowcaseBlock({
   children: React.ReactNode;
 }) {
   return (
-    <section className="rounded-2xl border border-[var(--color-border-subtle)] bg-white p-5 shadow-xs sm:p-7">
+    <section className="min-w-0 [overflow-wrap:anywhere] rounded-2xl border border-[var(--color-border-subtle)] bg-white p-4 shadow-xs sm:p-7">
       <div className="mb-5 flex flex-wrap items-baseline justify-between gap-2 border-b border-[var(--color-border-subtle)] pb-3">
         <div className="flex items-center gap-2.5">
           <span className="inline-flex h-7 min-w-7 items-center justify-center rounded-md bg-[var(--color-brand-green)] px-2 text-xs font-extrabold text-white">
@@ -284,7 +284,7 @@ export function BlueprintShowcase({ adminLabel }: BlueprintShowcaseProps) {
       {toast && (
         <div
           role="status"
-          className="fixed right-5 bottom-5 z-50 rounded-[var(--radius-md)] bg-[var(--color-brand-green)] px-4 py-2.5 text-sm font-semibold text-white shadow-lg"
+          className="fixed right-4 bottom-4 z-50 max-w-[calc(100vw-2rem)] [overflow-wrap:anywhere] rounded-[var(--radius-md)] bg-[var(--color-brand-green)] px-4 py-2.5 text-sm font-semibold text-white shadow-lg"
         >
           {toast}
         </div>

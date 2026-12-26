@@ -1,0 +1,99 @@
+{
+  "fileKey": "q5ubDQgARsm5VvKvNzvoFq",
+  "fileName": "BACK-END",
+  "page": "Admin portal",
+  "sourceUrl": "https://www.figma.com/design/q5ubDQgARsm5VvKvNzvoFq/BACK-END?node-id=1-2",
+  "source": "Figma UI, manual frame inventory",
+  "frames": [
+    {
+      "id": "1:3",
+      "screen": "Đăng nhập",
+      "route": "/login"
+    },
+    {
+      "id": "1:25",
+      "screen": "Tổng quan website",
+      "route": "/"
+    },
+    {
+      "id": "12:1002",
+      "screen": "Hiệu quả CTA",
+      "route": "/analytics?tab=cta"
+    },
+    {
+      "id": "12:1261",
+      "screen": "Chuyển đổi và biểu mẫu",
+      "route": "/analytics?tab=conversion"
+    },
+    {
+      "id": "12:1498",
+      "screen": "Nguồn và phương tiện truy cập",
+      "route": "/analytics?tab=sources"
+    },
+    {
+      "id": "12:1755",
+      "screen": "Đơn đăng ký mua hàng",
+      "route": "/orders"
+    },
+    {
+      "id": "12:2037",
+      "screen": "Đơn đăng ký chi tiết",
+      "route": "/orders/[id]"
+    },
+    {
+      "id": "12:2247",
+      "screen": "Quản lý sản phẩm",
+      "route": "/products"
+    },
+    {
+      "id": "12:2435",
+      "screen": "Thông tin sản phẩm",
+      "route": "/products/[id]"
+    },
+    {
+      "id": "12:3589",
+      "screen": "Xem trước sản phẩm",
+      "route": "/products/[id]/preview"
+    },
+    {
+      "id": "12:2659",
+      "screen": "Bài viết",
+      "route": "/articles"
+    },
+    {
+      "id": "12:2848",
+      "screen": "Soạn bài viết",
+      "route": "/articles"
+    },
+    {
+      "id": "12:3775",
+      "screen": "Xem trước bài viết",
+      "route": "/articles"
+    },
+    {
+      "id": "12:3028",
+      "screen": "Trang và menu",
+      "route": "/pages"
+    },
+    {
+      "id": "12:3226",
+      "screen": "Thư viện ảnh và banner",
+      "route": "/media"
+    },
+    {
+      "id": "12:3420",
+      "screen": "Tối ưu SEO",
+      "route": "/seo"
+    },
+    {
+      "id": "12:3938",
+      "screen": "Tài khoản và phân quyền",
+      "route": "/accounts"
+    },
+    {
+      "id": "12:4104",
+      "screen": "Thiết lập tài khoản",
+      "route": "/accounts"
+    }
+  ]
+}

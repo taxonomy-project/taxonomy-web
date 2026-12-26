@@ -1,3 +1,4 @@
+import { cmsMetadata } from '@/lib/cms';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { FuwaButton, SectionHeading, SubNavBar } from '@taxonomy/ui';
@@ -5,11 +6,13 @@ import { BRAND_SUB_NAV_ITEMS } from '@/data/about';
 import { getAboutContent } from '@/data/repositories/content';
 import { ROUTES } from '@/lib/routes';
 
-export const metadata: Metadata = {
-  title: 'Tầm nhìn - Sứ mệnh - Giá trị cốt lõi',
-  description:
-    'Tầm nhìn, sứ mệnh và hệ giá trị cốt lõi 3E (Enzyme - Ecosystem - Earth) định hướng mọi sản phẩm sinh học của FUWA3E.',
-};
+export function generateMetadata(): Promise<Metadata> {
+  return cmsMetadata('/ve-fuwa3e/tam-nhin', {
+    title: 'Tầm nhìn - Sứ mệnh - Giá trị cốt lõi',
+    description:
+      'Tầm nhìn, sứ mệnh và hệ giá trị cốt lõi 3E (Enzyme - Ecosystem - Earth) định hướng mọi sản phẩm sinh học của FUWA3E.',
+  });
+}
 
 export default async function AboutMissionPage() {
   const { mission } = await getAboutContent();

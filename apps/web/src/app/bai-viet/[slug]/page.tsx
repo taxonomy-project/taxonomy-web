@@ -1,3 +1,5 @@
+import { cmsMetadata } from '@/lib/cms';
+import { InlineText } from '@/features/blog/inline-text';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -12,7 +14,7 @@ import {
   getArticles,
   getBlogTaxonomy,
   getRelatedArticles,
-} from '@/data/repositories/content';
+} from '@/data/repositories/blog';
 import { BlogDetailTocClient } from '@/features/blog/blog-detail-toc-client';
 import { BlogListingClient } from '@/features/blog/blog-listing-client';
 import { isBlogCategorySlug, ROUTES } from '@/lib/routes';
@@ -30,10 +32,10 @@ export async function generateMetadata({
   if (isBlogCategorySlug(slug)) {
     const { categoryLabels } = getBlogTaxonomy();
     const label = categoryLabels[slug];
-    return {
+    return cmsMetadata(ROUTES.BLOG_CATEGORY(slug), {
       title: label,
       description: `Danh sách bài viết chuyên mục ${label} tại FUWA3E — kiến thức tẩy rửa sinh học và lối sống xanh.`,
-    };
+    });
   }
 
   const article = await getArticleBySlug(slug);
@@ -41,10 +43,11 @@ export async function generateMetadata({
     return { title: 'Không tìm thấy bài viết' };
   }
 
-  return {
+  return cmsMetadata(ROUTES.BLOG_DETAIL(slug), {
     title: article.title,
     description: article.excerpt,
-  };
+    openGraph: article.openGraph,
+  });
 }
 
 export default async function BlogSlugDispatcherPage({
@@ -60,7 +63,7 @@ export default async function BlogSlugDispatcherPage({
     const allInCategory = await getArticles({
       category: slug,
       page: 1,
-      pageSize: 100,
+      pageSize: Number.MAX_SAFE_INTEGER,
     });
     const parsedPage = Number.parseInt(query.page ?? '1', 10);
 
@@ -68,7 +71,29 @@ export default async function BlogSlugDispatcherPage({
       <BlogListingClient
         category={slug}
         categoryTitle={categoryLabels[slug]}
-        articles={allInCategory.items}
+        articles={allInCategory.items.map(
+          ({
+            id,
+            slug,
+            title,
+            subcategory,
+            categoryLabel,
+            subcategoryLabel,
+            publishedAt,
+            excerpt,
+            imageUrl,
+          }) => ({
+            id,
+            slug,
+            title,
+            subcategory,
+            categoryLabel,
+            subcategoryLabel,
+            publishedAt,
+            excerpt,
+            imageUrl,
+          }),
+        )}
         subcategories={subcategories}
         initialSubcategory={query.sub ?? ''}
         initialQuery={query.q ?? ''}
@@ -124,10 +149,21 @@ export default async function BlogSlugDispatcherPage({
 
       {/* 2-column Body + Sticky TOC */}
       <section className="mx-auto max-w-[var(--container-max)] px-4 py-12 sm:px-8 lg:py-16">
-        <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-12">
+        <div
+          className={
+            article.headings.length
+              ? 'grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-12'
+              : 'mx-auto max-w-4xl'
+          }
+        >
           <article className="space-y-6">
             {/* Mobile Collapsible TOC */}
-            <BlogDetailTocClient headings={article.headings} variant="mobile" />
+            {article.headings.length > 0 && (
+              <BlogDetailTocClient
+                headings={article.headings}
+                variant="mobile"
+              />
+            )}
 
             {/* Content Blocks */}
             {article.blocks.map((block, index) => {
@@ -160,7 +196,7 @@ export default async function BlogSlugDispatcherPage({
                     key={index}
                     className="text-base leading-relaxed text-[var(--color-text-strong)] sm:text-lg"
                   >
-                    {block.text}
+                    <InlineText text={block.text} />
                   </p>
                 );
               }
@@ -240,7 +276,12 @@ export default async function BlogSlugDispatcherPage({
           </article>
 
           {/* Desktop Sticky TOC */}
-          <BlogDetailTocClient headings={article.headings} variant="desktop" />
+          {article.headings.length > 0 && (
+            <BlogDetailTocClient
+              headings={article.headings}
+              variant="desktop"
+            />
+          )}
         </div>
       </section>
 

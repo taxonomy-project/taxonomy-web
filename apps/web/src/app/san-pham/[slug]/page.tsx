@@ -1,37 +1,74 @@
+import { PageTracking } from '@/features/analytics/tracking';
+import { analyticsEnabled } from '@/lib/supabase';
+import { Suspense } from 'react';
 import { notFound } from 'next/navigation';
-import { getProductBySlug, listProducts } from '@/data/repositories/commerce';
-import { categories, CategoryNav } from '@/features/catalog/category-nav';
+import { cmsMetadata } from '@/lib/cms';
+import { getCatalog } from '@/data/repositories/commerce';
+import { CategoryNav } from '@/features/catalog/category-nav';
 import { ProductList } from '@/features/catalog/product-list';
 import { ProductDetail } from '@/features/catalog/product-detail';
-import { isProductCategorySlug } from '@/lib/routes';
-import { Suspense } from 'react';
+import { isProductCategorySlug, ROUTES } from '@/lib/routes';
 
-export default async function ProductRoute({
-  params,
-}: PageProps<'/san-pham/[slug]'>) {
-  const { slug } = await params;
-  if (isProductCategorySlug(slug)) {
+type Props = PageProps<'/san-pham/[slug]'>;
+async function resolveCatalogRoute({ params, searchParams }: Props) {
+  const [{ slug }, query, { categories, products, unavailable }] =
+    await Promise.all([params, searchParams, getCatalog()]);
+  const all = slug === 'tat-ca';
+  const product =
+    !all || query.product === slug
+      ? products.find((p) => p.slug === slug)
+      : undefined;
+  const category = categories.find(
+    (c) => c.key === (product ? product.category : all ? query.category : slug),
+  );
+  return { slug, categories, products, category, product, unavailable };
+}
+
+export default async function ProductRoute(props: Props) {
+  const { slug, categories, products, product, category, unavailable } =
+    await resolveCatalogRoute(props);
+  if (unavailable)
     return (
-      <>
-        <CategoryNav active={slug} />
-        <Suspense fallback={<p className="p-8">Đang tải sản phẩm…</p>}>
-          <ProductList
-            title={categories.find((c) => c.key === slug)!.label}
-            products={listProducts(slug)}
-          />
-        </Suspense>
-      </>
+      <p role="status" className="p-10 text-center">
+        Chưa thể tải danh mục sản phẩm. Vui lòng thử lại sau.
+      </p>
     );
-  }
-  const product = getProductBySlug(slug);
-  if (!product) notFound();
-  const related = listProducts(product.category)
-    .filter((p) => p.id !== product.id)
-    .slice(0, 3);
+  if (!product && !category && !isProductCategorySlug(slug)) notFound();
+  const active = category ? 'category-' + category.key : undefined;
+  const items = category
+    ? products.filter((p) => p.category === category.key)
+    : products;
   return (
     <>
-      <CategoryNav active={product.category} />
-      <ProductDetail key={slug} product={product} related={related} />
+      {analyticsEnabled() && (
+        <PageTracking
+          page={product ? 'product' : 'products'}
+          productId={product?.id}
+        />
+      )}
+      <CategoryNav active={active} categories={categories} />
+      {product ? (
+        <ProductDetail
+          key={product.id}
+          product={product}
+          categoryHref={category?.href ?? ROUTES.PRODUCTS_ALL}
+          related={items.filter((p) => p.id !== product.id).slice(0, 3)}
+        />
+      ) : (
+        <Suspense fallback={<p className="p-8">Đang tải sản phẩm…</p>}>
+          <ProductList
+            title={category?.label ?? 'Tất cả sản phẩm'}
+            products={items}
+          />
+        </Suspense>
+      )}
     </>
   );
+}
+
+export async function generateMetadata(props: Props) {
+  const { slug, product, category } = await resolveCatalogRoute(props);
+  return cmsMetadata('/san-pham/' + slug, {
+    title: product?.name ?? category?.label ?? 'Tất cả sản phẩm',
+  });
 }

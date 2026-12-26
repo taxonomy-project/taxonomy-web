@@ -1,12 +1,9 @@
-import { products } from './products';
-import { combos, campaignSeconds } from './promotions';
-import type { CustomerReviewItem, PressQuote } from '@taxonomy/ui';
-import type { ComboDeal, Product } from './types';
+import type { PressQuote } from '@taxonomy/ui';
 import { createPlaceholderImage } from '../lib/placeholder-image';
 import { ROUTES } from '../lib/routes';
 
 export interface HomeCategoryRow {
-  slug: 've-sinh-nha-cua' | 've-sinh-nha-bep' | 've-sinh-hang-ngay';
+  slug: string;
   indexLabel: string;
   title: string;
   description: string;
@@ -30,10 +27,6 @@ export interface HomeCertificationBadge {
   href: string;
 }
 
-export interface HomeReviewWithSlug extends CustomerReviewItem {
-  productSlug: string;
-}
-
 export interface HomeContentData {
   hero: {
     brandMark: string;
@@ -45,9 +38,7 @@ export interface HomeContentData {
     stats: Array<{ value: string; label: string }>;
     heroImageUrl: string;
   };
-  categories: HomeCategoryRow[];
   commitments: HomeCommitmentItem[];
-  bestSellers: Product[];
   ecoEnzyme: {
     badge: string;
     title: string;
@@ -58,13 +49,6 @@ export interface HomeContentData {
     imageUrl: string;
   };
   certifications: HomeCertificationBadge[];
-  reviews: HomeReviewWithSlug[];
-  dealHot: {
-    title: string;
-    subtitle: string;
-    countdownSeconds: number;
-    combos: ComboDeal[];
-  };
   rebirthStory: {
     eyebrow: string;
     title: string;
@@ -105,73 +89,6 @@ export const HOME_CONTENT: HomeContentData = {
       tone: 'yellow',
     }),
   },
-  categories: [
-    {
-      slug: 've-sinh-nha-cua',
-      indexLabel: '01',
-      title: 'Vệ sinh nhà cửa',
-      description:
-        'Giữ sàn nhà, bề mặt nội thất và không gian sinh hoạt sạch thoáng, khô nhanh và an toàn khi trẻ nhỏ vui chơi trực tiếp trên sàn.',
-      highlights: [
-        'Nước lau sàn',
-        'Lau đa năng',
-        'Nước lau bàn thờ',
-        'Vệ sinh nhà tắm & toilet',
-      ],
-      href: ROUTES.PRODUCT_CATEGORY('ve-sinh-nha-cua'),
-      imageUrl: createPlaceholderImage({
-        label: 'Vệ sinh nhà cửa',
-        subtitle: '4 sản phẩm Eco-Enzyme',
-        width: 640,
-        height: 420,
-        tone: 'green',
-      }),
-    },
-    {
-      slug: 've-sinh-nha-bep',
-      indexLabel: '02',
-      title: 'Vệ sinh nhà bếp',
-      description:
-        'Phân giải dầu mỡ nhanh chóng cho cả rửa tay lẫn máy rửa chén, kết hợp dung dịch ngâm rửa thực phẩm giúp bữa ăn gia đình trọn an tâm.',
-      highlights: [
-        'Nước rửa chén',
-        'Gel rửa chén máy',
-        'Muối rửa chén',
-        'Hỗ trợ xả & làm bóng',
-        'Ngâm rửa thực phẩm',
-      ],
-      href: ROUTES.PRODUCT_CATEGORY('ve-sinh-nha-bep'),
-      imageUrl: createPlaceholderImage({
-        label: 'Vệ sinh nhà bếp',
-        subtitle: '5 sản phẩm Eco-Enzyme',
-        width: 640,
-        height: 420,
-        tone: 'yellow',
-      }),
-    },
-    {
-      slug: 've-sinh-hang-ngay',
-      indexLabel: '03',
-      title: 'Vệ sinh hàng ngày',
-      description:
-        'Chăm sóc da tay và từng sợi vải bằng hoạt chất làm sạch nguồn gốc thực vật, không lưu hóa chất gây kích ứng hay khô ráp.',
-      highlights: [
-        'Nước rửa tay',
-        'Rửa tay dạng bọt',
-        'Nước giặt đồ lót',
-        'Nước giặt hương cam',
-        'Nước giặt hương bạc hà',
-      ],
-      href: ROUTES.PRODUCT_CATEGORY('ve-sinh-hang-ngay'),
-      imageUrl: createPlaceholderImage({
-        label: 'Vệ sinh hàng ngày',
-        subtitle: '5 sản phẩm Eco-Enzyme',
-        width: 640,
-        height: 420,
-        tone: 'cream',
-      }),
-    },
-  ],
   commitments: [
     {
       id: 'commit-ferment',
@@ -202,7 +119,6 @@ export const HOME_CONTENT: HomeContentData = {
         'Hơn 200 trạm đong đầy trên toàn quốc giúp tái sử dụng vỏ chai và cắt giảm hàng chục tấn rác thải nhựa mỗi năm.',
     },
   ],
-  bestSellers: products.filter((p) => p.isBestSeller).slice(0, 3),
   ecoEnzyme: {
     badge: 'SỨC MẠNH CỦA ECO-ENZYMES',
     title: 'Khi thiên nhiên tự giải quyết vết bẩn cứng đầu',
@@ -260,75 +176,6 @@ export const HOME_CONTENT: HomeContentData = {
       href: `${ROUTES.ABOUT_CERTIFICATIONS}#iso-9001`,
     },
   ],
-  // Audit Fix §6.3 (docs/design.md): Review Card #1 dùng giá sale 98.000đ và giá gốc 118.000đ
-  reviews: [
-    {
-      id: 'review-1',
-      productSlug: 'nuoc-lau-san',
-      productName: 'NƯỚC LAU SÀN SINH HỌC FUWA3E',
-      price: 98000,
-      originalPrice: 118000,
-      imageUrl: createPlaceholderImage({
-        label: 'Nước lau sàn 1L',
-        subtitle: '98.000đ (Gốc 118.000đ)',
-        width: 400,
-        height: 400,
-        tone: 'green',
-      }),
-      reviewTitle: 'SÀN SẠCH THOÁNG, BÉ CHƠI TRÊN SÀN RẤT AN TÂM',
-      reviewBody:
-        'Nhà mình có em bé mới tập bò nên rất kỹ chuyện nước lau sàn. Chuyển sang FUWA3E thấy sàn khô nhanh, không hề dính chân, mùi sả chanh dịu nhẹ tự nhiên chứ không nồng hắc như loại hóa chất trước đây.',
-      rating: 5,
-      reviewerName: 'Chị Minh Anh — TP. Hồ Chí Minh',
-    },
-    {
-      id: 'review-2',
-      productSlug: 'nuoc-rua-chen',
-      productName: 'NƯỚC RỬA CHÉN HỮU CƠ FUWA3E',
-      price: 65000,
-      originalPrice: 79000,
-      imageUrl: createPlaceholderImage({
-        label: 'Nước rửa chén 500ml',
-        subtitle: '65.000đ (Gốc 79.000đ)',
-        width: 400,
-        height: 400,
-        tone: 'yellow',
-      }),
-      reviewTitle: 'DA TAY KHÔNG CÒN BONG TRÓC VÀO MÙA HANH KHÔ',
-      reviewBody:
-        'Trước kia mỗi lần rửa bát xong là da tay mình đỏ rát phải đeo găng suốt. Dùng nước rửa chén enzyme dứa của FUWA3E hơn nửa năm nay, dầu mỡ vẫn trôi sạch mà tay mềm hẳn, tráng nước rất nhanh sạch.',
-      rating: 5,
-      reviewerName: 'Chị Thảo Nguyên — Hà Nội',
-    },
-    {
-      id: 'review-3',
-      productSlug: 'gel-rua-chen-cho-may',
-      productName: 'GEL RỬA CHÉN CHO MÁY FUWA3E',
-      price: 175000,
-      originalPrice: 180000,
-      imageUrl: createPlaceholderImage({
-        label: 'Gel rửa chén máy',
-        subtitle: '175.000đ (Gốc 180.000đ)',
-        width: 400,
-        height: 400,
-        tone: 'cream',
-      }),
-      reviewTitle: 'CHÉN ĐĨA SÁNG BÓNG, KHÔNG BỊ MÙI HÓA CHẤT TRONG MÁY',
-      reviewBody:
-        'Dùng cho máy rửa chén Bosch rất hợp, không bị đọng cặn trắng ở ly thủy tinh và mở cửa máy ra chỉ thấy mùi thơm thoang thoảng dễ chịu. Mình toàn mang can đi Refill ở trạm gần nhà rất tiết kiệm.',
-      rating: 5,
-      reviewerName: 'Anh Quốc Bảo — Đà Nẵng',
-    },
-  ],
-  dealHot: {
-    title: 'Deal HOT!!!',
-    subtitle:
-      'Ưu đãi combo tiết kiệm dành riêng cho gian bếp và tổ ấm xanh — số lượng quà tặng có hạn.',
-    get countdownSeconds() {
-      return campaignSeconds(new Date());
-    },
-    combos,
-  },
   rebirthStory: {
     eyebrow: 'HÀNH TRÌNH TÁI SINH TỪ PHỤ PHẨM NÔNG NGHIỆP',
     title: 'Đãi “rác” tìm vàng trên những cánh đồng dứa Thanh Hóa',

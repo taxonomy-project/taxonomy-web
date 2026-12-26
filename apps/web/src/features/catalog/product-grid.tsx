@@ -3,7 +3,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { ProductCard } from '@taxonomy/ui';
-import type { Product } from '@/data/types';
+import type { CatalogProduct as Product } from './model';
 import { useCart } from '@/features/cart/cart-context';
 import { ROUTES } from '@/lib/routes';
 import { cartInput, cheapest } from './product-choices';
@@ -46,7 +46,10 @@ export function ProductGrid({
       >
         {products.map((product) => {
           const variant = cheapest(product);
-          const href = ROUTES.PRODUCT_DETAIL(product.slug);
+          const href =
+            product.slug === 'tat-ca'
+              ? ROUTES.PRODUCTS_ALL + '?product=tat-ca'
+              : ROUTES.PRODUCT_DETAIL(product.slug);
           const open = () => router.push(href);
           return (
             <div
@@ -61,16 +64,17 @@ export function ProductGrid({
               <ProductCard
                 variant={horizontal ? 'horizontal' : 'vertical'}
                 name={product.name}
-                price={variant.price}
-                originalPrice={variant.originalPrice}
+                price={variant?.price ?? null}
+                soldText={product.categoryLabel}
                 categoryLabel={product.categoryLabel}
-                rating={product.rating}
+                rating={product.rating ?? null}
                 reviewCount={product.reviewCount}
                 isBestSeller={product.isBestSeller}
                 imageUrl={product.imageUrl}
                 className="pointer-events-none relative h-full [&_button]:pointer-events-auto"
                 onViewDetails={horizontal ? open : undefined}
                 onQuickAdd={() => {
+                  if (!variant) return;
                   addItem(cartInput(product, variant, 1));
                   setNotice(
                     'Đã thêm ' +

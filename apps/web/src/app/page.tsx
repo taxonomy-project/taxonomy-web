@@ -6,99 +6,144 @@ import {
   PressQuoteSlider,
   SectionHeading,
 } from '@taxonomy/ui';
-import { getArticles, getHomeContent } from '@/data/repositories/content';
-import { PageTracking } from '@/features/analytics/tracking';
-import {
-  HomeBestSellersGrid,
-  HomeCategoryShowcase,
-  HomeDealHotSection,
-  HomeReviewSection,
-} from '@/features/home/home-interactive';
+import Image from 'next/image';
+import { cmsMetadata, publishedEntries } from '@/lib/cms';
+import { getArticles } from '@/data/repositories/blog';
+import { getHomeContent } from '@/data/repositories/content';
+import { HomeBannerLink, PageTracking } from '@/features/analytics/tracking';
+import { HomeCategoryShowcase } from '@/features/home/home-interactive';
+import { ProductGrid } from '@/features/catalog/product-grid';
+import { getCatalog } from '@/data/repositories/commerce';
+import { availableOffers } from '@/data/promotions';
+import { OfferBanners } from './special-offers/offers';
 import { ROUTES } from '@/lib/routes';
 import { analyticsEnabled } from '@/lib/supabase';
+
+export function generateMetadata() {
+  return cmsMetadata('/', {});
+}
 
 export default async function HomePage() {
   await connection();
   const trackingEnabled = analyticsEnabled();
-  const [home, latestArticlesPage] = await Promise.all([
+  const [home, latestArticlesPage, banners, catalog] = await Promise.all([
     getHomeContent(),
     getArticles({ category: 'tat-ca', page: 1, pageSize: 3 }),
+    publishedEntries('banner'),
+    getCatalog(),
   ]);
 
+  const { products, categories } = catalog;
+  const offers = availableOffers(products);
+  const rows = categories.map(
+    ({ key, label, href, imageUrl, count }, index) => ({
+      slug: key,
+      title: label,
+      href,
+      imageUrl,
+      indexLabel: String(index + 1).padStart(2, '0'),
+      description: count.toLocaleString('vi-VN') + ' sản phẩm',
+      highlights: products
+        .filter((product) => product.category === key)
+        .slice(0, 5)
+        .map((product) => product.name),
+    }),
+  );
+  const banner = banners.find((item) => item.image);
   return (
     <div className="w-full overflow-x-clip">
       {trackingEnabled && <PageTracking page="home" />}
+      {banner ? (
+        <section aria-label="Banner trang chủ">
+          <h1 className="sr-only">{banner.title}</h1>
+          <HomeBannerLink
+            href={banner.path}
+            trackingEnabled={trackingEnabled}
+            className="block"
+          >
+            <Image
+              priority
+              unoptimized
+              width={1920}
+              height={1080}
+              className="h-auto w-full"
+              src={banner.image}
+              alt={banner.alt || banner.title}
+            />
+          </HomeBannerLink>
+        </section>
+      ) : (
+        <section className="relative bg-gradient-to-br from-[var(--color-brand-green)] via-[#3f6a29] to-[var(--color-brand-brown)] text-white">
+          <div className="mx-auto grid max-w-[var(--container-max)] items-center gap-10 px-4 py-14 sm:px-8 lg:grid-cols-[1.15fr_0.85fr] lg:py-20">
+            <div className="space-y-6">
+              <p className="inline-flex items-center rounded-full bg-white/15 px-4 py-1.5 text-xs font-extrabold tracking-widest text-[var(--color-brand-yellow)] uppercase backdrop-blur-xs">
+                {home.hero.eyebrow}
+              </p>
+              <h1 className="text-[clamp(48px,7.2vw,112px)] leading-[1.05] font-extrabold tracking-tight text-[var(--color-brand-yellow)]">
+                {home.hero.brandMark}
+              </h1>
+              <p className="text-[clamp(24px,3vw,44px)] leading-tight font-bold text-white">
+                {home.hero.slogan}
+              </p>
+              <p className="max-w-2xl text-base leading-relaxed text-white/90 sm:text-lg">
+                {home.hero.description}
+              </p>
 
-      {/* Section 02: Hero */}
-      <section className="relative bg-gradient-to-br from-[var(--color-brand-green)] via-[#3f6a29] to-[var(--color-brand-brown)] text-white">
-        <div className="mx-auto grid max-w-[var(--container-max)] items-center gap-10 px-4 py-14 sm:px-8 lg:grid-cols-[1.15fr_0.85fr] lg:py-20">
-          <div className="space-y-6">
-            <p className="inline-flex items-center rounded-full bg-white/15 px-4 py-1.5 text-xs font-extrabold tracking-widest text-[var(--color-brand-yellow)] uppercase backdrop-blur-xs">
-              {home.hero.eyebrow}
-            </p>
-            <h1 className="text-[clamp(48px,7.2vw,112px)] leading-[1.05] font-extrabold tracking-tight text-[var(--color-brand-yellow)]">
-              {home.hero.brandMark}
-            </h1>
-            <p className="text-[clamp(24px,3vw,44px)] leading-tight font-bold text-white">
-              {home.hero.slogan}
-            </p>
-            <p className="max-w-2xl text-base leading-relaxed text-white/90 sm:text-lg">
-              {home.hero.description}
-            </p>
-
-            <div className="flex flex-wrap items-center gap-4 pt-2">
-              <Link href={home.hero.primaryCta.href}>
-                <FuwaButton variant="primary" size="lg">
-                  {home.hero.primaryCta.label}
-                </FuwaButton>
-              </Link>
-              <Link href={home.hero.secondaryCta.href}>
-                <FuwaButton variant="outline-light" size="lg">
-                  {home.hero.secondaryCta.label}
-                </FuwaButton>
-              </Link>
-            </div>
-
-            <dl className="grid gap-4 pt-6 sm:grid-cols-3">
-              {home.hero.stats.map((stat) => (
-                <div
-                  key={stat.label}
-                  className="rounded-[var(--radius-md)] border border-white/15 bg-white/10 p-4 backdrop-blur-xs"
+              <div className="flex flex-wrap items-center gap-4 pt-2">
+                <HomeBannerLink
+                  href={home.hero.primaryCta.href}
+                  trackingEnabled={trackingEnabled}
+                  className="inline-flex h-14 items-center rounded-full bg-[var(--color-brand-yellow)] px-8 font-bold text-[var(--color-brand-brown)] hover:bg-[var(--color-brand-yellow-hover)]"
                 >
-                  <dt className="text-2xl font-extrabold text-[var(--color-brand-yellow)] sm:text-3xl">
-                    {stat.value}
-                  </dt>
-                  <dd className="mt-1 text-xs font-medium text-white/85 sm:text-sm">
-                    {stat.label}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </div>
+                  {home.hero.primaryCta.label}
+                </HomeBannerLink>
+                <Link href={home.hero.secondaryCta.href}>
+                  <FuwaButton variant="outline-light" size="lg">
+                    {home.hero.secondaryCta.label}
+                  </FuwaButton>
+                </Link>
+              </div>
 
-          <div className="relative">
-            <div className="overflow-hidden rounded-[var(--radius-xl)] border-4 border-white/20 bg-white/10 p-3 shadow-2xl">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={home.hero.heroImageUrl}
-                alt="Bộ sản phẩm chế phẩm tẩy rửa sinh học Eco-Enzyme FUWA3E"
-                className="aspect-[5/4] w-full rounded-[var(--radius-lg)] object-cover"
-              />
+              <dl className="grid gap-4 pt-6 sm:grid-cols-3">
+                {home.hero.stats.map((stat) => (
+                  <div
+                    key={stat.label}
+                    className="rounded-[var(--radius-md)] border border-white/15 bg-white/10 p-4 backdrop-blur-xs"
+                  >
+                    <dt className="text-2xl font-extrabold text-[var(--color-brand-yellow)] sm:text-3xl">
+                      {stat.value}
+                    </dt>
+                    <dd className="mt-1 text-xs font-medium text-white/85 sm:text-sm">
+                      {stat.label}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+
+            <div className="relative">
+              <div className="overflow-hidden rounded-[var(--radius-xl)] border-4 border-white/20 bg-white/10 p-3 shadow-2xl">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={home.hero.heroImageUrl}
+                  alt="Bộ sản phẩm chế phẩm tẩy rửa sinh học Eco-Enzyme FUWA3E"
+                  className="aspect-[5/4] w-full rounded-[var(--radius-lg)] object-cover"
+                />
+              </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
+      {rows.length > 0 && (
+        <section className="mx-auto max-w-[var(--container-max)] px-4 py-16 sm:px-8 lg:py-20">
+          <SectionHeading
+            title="Danh mục sản phẩm"
 
-      {/* Section 03: Danh mục sản phẩm (3 hàng interactive) */}
-      <section className="mx-auto max-w-[var(--container-max)] px-4 py-16 sm:px-8 lg:py-20">
-        <SectionHeading
-          title="Danh mục sản phẩm"
-          subtitle="14 giải pháp làm sạch sinh học từ Eco-Enzyme vỏ dứa đáp ứng trọn vẹn 3 nhu cầu thiết yếu trong mọi gia đình."
-          className="mb-10 sm:mb-12"
-        />
-        <HomeCategoryShowcase categories={home.categories} />
-      </section>
-
+            className="mb-10 sm:mb-12"
+          />
+          <HomeCategoryShowcase categories={rows} />
+        </section>
+      )}
       {/* Section 04: Cam kết FUWA3E */}
       <section className="bg-[var(--color-brand-yellow-soft)] py-16 lg:py-20">
         <div className="mx-auto max-w-[var(--container-max)] px-4 sm:px-8">
@@ -127,24 +172,30 @@ export default async function HomePage() {
           </div>
         </div>
       </section>
-
-      {/* Section 05: Sản phẩm bán chạy */}
+      {/* Section 05: Sản phẩm */}
       <section className="mx-auto max-w-[var(--container-max)] px-4 py-16 sm:px-8 lg:py-20">
         <SectionHeading
-          title="Sản phẩm bán chạy"
-          subtitle="Bộ 3 sản phẩm được hàng trăm nghìn gia đình Việt tin chọn để bắt đầu hành trình tẩy rửa sinh học."
+          title="Khám phá sản phẩm"
+
           className="mb-10 sm:mb-12"
         />
-        <HomeBestSellersGrid products={home.bestSellers} />
+        {products.length ? (
+          <ProductGrid products={products.slice(0, 3)} />
+        ) : (
+          <p role="status" className="text-center">
+            {catalog.unavailable
+              ? 'Chưa tải được sản phẩm. Vui lòng thử lại sau.'
+              : 'Hiện chưa có sản phẩm.'}
+          </p>
+        )}
         <div className="mt-10 flex justify-center">
           <Link href={ROUTES.PRODUCTS_ALL}>
             <FuwaButton variant="outline-green" size="md">
-              XEM TẤT CẢ 14 SẢN PHẨM
+              XEM TẤT CẢ SẢN PHẨM
             </FuwaButton>
           </Link>
         </div>
       </section>
-
       {/* Section 06: Sức mạnh của Eco-Enzymes */}
       <section className="bg-[var(--color-brand-yellow-soft)] py-16 lg:py-20">
         <div className="mx-auto grid max-w-[var(--container-max)] items-center gap-10 px-4 sm:px-8 lg:grid-cols-2 lg:gap-14">
@@ -195,7 +246,6 @@ export default async function HomePage() {
           </div>
         </div>
       </section>
-
       {/* Section 07: Chứng nhận kiểm định */}
       <section className="mx-auto max-w-[var(--container-max)] px-4 py-16 sm:px-8 lg:py-20">
         <SectionHeading
@@ -232,25 +282,23 @@ export default async function HomePage() {
           </Link>
         </div>
       </section>
-
-      {/* Section 08: Phản hồi khách hàng (ReviewCarousel + Audit Fix §6.3) */}
-      <section className="mx-auto max-w-[var(--container-max)] px-4 py-6 sm:px-8">
-        <HomeReviewSection reviews={home.reviews} />
-      </section>
-
-      {/* Section 09: Deal HOT!!! */}
-      <section
-        id="deal-hot"
-        className="mx-auto max-w-[var(--container-max)] px-4 py-16 sm:px-8 lg:py-20"
-      >
-        <HomeDealHotSection
-          title={home.dealHot.title}
-          subtitle={home.dealHot.subtitle}
-          countdownSeconds={home.dealHot.countdownSeconds}
-          combos={home.dealHot.combos}
-        />
-      </section>
-
+      {offers.length > 0 && (
+        <section
+          id="deal-hot"
+          className="mx-auto max-w-[var(--container-max)] space-y-8 px-4 py-16 sm:px-8 lg:py-20"
+        >
+          <SectionHeading title="Ưu đãi nổi bật" />
+          <OfferBanners offers={offers} />
+          <div className="text-center">
+            <Link
+              className="font-bold text-[var(--color-brand-green)] hover:underline"
+              href={ROUTES.SPECIAL_OFFERS}
+            >
+              Xem tất cả ưu đãi →
+            </Link>
+          </div>
+        </section>
+      )}{' '}
       {/* Section 10: Hành trình tái sinh */}
       <section className="mx-auto max-w-[var(--container-max)] px-4 py-8 sm:px-8">
         <div className="grid items-center gap-8 overflow-hidden rounded-[var(--radius-xl)] border border-[var(--color-border-subtle)] bg-[var(--color-brand-yellow-soft)] p-6 sm:p-10 lg:grid-cols-[1.1fr_0.9fr] lg:p-12">
@@ -298,7 +346,6 @@ export default async function HomePage() {
           </div>
         </div>
       </section>
-
       {/* Section 11: Tin tức & Cẩm nang */}
       <section className="mx-auto max-w-[var(--container-max)] px-4 py-16 sm:px-8 lg:py-20">
         <SectionHeading
@@ -322,12 +369,11 @@ export default async function HomePage() {
         <div className="mt-10 flex justify-center">
           <Link href={ROUTES.BLOG}>
             <FuwaButton variant="outline-green" size="md">
-              XEM TẤT CẢ 32 BÀI VIẾT
+              XEM TẤT CẢ {latestArticlesPage.total} BÀI VIẾT
             </FuwaButton>
           </Link>
         </div>
       </section>
-
       {/* Section 12: Báo chí nói về FUWA3E */}
       <section className="mx-auto max-w-[var(--container-max)] px-4 pb-16 sm:px-8 lg:pb-20">
         <PressQuoteSlider quotes={home.pressQuotes} />

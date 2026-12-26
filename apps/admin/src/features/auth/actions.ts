@@ -2,7 +2,7 @@
 
 import { redirect } from 'next/navigation';
 import { z } from 'zod';
-import { permissions } from '@taxonomy/shared';
+import { portalPermissions, portalPaths } from './portal';
 import { adminClient } from '@/lib/supabase';
 
 const credentials = z.object({
@@ -20,18 +20,24 @@ export async function signIn(_state: string, form: FormData): Promise<string> {
   if (!client) return 'Cần cấu hình kết nối Supabase cho cổng quản trị.';
   const { error } = await client.auth.signInWithPassword(parsed.data);
   if (error) return 'Không thể đăng nhập bằng thông tin đã nhập.';
-  const permission = await client.rpc('has_permission', {
-    requested_permission: permissions.readOrders,
-  });
-  if (permission.error || !permission.data) {
+  const checks = await Promise.all(
+    portalPermissions.map((requested_permission) =>
+      client.rpc('has_permission', { requested_permission }),
+    ),
+  );
+  const [landing] = portalPaths(
+    portalPermissions.filter(
+      (_, i) => checks[i].data === true && !checks[i].error,
+    ),
+  );
+  if (!landing) {
     await client.auth.signOut({ scope: 'local' });
-    return permission.error
+    return checks.some((check) => check.error)
       ? 'Chưa thể kiểm tra quyền quản trị.'
       : 'Tài khoản chưa có quyền quản trị.';
   }
-  redirect('/');
+  redirect(landing);
 }
-
 export async function signOut() {
   const client = await adminClient();
   if (client) {

@@ -85,21 +85,30 @@ export function PageTracking({
   return null;
 }
 
-export function HomeProductsLink({
+export function HomeBannerLink({
   trackingEnabled,
+  href,
+  children,
+  className,
 }: {
   trackingEnabled: boolean;
+  href: string;
+  children: React.ReactNode;
+  className?: string;
 }) {
   return (
     <Link
-      href="/products"
-      className="inline-flex rounded-md bg-emerald-800 px-5 py-3 font-semibold text-white hover:bg-emerald-900"
+      href={href}
+      className={className}
       onClick={() => {
-        if (trackingEnabled)
+        if (
+          trackingEnabled &&
+          (href === '/san-pham' || href.startsWith('/san-pham/'))
+        )
           void track({ name: 'cta_clicked', ctaId: 'home-products' });
       }}
     >
-      Xem sản phẩm
+      {children}
     </Link>
   );
 }

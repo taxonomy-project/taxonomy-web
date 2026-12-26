@@ -29,3 +29,57 @@ body {
   outline: 2px solid #0369a1;
   outline-offset: 3px;
 }
+.portal {
+  --primary: var(--color-brand-green);
+  --foreground: var(--color-brand-brown);
+  --accent: var(--color-brand-yellow-soft);
+  --input: var(--border);
+  color: var(--foreground);
+}
+.portal [data-slot='button'] {
+  border-radius: var(--radius-pill);
+  font-weight: 600;
+  cursor: pointer;
+}
+.portal
+  :is(
+    input:not([type='radio'], [type='checkbox'], [type='search']),
+    textarea,
+    select
+  ) {
+  background-color: white;
+}
+.admin-title,
+.portal h1 {
+  font-weight: 700;
+  line-height: 1.2;
+  font-size: clamp(1.5rem, 2.3vw, 2.25rem);
+  letter-spacing: -0.025em;
+  color: var(--foreground);
+}
+.admin-panel {
+  background-color: var(--accent);
+  padding: clamp(1rem, 2vw, 2rem);
+  border-radius: var(--radius-md);
+}
+.admin-table {
+  width: 100%;
+  text-align: left;
+  font-size: 0.875rem;
+  border-collapse: collapse;
+}
+.admin-table thead,
+.portal table thead tr {
+  background: var(--primary);
+  color: white;
+}
+.admin-table :is(th, td) {
+  padding: 0.9rem 1rem;
+  text-align: left;
+}
+.admin-table tbody tr:nth-child(even) {
+  background-color: var(--accent);
+}
+.admin-table tbody tr {
+  border-bottom: 1px solid var(--border);
+}

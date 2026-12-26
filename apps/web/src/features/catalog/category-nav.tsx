@@ -1,26 +1,29 @@
 import { SubNavBar } from '@taxonomy/ui';
-import {
-  PRODUCT_CATEGORY_SLUGS,
-  ROUTES,
-  type ProductCategoryRouteSlug,
-} from '@/lib/routes';
+import { ROUTES } from '@/lib/routes';
+import type { CatalogCategory } from './model';
 
-export const categories = PRODUCT_CATEGORY_SLUGS.map((key, index) => ({
-  key,
-  label: [
-    'Tất cả sản phẩm',
-    'Vệ sinh nhà cửa',
-    'Vệ sinh nhà bếp',
-    'Vệ sinh hàng ngày',
-  ][index],
-  href: ROUTES.PRODUCT_CATEGORY(key),
-}));
-
-export function CategoryNav({ active }: { active: ProductCategoryRouteSlug }) {
+export function CategoryNav({
+  active,
+  categories,
+}: {
+  active?: string;
+  categories: CatalogCategory[];
+}) {
   return (
     <SubNavBar
-      activeKey={active}
-      items={categories}
+      activeKey={active || 'all-products'}
+      items={[
+        {
+          key: 'all-products',
+          label: 'Tất cả sản phẩm',
+          href: ROUTES.PRODUCTS_ALL,
+        },
+        ...categories.map(({ key, label, href }) => ({
+          key: 'category-' + key,
+          label,
+          href,
+        })),
+      ]}
       className="[&>div]:justify-start! lg:[&>div]:justify-center!"
     />
   );

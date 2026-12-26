@@ -1,9 +1,12 @@
 'use client';
 
 import type { MouseEvent } from 'react';
+import type { NavItem } from './site-navbar';
 import { cn } from '../../utils';
 
 export interface SiteFooterProps {
+  groups?: NavItem[];
+  shopLinks?: { label: string; href: string }[];
   onNavigate?: (href: string) => void;
   className?: string;
 }
@@ -44,7 +47,12 @@ const SUPPORT_LINKS = [
   { label: 'Liên hệ chúng tôi', href: '/lien-he' },
 ];
 
-export function SiteFooter({ onNavigate, className }: SiteFooterProps) {
+export function SiteFooter({
+  groups,
+  shopLinks = SHOP_LINKS,
+  onNavigate,
+  className,
+}: SiteFooterProps) {
   const handleLinkClick = (e: MouseEvent<HTMLAnchorElement>, href: string) => {
     if (!onNavigate) return;
     e.preventDefault();
@@ -71,63 +79,60 @@ export function SiteFooter({ onNavigate, className }: SiteFooterProps) {
               ))}
             </ul>
           </div>
-
-          <div>
-            <h3 className="text-lg font-extrabold tracking-wide text-[var(--color-brand-brown)] uppercase">
-              SHOP
-            </h3>
-            <ul className="mt-4 space-y-2 text-sm font-semibold text-[var(--color-brand-brown)]/90">
-              {SHOP_LINKS.map((link) => (
-                <li key={link.href}>
+          {(groups?.length
+            ? groups.map((group) => ({
+                key: group.key,
+                title: group.label,
+                href: group.href,
+                items: group.children ?? [],
+              }))
+            : [
+                { key: 'shop', title: 'Shop', href: '', items: shopLinks },
+                {
+                  key: 'about',
+                  title: 'Về FUWA3E',
+                  href: '',
+                  items: ABOUT_LINKS,
+                },
+                {
+                  key: 'support',
+                  title: 'Đặt hàng & hỗ trợ',
+                  href: '',
+                  items: SUPPORT_LINKS,
+                },
+              ]
+          ).map((group) => (
+            <div key={group.key} className="wrap-anywhere">
+              <h3 className="text-lg font-extrabold tracking-wide text-[var(--color-brand-brown)] uppercase">
+                {group.href ? (
                   <a
-                    href={link.href}
-                    onClick={(e) => handleLinkClick(e, link.href)}
-                    className="transition hover:text-[var(--color-brand-green)] hover:underline"
+                    href={group.href}
+                    onClick={(e) => handleLinkClick(e, group.href)}
+                    className="hover:underline"
                   >
-                    {link.label}
+                    {group.title}
                   </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div>
-            <h3 className="text-lg font-extrabold tracking-wide text-[var(--color-brand-brown)] uppercase">
-              VỀ FUWA3E
-            </h3>
-            <ul className="mt-4 space-y-2 text-sm font-semibold text-[var(--color-brand-brown)]/90">
-              {ABOUT_LINKS.map((link) => (
-                <li key={link.href}>
-                  <a
-                    href={link.href}
-                    onClick={(e) => handleLinkClick(e, link.href)}
-                    className="transition hover:text-[var(--color-brand-green)] hover:underline"
-                  >
-                    {link.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div>
-            <h3 className="text-lg font-extrabold tracking-wide text-[var(--color-brand-brown)] uppercase">
-              ĐẶT HÀNG &amp; HỖ TRỢ
-            </h3>
-            <ul className="mt-4 space-y-2 text-sm font-semibold text-[var(--color-brand-brown)]/90">
-              {SUPPORT_LINKS.map((link) => (
-                <li key={link.href}>
-                  <a
-                    href={link.href}
-                    onClick={(e) => handleLinkClick(e, link.href)}
-                    className="transition hover:text-[var(--color-brand-green)] hover:underline"
-                  >
-                    {link.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
+                ) : (
+                  group.title
+                )}
+              </h3>
+              {group.items.length > 0 && (
+                <ul className="mt-4 space-y-2 text-sm font-semibold text-[var(--color-brand-brown)]/90">
+                  {group.items.map((link) => (
+                    <li key={link.href + link.label}>
+                      <a
+                        href={link.href}
+                        onClick={(e) => handleLinkClick(e, link.href)}
+                        className="transition hover:text-[var(--color-brand-green)] hover:underline"
+                      >
+                        {link.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          ))}{' '}
         </div>
 
         {/* Row 2: Hotline, Social, Partner Links */}

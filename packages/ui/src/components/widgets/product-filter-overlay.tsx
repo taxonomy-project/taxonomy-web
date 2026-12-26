@@ -81,11 +81,8 @@ export function ProductFilterOverlay({
 
   const panel = (
     <div
-      role="dialog"
-      aria-modal={presentation === 'modal' ? 'true' : undefined}
-      aria-label="Bộ lọc sản phẩm"
       className={cn(
-        'flex w-full max-w-[490px] flex-col gap-3 rounded-[var(--radius-lg)] border border-[var(--color-border-subtle)] bg-[var(--color-bg-surface)] p-6',
+        'flex w-full min-w-0 [overflow-wrap:anywhere] max-w-[490px] flex-col gap-3 rounded-[var(--radius-lg)] border border-[var(--color-border-subtle)] bg-[var(--color-bg-surface)] p-4 sm:p-6',
         className,
       )}
       style={{ boxShadow: 'var(--shadow-popover)' }}
@@ -106,7 +103,7 @@ export function ProductFilterOverlay({
           type="button"
           onClick={onClose}
           aria-label="Đóng bộ lọc"
-          className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-[var(--radius-sm)] bg-[var(--color-brand-green-tint)] text-2xl font-medium text-[var(--color-text-strong)] transition hover:bg-[var(--color-brand-green)] hover:text-white"
+          className="inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-[var(--radius-sm)] bg-[var(--color-brand-green-tint)] text-2xl font-medium text-[var(--color-text-strong)] transition hover:bg-[var(--color-brand-green)] hover:text-white"
         >
           ×
         </button>
@@ -116,42 +113,45 @@ export function ProductFilterOverlay({
 
       {/* 02 Filter Groups */}
       <div className="space-y-4">
-        <div className="space-y-3">
-          <h4 className="text-lg font-bold text-[var(--color-brand-green)]">
-            Công dụng
-          </h4>
-          {functionGroups.map((group) => (
-            <div key={group.heading} className="space-y-1.5">
-              <p className="text-xs font-bold tracking-wide text-[var(--color-text-secondary)] uppercase">
-                {group.heading}
-              </p>
-              <div className="space-y-1">
-                {group.options.map((opt) => {
-                  const checked = selectedFunctions.includes(opt.code);
-                  return (
-                    <div
-                      key={opt.code}
-                      className="flex items-center justify-between rounded px-1.5 py-1 transition hover:bg-[var(--color-brand-green-tint)]"
-                    >
-                      <FuwaCheckbox
-                        checked={checked}
-                        onChange={() => onToggleFunction(opt.code)}
-                        label={opt.label}
-                        tone="green"
-                      />
-                      <span className="text-xs font-medium text-[var(--color-text-secondary)] tabular-nums">
-                        {opt.count}
-                      </span>
-                    </div>
-                  );
-                })}
-              </div>
+        {functionGroups.length > 0 && (
+          <>
+            <div className="space-y-3">
+              <h4 className="text-lg font-bold text-[var(--color-brand-green)]">
+                Công dụng
+              </h4>
+              {functionGroups.map((group) => (
+                <div key={group.heading} className="space-y-1.5">
+                  <p className="text-xs font-bold tracking-wide text-[var(--color-text-secondary)] uppercase">
+                    {group.heading}
+                  </p>
+                  <div className="space-y-1">
+                    {group.options.map((opt) => {
+                      const checked = selectedFunctions.includes(opt.code);
+                      return (
+                        <div
+                          key={opt.code}
+                          className="flex items-center justify-between rounded px-1.5 py-1 transition hover:bg-[var(--color-brand-green-tint)]"
+                        >
+                          <FuwaCheckbox
+                            checked={checked}
+                            onChange={() => onToggleFunction(opt.code)}
+                            label={opt.label}
+                            tone="green"
+                          />
+                          <span className="text-xs font-medium text-[var(--color-text-secondary)] tabular-nums">
+                            {opt.count}
+                          </span>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              ))}
             </div>
-          ))}
-        </div>
 
-        <hr className="border-[var(--color-border-subtle)]" />
-
+            <hr className="border-[var(--color-border-subtle)]" />
+          </>
+        )}
         <div className="space-y-2.5">
           <h4 className="text-lg font-bold text-[var(--color-brand-green)]">
             Khoảng giá
@@ -186,18 +186,18 @@ export function ProductFilterOverlay({
       <hr className="border-[var(--color-border-subtle)]" />
 
       {/* 03 Footer Actions */}
-      <div className="flex items-center gap-3 pt-1">
+      <div className="flex flex-wrap items-center gap-2 pt-1">
         <button
           type="button"
           onClick={onClearAll}
-          className="h-12 flex-1 cursor-pointer rounded-[var(--radius-md)] border border-[var(--color-brand-green)] bg-white px-4 text-sm font-semibold text-[var(--color-brand-green)] transition hover:bg-[var(--color-brand-green-tint)] sm:text-base"
+          className="min-h-12 min-w-24 py-2 flex-1 cursor-pointer rounded-[var(--radius-md)] border border-[var(--color-brand-green)] bg-white px-2 text-sm font-semibold text-[var(--color-brand-green)] transition hover:bg-[var(--color-brand-green-tint)] sm:text-base"
         >
           Xóa tất cả
         </button>
         <button
           type="button"
           onClick={onApply}
-          className="h-12 flex-[1.7] cursor-pointer rounded-[var(--radius-md)] bg-[var(--color-brand-green)] px-4 text-sm font-semibold text-white transition hover:bg-[var(--color-brand-green-hover)] sm:text-base"
+          className="min-h-12 min-w-24 py-2 flex-[1.7] cursor-pointer rounded-[var(--radius-md)] bg-[var(--color-brand-green)] px-2 text-sm font-semibold text-white transition hover:bg-[var(--color-brand-green-hover)] sm:text-base"
         >
           Áp dụng bộ lọc
         </button>
@@ -208,14 +208,18 @@ export function ProductFilterOverlay({
   if (presentation === 'inline') return panel;
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4"
-      style={{ backgroundColor: 'var(--color-overlay)' }}
+    <dialog
+      ref={(node) => {
+        if (node && !node.open) node.showModal();
+      }}
+      aria-label={'Bộ lọc sản phẩm'}
+      onCancel={onClose}
+      className="m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-[490px] overflow-y-auto overscroll-contain rounded-[var(--radius-lg)] bg-transparent text-inherit backdrop:bg-[var(--color-overlay)]"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose?.();
       }}
     >
       {panel}
-    </div>
+    </dialog>
   );
 }

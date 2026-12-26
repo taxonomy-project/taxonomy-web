@@ -1,3 +1,4 @@
+import { cmsMetadata } from '@/lib/cms';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { FuwaButton, SectionHeading, SubNavBar } from '@taxonomy/ui';
@@ -5,11 +6,13 @@ import { BRAND_SUB_NAV_ITEMS } from '@/data/about';
 import { getAboutContent } from '@/data/repositories/content';
 import { ROUTES } from '@/lib/routes';
 
-export const metadata: Metadata = {
-  title: 'Câu chuyện thương hiệu',
-  description:
-    'Hành trình tái sinh vỏ dứa Thanh Hóa thành chế phẩm sinh học Eco-Enzyme FUWA3E — Enzyme, Ecosystem, Earth.',
-};
+export function generateMetadata(): Promise<Metadata> {
+  return cmsMetadata('/ve-fuwa3e/cau-chuyen', {
+    title: 'Câu chuyện thương hiệu',
+    description:
+      'Hành trình tái sinh vỏ dứa Thanh Hóa thành chế phẩm sinh học Eco-Enzyme FUWA3E — Enzyme, Ecosystem, Earth.',
+  });
+}
 
 export default async function AboutStoryPage() {
   const { story } = await getAboutContent();

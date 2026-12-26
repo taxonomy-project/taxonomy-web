@@ -333,6 +333,7 @@ export function SiteNavbar({
       ) {
         setAccountMenuOpen(false);
         setOpenMenuKey(null);
+        setMobileOpen(false);
       }
     };
 
@@ -367,7 +368,7 @@ export function SiteNavbar({
       <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[var(--color-brand-yellow)] text-lg font-extrabold text-[var(--color-brand-brown)] transition-transform duration-200 group-hover:scale-105">
         3E
       </span>
-      <span className="flex flex-col leading-none">
+      <span className="hidden flex-col leading-none @min-[19rem]/site:flex">
         <span className="text-xl font-extrabold tracking-tight text-[var(--color-brand-green)]">
           FUWA<span className="text-[var(--color-brand-yellow)]">3E</span>
         </span>
@@ -471,6 +472,7 @@ export function SiteNavbar({
             if (userLabel && onLogoutClick) {
               cancelScheduledClose();
               setOpenMenuKey(null);
+              setMobileOpen(false);
               setAccountMenuOpen((prev) => !prev);
               return;
             }
@@ -513,7 +515,7 @@ export function SiteNavbar({
             role="menu"
             aria-hidden={!accountMenuOpen}
             className={cn(
-              'absolute top-12 right-0 z-50 w-48 origin-top-right rounded-[var(--radius-md)] border border-[var(--color-border-subtle)] bg-[var(--color-bg-surface)] p-1.5 transition-all duration-200 ease-[var(--ease-standard)]',
+              'absolute top-12 right-0 z-50 max-h-[calc(100dvh-8rem)] w-48 max-w-[calc(100vw-2rem)] overflow-y-auto overscroll-contain origin-top-right rounded-[var(--radius-md)] border border-[var(--color-border-subtle)] bg-[var(--color-bg-surface)] p-1.5 transition-all duration-200 ease-[var(--ease-standard)]',
               accountMenuOpen
                 ? 'pointer-events-auto translate-y-0 scale-100 opacity-100'
                 : 'pointer-events-none -translate-y-1.5 scale-95 opacity-0',
@@ -585,7 +587,7 @@ export function SiteNavbar({
     <header
       ref={headerRef}
       className={cn(
-        'relative z-30 w-full bg-[var(--color-bg-page)]/95 backdrop-blur-md transition-shadow duration-200',
+        '@container/site relative z-30 w-full bg-[var(--color-bg-page)]/95 backdrop-blur-md transition-shadow duration-200',
         sticky && 'sticky top-0',
         className,
       )}
@@ -595,14 +597,19 @@ export function SiteNavbar({
       }}
       onMouseLeave={scheduleCloseMenu}
     >
-      <div className="mx-auto flex h-[76px] max-w-[var(--container-max)] items-center justify-between gap-4 px-4 sm:px-8">
+      <div className="mx-auto flex h-[76px] max-w-[var(--container-max)] items-center justify-between gap-1 px-2 @min-[22rem]/site:gap-4 @min-[22rem]/site:px-4 sm:px-8">
         {/* Mobile Hamburger */}
         <button
           type="button"
-          onClick={() => setMobileOpen((prev) => !prev)}
-          aria-label="Mở menu điều hướng"
+          onClick={() => {
+            setAccountMenuOpen(false);
+            setMobileOpen((prev) => !prev);
+          }}
+          aria-label={
+            mobileOpen ? 'Đóng menu điều hướng' : 'Mở menu điều hướng'
+          }
           aria-expanded={mobileOpen}
-          className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-[var(--radius-sm)] text-[var(--color-brand-brown)] transition-colors duration-200 hover:bg-[var(--color-brand-yellow-soft)] active:scale-95 lg:hidden"
+          className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-[var(--radius-sm)] text-[var(--color-brand-brown)] transition-colors duration-200 hover:bg-[var(--color-brand-yellow-soft)] active:scale-95 @min-[70rem]/site:hidden"
         >
           <svg
             width="22"
@@ -628,7 +635,7 @@ export function SiteNavbar({
 
             <nav
               aria-label="Điều hướng chính"
-              className="hidden items-center gap-1 lg:flex xl:gap-1.5"
+              className="hidden items-center gap-1 @min-[70rem]/site:flex xl:gap-1.5"
             >
               {resolvedAllItems.map(renderNavLink)}
             </nav>
@@ -639,7 +646,7 @@ export function SiteNavbar({
           <>
             <nav
               aria-label="Điều hướng chính trái"
-              className="hidden flex-1 items-center gap-2 lg:flex"
+              className="hidden flex-1 items-center gap-2 @min-[70rem]/site:flex"
             >
               {resolvedLeftItems.map(renderNavLink)}
             </nav>
@@ -649,7 +656,7 @@ export function SiteNavbar({
             <div className="flex flex-1 items-center justify-end gap-2">
               <nav
                 aria-label="Điều hướng chính phải"
-                className="hidden items-center gap-2 lg:flex"
+                className="hidden items-center gap-2 @min-[70rem]/site:flex"
               >
                 {resolvedRightItems.map(renderNavLink)}
               </nav>
@@ -667,7 +674,7 @@ export function SiteNavbar({
           onMouseEnter={scheduleCloseMenu}
           onClick={closeAllMenus}
           className={cn(
-            'absolute top-full right-0 left-0 z-30 hidden h-dvh bg-black/15 backdrop-blur-[1px] transition-opacity duration-200 ease-[var(--ease-standard)] lg:block',
+            'absolute top-full right-0 left-0 z-30 hidden h-dvh bg-black/15 backdrop-blur-[1px] transition-opacity duration-200 ease-[var(--ease-standard)] @min-[70rem]/site:block',
             isMenuOpen
               ? 'pointer-events-auto opacity-100'
               : 'pointer-events-none opacity-0',
@@ -681,7 +688,7 @@ export function SiteNavbar({
         onMouseLeave={scheduleCloseMenu}
         aria-hidden={!isMenuOpen}
         className={cn(
-          'absolute top-full right-0 left-0 z-40 hidden origin-top border-t border-[var(--color-border-subtle)] bg-[var(--color-bg-surface)] transition-[opacity,transform] duration-200 ease-[var(--ease-standard)] lg:block',
+          'absolute top-full right-0 left-0 z-40 hidden max-h-[calc(100dvh-8rem)] overflow-y-auto overscroll-contain origin-top border-t border-[var(--color-border-subtle)] bg-[var(--color-bg-surface)] transition-[opacity,transform] duration-200 ease-[var(--ease-standard)] @min-[70rem]/site:block',
           isMenuOpen && renderedDropdown
             ? 'pointer-events-auto translate-y-0 opacity-100'
             : 'pointer-events-none -translate-y-2 opacity-0',
@@ -796,7 +803,7 @@ export function SiteNavbar({
       <div
         aria-hidden={!mobileOpen}
         className={cn(
-          'absolute top-full right-0 left-0 z-40 grid border-t border-[var(--color-border-subtle)] bg-[var(--color-bg-surface)] transition-[grid-template-rows,opacity] duration-250 ease-[var(--ease-standard)] lg:hidden',
+          'absolute top-full right-0 left-0 z-40 grid border-t border-[var(--color-border-subtle)] bg-[var(--color-bg-surface)] transition-[grid-template-rows,opacity] duration-250 ease-[var(--ease-standard)] @min-[70rem]/site:hidden',
           mobileOpen
             ? 'pointer-events-auto grid-rows-[1fr] opacity-100'
             : 'pointer-events-none grid-rows-[0fr] opacity-0',
@@ -804,7 +811,7 @@ export function SiteNavbar({
         style={{ boxShadow: mobileOpen ? 'var(--shadow-popover)' : undefined }}
       >
         <div className="overflow-hidden">
-          <div className="max-h-[calc(100dvh-116px)] space-y-2 overflow-y-auto px-4 py-4">
+          <div className="max-h-[calc(100dvh-118px)] space-y-2 overflow-y-auto overscroll-contain px-4 py-4">
             {resolvedAllItems.map((item) => {
               const hasMenu = hasDropdownMenu(item);
               const isExpanded = mobileExpandedKey === item.key;

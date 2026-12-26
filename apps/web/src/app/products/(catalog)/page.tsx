@@ -1,3 +1,4 @@
+import { cmsMetadata } from '@/lib/cms';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { PageTracking } from '@/features/analytics/tracking';
@@ -5,7 +6,9 @@ import { listProducts } from '@/features/products/queries';
 import { ProductsUnavailable } from '@/features/products/products-unavailable';
 import { analyticsEnabled } from '@/lib/supabase';
 
-export const metadata: Metadata = { title: 'Sản phẩm' };
+export function generateMetadata(): Promise<Metadata> {
+  return cmsMetadata('/products', { title: 'Sản phẩm' });
+}
 export const dynamic = 'force-dynamic';
 
 export default async function ProductsPage() {

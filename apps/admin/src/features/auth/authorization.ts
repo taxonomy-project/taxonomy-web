@@ -1,4 +1,5 @@
 import 'server-only';
+import { portalPaths, portalPermissions } from './portal';
 import { cache } from 'react';
 import { redirect } from 'next/navigation';
 import type { Permission } from '@taxonomy/shared';
@@ -31,3 +32,20 @@ export async function requirePermission(permission: Permission) {
     access.reason === 'permission' ? '/login?reason=permission' : '/login',
   );
 }
+
+export const requirePortal = cache(async () => {
+  const session = await getVerifiedAdminSession();
+  if (!session) redirect('/login');
+  const checks = await Promise.all(
+    portalPermissions.map((permission) => getAuthorizedSession(permission)),
+  );
+  const paths = portalPaths(
+    portalPermissions.filter((_, i) => checks[i].session),
+  );
+  if (!paths.length) {
+    if (checks.some((check) => check.reason === 'service'))
+      throw new Error('Không thể kiểm tra quyền quản trị.');
+    redirect('/login?reason=permission');
+  }
+  return { user: session.user, paths };
+});

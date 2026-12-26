@@ -46,3 +46,31 @@ Thêm quyết định mới ở cuối tệp. Ghi ngày chốt, lý do và ngu�
 - **Lý do và lựa chọn** Giữ ranh giới sạch với Luồng 1 (tạm tách 3 SP bán chạy & 2 Combo Home tại `data/home.ts`) và cho phép Track 3 đổi adapter sang bảng Supabase (`articles`, `contact_messages`) mà không phải sửa lại UI.
 - **Hệ quả** Khi Luồng 1 merge, chỉ cần nối import sản phẩm/combo Home sang `data/products.ts` và `data/promotions.ts`; khi Track 3 hoàn tất, thay implementation bên trong `content.ts`.
 - **Nguồn** [content.ts](../apps/web/src/data/repositories/content.ts), [TASK_SPLIT.md](../docs/TASK_SPLIT.md).
+
+## 2026-12-25 - Cổng quản trị FUWA3E
+
+- **Quyết định** Dùng file BACK-END riêng cho Admin, giữ shadcn/ui và giới hạn màu thương hiệu trong `.portal`. Lưu liên kết frame độc lập với cache Figma của Web.
+- **Lý do** File FRONT-END WEBSITE chỉ chứa các trang khách hàng. Thiết kế Admin có thanh điều hướng xanh và nền kem.
+- **Hệ quả** Cần triển khai các migration 400 đến 700 theo thứ tự trước khi kiểm tra đầy đủ. Phân quyền dựa trên phiên Supabase. Khóa quản trị không khóa đăng nhập mua hàng. Nội dung CMS và danh mục trong cơ sở dữ liệu chưa thay thế dữ liệu tĩnh trên Web.
+- **Nguồn** [Danh sách frame](../docs/figma/admin-frames.json), [Cổng quản trị](../docs/admin-portal.md), [Migration](../supabase/migrations).
+
+## 2026-12-25 - Đồng bộ nội dung đã xuất bản từ Admin sang Web
+
+- **Quyết định** Web đọc bài viết, trang, điều hướng, banner và SEO qua RPC published_content chỉ dành cho máy chủ. Các tệp CMS thuộc bucket riêng, được kiểm tra theo phạm vi và trạng thái xuất bản trước khi phục vụ.
+- **Lý do** Cho phép xuất bản trực tiếp mà không đưa bản nháp hoặc khóa máy chủ vào trình duyệt.
+- **Hệ quả** Thay thế giới hạn CMS đã nêu ở mục trước. Dữ liệu tĩnh vẫn là nguồn dự phòng. Bốn migration 400–700 đã được áp dụng qua SQL Editor, không tự ghi lịch sử CLI. Kiểm tra schema trước khi dùng CLI để tránh áp dụng lại.
+- **Nguồn** [CMS trên Web](../apps/web/src/lib/cms.ts), [Migration 600](../supabase/migrations/20261210000600_admin_content.sql), [Admin](../docs/admin-portal.md).
+
+## 2026-12-26 - Danh mục Supabase và đơn COD
+
+- **Quyết định** Web dùng sản phẩm đã xuất bản từ Supabase. Máy chủ xác thực người mua, gọi checkout_cart để kiểm tra biến thể, giá và ưu đãi rồi lưu một đơn kèm tất cả dòng hàng.
+- **Lý do** Admin cần xử lý đơn theo đúng giá khi đặt và giữ được các đăng ký trước đây.
+- **Hệ quả** Migration 800 đã chạy qua SQL Editor, cần đối chiếu lịch sử CLI trước khi triển khai tiếp. Giá trống hoặc bằng 0 không thể đặt. Mã FUWA10 và ưu đãi nhóm hàng được tính trong ứng dụng và kiểm tra lại trong SQL.
+- **Nguồn** [Checkout](../apps/web/src/features/checkout/place-order.ts), [Migration 800](../supabase/migrations/20261210000800_checkout.sql), [Admin](../docs/admin-portal.md).
+
+## 2026-12-26 - Đếm đơn theo sản phẩm
+
+- **Quyết định** Báo cáo mở rộng các dòng checkout và đếm mã đơn riêng biệt theo từng sản phẩm. Đơn cũ dùng product_id. Sản phẩm đã xóa dùng tên đã lưu trong đơn.
+- **Lý do** Một giỏ có thể chứa nhiều sản phẩm và nhiều biến thể của cùng một sản phẩm.
+- **Hệ quả** Tổng theo ngày vẫn đếm đơn một lần. Không cộng các hàng sản phẩm để suy ra số đơn. Migration 900 đã áp dụng qua SQL Editor, cần đối chiếu trước khi chạy CLI.
+- **Nguồn** [Migration 900](../supabase/migrations/20261210000900_checkout_analytics.sql), [Báo cáo Admin](../apps/admin/src/features/dashboard/report-content.tsx).

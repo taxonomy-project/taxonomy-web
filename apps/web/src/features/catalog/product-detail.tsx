@@ -9,155 +9,128 @@ import {
   PriceDisplay,
   ProductInfoTabBar,
   QuantityStepper,
-  RatingStars,
   SectionHeading,
-  UspBadgeCard,
   VariantChip,
 } from '@taxonomy/ui';
-import type { Product } from '@/data/types';
+import type { CatalogProduct as Product, CatalogVariant } from './model';
 import { useBuyNow } from '@/features/checkout/use-buy-now';
 import { useCart } from '@/features/cart/cart-context';
 import { ROUTES } from '@/lib/routes';
-import { cartInput, cheapest } from './product-choices';
+import { cartInput, cheapest, priced } from './product-choices';
 import { ProductGrid } from './product-grid';
 
 export function ProductDetail({
   product,
   related,
+  categoryHref,
 }: {
   product: Product;
   related: Product[];
+  categoryHref: string;
 }) {
   const buyNow = useBuyNow();
   const { addItem } = useCart();
-  const [variant, setVariant] = useState(cheapest(product));
+  const [variant, setVariant] = useState<CatalogVariant | undefined>(
+    cheapest(product) ?? product.variants[0],
+  );
   const [quantity, setQuantity] = useState(1);
-  const [photo, setPhoto] = useState(0);
+
   const [tab, setTab] = useState('info');
   const [notice, setNotice] = useState('');
-  const images = product.gallery?.length ? product.gallery : [product.imageUrl];
-  const item = cartInput(product, variant, quantity);
-  const tabs = product.tabs;
-  const content: Record<string, React.ReactNode> = {
-    info: tabs?.info ?? product.shortDescription,
-    ingredients: tabs?.ingredients,
-    usage: tabs?.usage,
-    reviews: tabs?.reviewsSummary,
-    faq: tabs?.faq?.map(({ question, answer }) => (
-      <details
-        key={question}
-        className="border-b border-[var(--color-border-subtle)] py-3"
-      >
-        <summary className="cursor-pointer font-bold">{question}</summary>
-        <p className="mt-2">{answer}</p>
-      </details>
-    )),
+  const item = priced(variant) ? cartInput(product, variant, quantity) : null;
+  const content: Record<string, string | undefined> = {
+    info:
+      product.tabs?.info ||
+      product.shortDescription ||
+      'Chưa cập nhật mô tả sản phẩm.',
+    ingredients: product.tabs?.ingredients,
+    usage: product.tabs?.usage,
   };
+  const tabs = DEFAULT_PDP_TABS.filter((t) => content[t.key]);
   return (
-    <div className="mx-auto max-w-[var(--container-max)] space-y-12 px-[var(--container-pad)] py-10 lg:py-16">
+    <div className="mx-auto max-w-[var(--container-max)] space-y-12 px-[var(--container-pad)] py-10 wrap-anywhere lg:py-16">
       <div className="grid items-start gap-8 md:grid-cols-2 lg:gap-16">
-        <div>
-          <Image
-            priority
-            unoptimized
-            src={images[photo]}
-            alt={product.name + ' · Ảnh ' + (photo + 1)}
-            width={900}
-            height={640}
-            className="w-full rounded-[var(--radius-lg)]"
-          />
-          <div className="mt-4 flex gap-3">
-            {images.map((src, index) => (
-              <button
-                key={src}
-                type="button"
-                aria-pressed={photo === index}
-                aria-label={'Xem ảnh ' + (index + 1)}
-                onClick={() => setPhoto(index)}
-                className="overflow-hidden rounded-[var(--radius-sm)] border-2 border-transparent aria-pressed:border-[var(--color-brand-green)]"
-              >
-                <Image unoptimized src={src} alt="" width={96} height={68} />
-              </button>
-            ))}
-          </div>
+        <div className="grid aspect-square place-items-center rounded-[var(--radius-lg)] bg-[var(--color-bg-subtle)]">
+          {product.imageUrl ? (
+            <Image
+              priority
+              unoptimized
+              src={product.imageUrl}
+              alt={product.name}
+              width={720}
+              height={720}
+              className="aspect-square object-contain"
+            />
+          ) : (
+            <p>Chưa có ảnh sản phẩm</p>
+          )}
         </div>
         <div className="space-y-5">
           <Link
             className="text-sm font-bold text-[var(--color-brand-green)]"
-            href={ROUTES.PRODUCT_CATEGORY(product.category)}
+            href={categoryHref}
           >
-            {product.categoryLabel}
+            {product.category ? product.categoryLabel : 'Tất cả sản phẩm'}
           </Link>
           <h1 className="text-3xl font-extrabold text-[var(--color-brand-brown)] uppercase lg:text-4xl">
             {product.name}
           </h1>
-          <RatingStars
-            rating={product.rating}
-            reviewCount={product.reviewCount}
-          />
           <div aria-live="polite">
-            <PriceDisplay
-              price={variant.price}
-              originalPrice={variant.originalPrice}
-              size="lg"
-            />
+            {item ? (
+              <PriceDisplay price={item.unitPrice} size="lg" />
+            ) : (
+              <p className="font-semibold">Chưa có giá</p>
+            )}
           </div>
-          <p>{product.shortDescription}</p>
-          {(['volume', 'scent'] as const).map((field) => {
-            const options = Array.from(
-              new Set(product.variants.map((v) => v[field]).filter(Boolean)),
-            );
-            if (!options.length) return null;
-            const other = field === 'volume' ? 'scent' : 'volume';
-            return (
-              <fieldset key={field}>
-                <legend className="mb-2 font-semibold">
-                  {field === 'volume'
-                    ? variant.volume?.includes('kg')
-                      ? 'Khối lượng'
-                      : 'Dung tích'
-                    : 'Mùi hương'}
-                </legend>
-                <div className="flex flex-wrap gap-2">
-                  {options.map((value) => {
-                    const choices = product.variants.filter(
-                      (v) => v[field] === value && v.inStock,
-                    );
-                    const next =
-                      choices.find((v) => v[other] === variant[other]) ??
-                      choices[0];
-                    return (
-                      <VariantChip
-                        key={value}
-                        label={value!}
-                        disabled={!next}
-                        selected={variant[field] === value}
-                        onClick={() => {
-                          setVariant(next);
-                          setNotice('');
-                        }}
-                      />
-                    );
-                  })}
-                </div>
-              </fieldset>
-            );
-          })}
-          <div className="flex flex-wrap items-center gap-4">
-            <span className="font-semibold">Số lượng</span>
-            <QuantityStepper value={quantity} onChange={setQuantity} />
-          </div>
+          <p className="whitespace-pre-wrap">{product.shortDescription}</p>
+          {product.variants.length ? (
+            <fieldset>
+              <legend className="mb-2 font-semibold">Tùy chọn</legend>
+              <div className="flex flex-wrap gap-2">
+                {product.variants.map((v) => (
+                  <VariantChip
+                    key={v.id}
+                    selected={v.id === variant?.id}
+                    label={v.label}
+                    onClick={() => {
+                      setVariant(v);
+                      setNotice('');
+                    }}
+                  />
+                ))}
+              </div>
+            </fieldset>
+          ) : (
+            <p>Chưa có tùy chọn đang bán.</p>
+          )}
+          {item && (
+            <div className="flex flex-wrap items-center gap-4">
+              <span className="font-semibold">Số lượng</span>
+              <QuantityStepper value={quantity} onChange={setQuantity} />
+            </div>
+          )}
           <div className="flex flex-wrap gap-3">
             <FuwaButton
+              disabled={!item}
               variant="soft-yellow"
               onClick={() => {
+                if (!item) return;
                 addItem(item);
-                setNotice('Đã thêm ' + quantity + ' × ' + variant.label + '.');
+                setNotice(
+                  'Đã thêm ' + quantity + ' × ' + item.variantLabel + '.',
+                );
               }}
             >
               Thêm vào giỏ hàng
             </FuwaButton>
-            <FuwaButton onClick={() => buyNow(item)}>Mua ngay</FuwaButton>
+            <FuwaButton
+              disabled={!item}
+              onClick={() => {
+                if (item) buyNow(item);
+              }}
+            >
+              Mua ngay
+            </FuwaButton>
           </div>
           <p role="status" className="text-sm">
             {notice && (
@@ -170,15 +143,6 @@ export function ProductDetail({
             )}
           </p>
         </div>
-      </div>
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        {product.uspBadges?.map((badge) => (
-          <UspBadgeCard
-            key={badge.title}
-            label={badge.title}
-            detail={badge.subtitle}
-          />
-        ))}
       </div>
       <section
         onKeyDown={(e) => {
@@ -204,20 +168,22 @@ export function ProductDetail({
           buttons[next].click();
         }}
       >
-        <ProductInfoTabBar activeKey={tab} onChange={setTab} />
+        <ProductInfoTabBar tabs={tabs} activeKey={tab} onChange={setTab} />
         <div
           role="tabpanel"
           tabIndex={0}
           aria-label={DEFAULT_PDP_TABS.find((t) => t.key === tab)?.label}
-          className="min-h-32 px-4 py-6 leading-7"
+          className="min-h-32 whitespace-pre-wrap px-4 py-6 leading-7"
         >
           {content[tab]}
         </div>
       </section>
-      <section>
-        <SectionHeading title="Sản phẩm gợi ý" className="mb-8" />
-        <ProductGrid products={related} />
-      </section>
+      {related.length > 0 && (
+        <section>
+          <SectionHeading title="Sản phẩm gợi ý" className="mb-8" />
+          <ProductGrid products={related} />
+        </section>
+      )}
     </div>
   );
 }

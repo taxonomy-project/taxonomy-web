@@ -164,6 +164,7 @@ export interface ContactSubmitResult {
 }
 
 export interface CartItem {
+  categorySlug?: string;
   key: string;
   productId: string;
   slug: string;
