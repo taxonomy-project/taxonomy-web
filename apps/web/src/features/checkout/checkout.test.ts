@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import {
   checkoutSchema,
+  checkoutProductIds,
+  sameProductSet,
   dailyDiscount,
   discountFor,
   orderLines,
@@ -84,4 +86,76 @@ describe('checkout', () => {
       }).success,
     ).toBe(false);
   });
+});
+
+it('đổi tập sản phẩm cần lượt mở mới, đổi thứ tự và số biến thể thì giữ lượt cũ', () => {
+  const ids = (...names: string[]) =>
+    checkoutProductIds(names.map((productId) => ({ productId })));
+  expect(ids('a', 'a', 'b')).toEqual(['a', 'b']);
+  expect(sameProductSet(ids('a', 'b'), ids('b', 'a', 'a'))).toBe(true);
+  for (const other of [ids('a'), ids('a', 'c'), ids('a', 'b', 'c'), []])
+    expect(sameProductSet(ids('a', 'b'), other)).toBe(false);
+});
+it.each([1, 2, 3, 4, 99])('áp dụng ngưỡng ưu đãi với %i đơn vị', (quantity) => {
+  const daily = dailyDiscount([
+    { ...item, quantity },
+    { ...item, selected: false },
+    { ...item, categorySlug: 'other' },
+  ]);
+  expect(daily).toBe(quantity >= 3 ? 1500 * quantity : 0);
+  expect(discountFor(' fuwa10 ', quantity * 10000 - daily)).toBe(
+    quantity * 1000 - daily / 10,
+  );
+});
+it.each([0, 1, 99, 100, 101])('kiểm tra giới hạn %i dòng', (n) => {
+  const items = Array.from({ length: n }, () => ({
+    ...order.items[0],
+    variant_id: crypto.randomUUID(),
+  }));
+  expect(checkoutSchema.safeParse({ ...order, items }).success).toBe(
+    n >= 1 && n <= 100,
+  );
+});
+
+it.each([
+  { address: '       ' },
+  { address: 'x'.repeat(301) },
+  { note: 'x'.repeat(501) },
+  { phone: '0900' },
+  { email: 'invalid' },
+  { fullName: '   ' },
+])('từ chối giao hàng không hợp lệ %o', (change) => {
+  expect(
+    checkoutSchema.safeParse({
+      ...order,
+      customer: { ...order.customer, ...change },
+    }).success,
+  ).toBe(false);
+});
+it('chấp nhận giới hạn địa chỉ và ghi chú', () =>
+  expect(
+    checkoutSchema.safeParse({
+      ...order,
+      customer: {
+        ...order.customer,
+        address: 'x'.repeat(300),
+        note: 'x'.repeat(500),
+      },
+    }).success,
+  ).toBe(true));
+it('không gộp biến thể cùng tên thuộc hai sản phẩm', () => {
+  const other = {
+    ...item,
+    productId: crypto.randomUUID(),
+    variantId: crypto.randomUUID(),
+  };
+  expect(orderLines([item, other])).toHaveLength(2);
+});
+it('chặn hai dòng gộp vượt 99', () => {
+  expect(
+    checkoutSchema.safeParse({
+      ...order,
+      items: orderLines([item, { ...item, quantity: 98 }]),
+    }).success,
+  ).toBe(false);
 });

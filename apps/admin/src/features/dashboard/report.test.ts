@@ -50,3 +50,31 @@ describe('Báo cáo quản trị', () => {
     });
   });
 });
+
+it('giữ số liệu khi sản phẩm phụ trong lượt mở đã bị xóa và không có đơn trong kỳ', () => {
+  const id = crypto.randomUUID();
+  const report = reportSchema.parse({
+    totalUsers: 1,
+    trafficSources: { direct: 1, social: 0, referral: 0, survey: 0, other: 0 },
+    sources: [],
+    products: [{ id, name: null, views: 0, opens: 1, orders: 0 }],
+    daily: [
+      {
+        day: '2026-01-01',
+        users: 1,
+        views: 0,
+        clicks: 0,
+        home: 0,
+        opens: 1,
+        orders: 0,
+      },
+    ],
+  });
+  expect(report.products[0]).toEqual({
+    id,
+    name: 'Sản phẩm đã xóa',
+    views: 0,
+    opens: 1,
+    orders: 0,
+  });
+});

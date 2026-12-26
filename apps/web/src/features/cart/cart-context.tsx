@@ -18,6 +18,7 @@ import {
   CART_STORAGE_KEY,
   clearSelectedCartItems,
   computeCartTotals,
+  finishPurchase,
   parseStoredCart,
   removeCartItem,
   setCartItemQuantity,
@@ -42,6 +43,7 @@ export interface CartContextValue {
   toggleSelect: (key: string, selected?: boolean) => void;
   toggleAll: (selected: boolean) => void;
   removeItem: (key: string) => void;
+  completeOrder: (items: CartItem[]) => void;
   clearSelected: () => void;
   buyNow: (item: AddCartItemInput) => void;
 }
@@ -96,11 +98,12 @@ function updateStoredCart(updater: (prev: CartItem[]) => CartItem[]) {
   const prev = getCartSnapshot();
   const next = updater(prev);
   const serialized = JSON.stringify(next);
-  cachedRaw = serialized;
+
   cachedSnapshot = next;
   if (typeof window !== 'undefined') {
     try {
       window.localStorage.setItem(CART_STORAGE_KEY, serialized);
+      cachedRaw = serialized;
     } catch {
       // Keep in-memory state if localStorage is unavailable or full.
     }
@@ -146,6 +149,11 @@ export function CartProvider({ children }: { children: ReactNode }) {
     updateStoredCart((prev) => removeCartItem(prev, key));
   }, []);
 
+  const completeOrder = useCallback(
+    (purchased: CartItem[]) =>
+      updateStoredCart((items) => finishPurchase(items, purchased)),
+    [],
+  );
   const clearSelected = useCallback(() => {
     updateStoredCart((prev) => clearSelectedCartItems(prev));
   }, []);
@@ -180,6 +188,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
       toggleAll,
       removeItem,
       clearSelected,
+      completeOrder,
       buyNow,
     }),
     [
@@ -193,6 +202,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
       toggleAll,
       removeItem,
       clearSelected,
+      completeOrder,
       buyNow,
     ],
   );

@@ -100,16 +100,14 @@ export function applyBuyNowItem(
 ): CartItem[] {
   const targetKey =
     input.key ?? buildCartItemKey(input.productId, input.variantId);
-  const deselected = items.map((item) => ({ ...item, selected: false }));
-  const next = addCartItem(deselected, {
+  const deselected = items
+    .filter((item) => item.key !== targetKey)
+    .map((item) => ({ ...item, selected: false }));
+  return addCartItem(deselected, {
     ...input,
     key: targetKey,
     selected: true,
   });
-  return next.map((item) => ({
-    ...item,
-    selected: item.key === targetKey,
-  }));
 }
 
 export interface CartTotals {
@@ -154,23 +152,49 @@ export function parseStoredCart(raw: string | null): CartItem[] {
   try {
     const parsed: unknown = JSON.parse(raw);
     if (!Array.isArray(parsed)) return [];
+    const keys = new Set<string>();
     return parsed.filter((entry): entry is CartItem => {
       if (!entry || typeof entry !== 'object') return false;
       const item = entry as Record<string, unknown>;
-      return (
+      const valid =
         typeof item.key === 'string' &&
+        item.key.trim().length > 0 &&
+        !keys.has(item.key) &&
         typeof item.productId === 'string' &&
         typeof item.slug === 'string' &&
         typeof item.name === 'string' &&
         typeof item.variantId === 'string' &&
         typeof item.variantLabel === 'string' &&
         typeof item.unitPrice === 'number' &&
+        Number.isInteger(item.unitPrice) &&
+        item.unitPrice > 0 &&
+        item.unitPrice <= 2147483647 &&
         typeof item.quantity === 'number' &&
+        Number.isInteger(item.quantity) &&
+        item.quantity >= 1 &&
+        item.quantity <= MAX_ITEM_QUANTITY &&
         typeof item.imageUrl === 'string' &&
-        typeof item.selected === 'boolean'
-      );
+        typeof item.selected === 'boolean';
+      if (valid && typeof item.key === 'string') keys.add(item.key);
+      return valid;
     });
   } catch {
     return [];
   }
+}
+
+export function finishPurchase(items: CartItem[], purchased: CartItem[]) {
+  const paid = new Map(purchased.map((i) => [i.key, i]));
+  return items.flatMap((item) => {
+    const before = paid.get(item.key);
+    if (
+      !before ||
+      before.productId !== item.productId ||
+      before.variantId !== item.variantId ||
+      before.unitPrice !== item.unitPrice
+    )
+      return [item];
+    const remaining = item.quantity - before.quantity;
+    return remaining > 0 ? [{ ...item, quantity: remaining }] : [];
+  });
 }
