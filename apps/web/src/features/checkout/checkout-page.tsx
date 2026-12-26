@@ -18,6 +18,8 @@ import { useCart } from '@/features/cart/cart-context';
 import { ROUTES } from '@/lib/routes';
 import {
   dailyDiscount,
+  checkoutProductIds,
+  sameProductSet,
   discountFor,
   orderLines,
   shippingSchema,
@@ -38,7 +40,7 @@ export function CheckoutPage({
     selectedItems,
     selectedSubtotal,
     selectedCount,
-    removeItem,
+    completeOrder,
   } = useCart();
   const [receipt, setReceipt] = useState<OrderConfirmation>();
   const [error, setError] = useState('');
@@ -58,27 +60,31 @@ export function CheckoutPage({
   const attempt = useRef<{
     attemptId: string;
     productId: string;
+    products: string[];
     opening: Promise<void>;
     starting?: Promise<void>;
   } | null>(null);
 
   useEffect(() => {
+    if (!trackingEnabled || !hydrated || receipt || !selectedItems.length) {
+      attempt.current = null;
+      return;
+    }
+    // Another tab can change the cart while checkout is open. Only a
+    // different product set requires a new attribution attempt.
+    if (saving) return;
+    const checkoutProducts = checkoutProductIds(selectedItems);
     if (
-      !trackingEnabled ||
-      !hydrated ||
-      !selectedItems.length ||
-      receipt ||
-      attempt.current
+      attempt.current &&
+      sameProductSet(attempt.current.products, checkoutProducts)
     )
       return;
-    const checkoutProducts = [
-      ...new Set(selectedItems.map((item) => item.productId)),
-    ];
     const productId = checkoutProducts[0];
     const attemptId = crypto.randomUUID();
     attempt.current = {
       productId,
       attemptId,
+      products: checkoutProducts,
       opening: track({
         name: 'order_form_opened',
         productId,
@@ -86,7 +92,7 @@ export function CheckoutPage({
         checkoutProducts,
       }),
     };
-  }, [trackingEnabled, hydrated, selectedItems, receipt]);
+  }, [trackingEnabled, hydrated, selectedItems, receipt, saving]);
 
   function firstInput(event: FormEvent<HTMLElement>) {
     const current = attempt.current;
@@ -171,7 +177,7 @@ export function CheckoutPage({
         return;
       }
       setReceipt(result.receipt);
-      for (const item of selectedItems) removeItem(item.key);
+      completeOrder(selectedItems);
     } catch {
       setError(
         'Chưa thể xác nhận đơn. Giỏ hàng vẫn được giữ nguyên. Vui lòng thử lại.',

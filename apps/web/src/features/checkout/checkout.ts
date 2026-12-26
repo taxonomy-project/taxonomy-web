@@ -90,3 +90,11 @@ export const checkoutSchema = z.object({
   total: z.int().positive(),
   voucherCode: z.literal(voucher.code).optional(),
 });
+
+export function checkoutProductIds(items: Pick<CartItem, 'productId'>[]) {
+  return [...new Set(items.map((item) => item.productId))];
+}
+export function sameProductSet(previous: string[], next: string[]) {
+  const unique = new Set(previous);
+  return previous.length === next.length && next.every((id) => unique.has(id));
+}

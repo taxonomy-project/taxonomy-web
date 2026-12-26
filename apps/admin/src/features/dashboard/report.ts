@@ -14,7 +14,10 @@ export const reportSchema = z.object({
   products: z.array(
     z.object({
       id: z.uuid(),
-      name: z.string(),
+      name: z
+        .string()
+        .nullable()
+        .transform((name) => name ?? 'Sản phẩm đã xóa'),
       views: count,
       opens: count,
       orders: count,

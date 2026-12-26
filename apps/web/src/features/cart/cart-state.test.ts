@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   addCartItem,
+  finishPurchase,
   applyBuyNowItem,
   buildCartItemKey,
   clearSelectedCartItems,
@@ -119,4 +120,45 @@ describe('cart state helpers', () => {
     const valid = addCartItem([], SAMPLE_ITEM_A);
     expect(parseStoredCart(JSON.stringify(valid))).toEqual(valid);
   });
+});
+
+describe('giỏ hàng lưu trong trình duyệt', () => {
+  const [row] = addCartItem([], SAMPLE_ITEM_A);
+  it.each([
+    { quantity: -1 },
+    { quantity: 0 },
+    { quantity: 100 },
+    { quantity: 1.2 },
+    { unitPrice: -10 },
+    { unitPrice: 1.2 },
+    { unitPrice: 0 },
+    { key: '' },
+  ])('bỏ dòng không hợp lệ %o, giữ dòng tốt', (bad) => {
+    expect(
+      parseStoredCart(JSON.stringify([{ ...row, key: 'bad', ...bad }, row])),
+    ).toEqual([row]);
+  });
+  it('không nhân đôi dòng trùng khóa trong bộ nhớ', () =>
+    expect(parseStoredCart(JSON.stringify([row, row]))).toEqual([row]));
+  it('mua ngay lại giữ số lượng mới, không thay dòng thường', () => {
+    const direct = { ...SAMPLE_ITEM_A, key: 'direct::' + row.key };
+    const result = applyBuyNowItem(applyBuyNowItem([row], direct), {
+      ...direct,
+      quantity: 1,
+    });
+    expect(result.map((i) => [i.selected, i.quantity])).toEqual([
+      [false, 2],
+      [true, 1],
+    ]);
+  });
+});
+
+it('chỉ trừ số lượng đã mua, giữ hàng thêm từ tab khác', () => {
+  const [a, b] = addCartItem(addCartItem([], SAMPLE_ITEM_A), SAMPLE_ITEM_B);
+  expect(finishPurchase([{ ...a, quantity: 5 }, b], [a])).toEqual([
+    { ...a, quantity: 3 },
+    b,
+  ]);
+  expect(finishPurchase([a, b], [a, b])).toEqual([]);
+  expect(finishPurchase([a], [{ ...a, unitPrice: 1 }])).toEqual([a]);
 });
