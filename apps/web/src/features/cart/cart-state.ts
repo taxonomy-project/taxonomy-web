@@ -5,7 +5,7 @@ export type AddCartItemInput = Omit<CartItem, 'key' | 'selected'> & {
   selected?: boolean;
 };
 
-export const CART_STORAGE_KEY = 'fuwa3e-cart-v1';
+export const CART_STORAGE_KEY = 'fuwa3e-cart-v2';
 export const MAX_ITEM_QUANTITY = 99;
 
 export function buildCartItemKey(productId: string, variantId: string): string {
@@ -30,6 +30,8 @@ export function addCartItem(
       item.key === key
         ? {
             ...item,
+            ...input,
+            key,
             quantity: clampQuantity(item.quantity + qtyToAdd),
             selected: input.selected ?? true,
           }

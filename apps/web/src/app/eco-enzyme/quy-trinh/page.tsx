@@ -1,3 +1,4 @@
+import { cmsMetadata } from '@/lib/cms';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import {
@@ -8,17 +9,21 @@ import {
 } from '@taxonomy/ui';
 import { ECO_ENZYME_SUB_NAV_ITEMS } from '@/data/about';
 import { getAboutContent } from '@/data/repositories/content';
-import { HomeBestSellersGrid } from '@/features/home/home-interactive';
+import { ProductGrid } from '@/features/catalog/product-grid';
+import { listProducts } from '@/data/repositories/commerce';
 import { ROUTES } from '@/lib/routes';
 
-export const metadata: Metadata = {
-  title: 'Quy trình lên men Eco-Enzyme 90 ngày',
-  description:
-    'Theo dõi 4 giai đoạn lên men tự nhiên 01 / 30 / 60 / 90 ngày từ vỏ dứa Thanh Hóa tại nhà máy FUWA Biotech.',
-};
+export function generateMetadata(): Promise<Metadata> {
+  return cmsMetadata('/eco-enzyme/quy-trinh', {
+    title: 'Quy trình lên men Eco-Enzyme 90 ngày',
+    description:
+      'Theo dõi 4 giai đoạn lên men tự nhiên 01 / 30 / 60 / 90 ngày từ vỏ dứa Thanh Hóa tại nhà máy FUWA Biotech.',
+  });
+}
 
 export default async function EcoEnzymeProcessPage() {
-  const { ecoProcess, bestSellers, certBadges } = await getAboutContent();
+  const { ecoProcess, certBadges } = await getAboutContent();
+  const products = await listProducts();
 
   return (
     <div className="w-full">
@@ -89,13 +94,13 @@ export default async function EcoEnzymeProcessPage() {
         </div>
       </section>
 
-      {/* Best Sellers + Next Step */}
+      {/* Products + Next Step */}
       <section className="mx-auto max-w-[var(--container-max)] space-y-10 px-4 py-16 sm:px-8 lg:py-20">
         <SectionHeading
           title="Sản phẩm từ quy trình lên men 90 ngày"
-          subtitle="Khám phá những lựa chọn được yêu thích nhất của gia đình FUWA3E."
+          subtitle="Khám phá những sản phẩm đang có tại FUWA3E."
         />
-        <HomeBestSellersGrid products={bestSellers} />
+        {products.length > 0 && <ProductGrid products={products.slice(0, 3)} />}
         <div className="flex flex-wrap justify-center gap-4 pt-2">
           <Link href={ROUTES.ECO_ENZYME_ORIGIN}>
             <FuwaButton variant="outline-green" size="md">

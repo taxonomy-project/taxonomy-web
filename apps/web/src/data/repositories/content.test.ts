@@ -1,31 +1,28 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import {
   getAboutContent,
+  getHomeContent,
+  getPolicyBySlug,
+  submitContact,
+} from './content';
+import {
   getArticleBySlug,
   getArticles,
   getBlogHubData,
-  getHomeContent,
-  getPolicyBySlug,
   getRelatedArticles,
-  submitContact,
-} from './content';
+} from './blog';
 import { POLICY_SLUGS } from '../../lib/routes';
 
+vi.mock('../../lib/cms', () => ({ publishedEntries: async () => [] }));
+
 describe('content repository — Home & About', () => {
-  it('enforces Home Audit Fix §6.3 (Review #1 price 98.000đ / 118.000đ) and naming', async () => {
+  it('keeps editorial content independent of product prices and demo bundles', async () => {
     const home = await getHomeContent();
-
-    expect(home.categories).toHaveLength(3);
-    expect(home.categories.map((c) => c.title)).toContain('Vệ sinh hàng ngày');
-    expect(home.bestSellers).toHaveLength(3);
-    expect(home.dealHot.combos).toHaveLength(2);
     expect(home.certifications).toHaveLength(5);
-
-    const firstReview = home.reviews[0];
-    expect(firstReview?.price).toBe(98000);
-    expect(firstReview?.originalPrice).toBe(118000);
+    expect(home).not.toHaveProperty('bestSellers');
+    expect(home).not.toHaveProperty('dealHot');
+    expect(home).not.toHaveProperty('reviews');
   });
-
   it('provides complete data for all 7 About & Eco-Enzyme pages', async () => {
     const about = await getAboutContent();
 

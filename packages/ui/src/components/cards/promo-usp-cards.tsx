@@ -44,7 +44,7 @@ export function PromoCouponBanner({
   return (
     <div
       className={cn(
-        'relative flex min-h-[180px] flex-col items-center justify-center overflow-hidden rounded-[var(--radius-xl)] px-6 py-8 text-center text-white sm:aspect-[3/1] sm:min-h-[210px]',
+        'relative flex w-full min-w-0 min-h-[180px] [overflow-wrap:anywhere] flex-col items-center justify-center overflow-hidden rounded-[var(--radius-xl)] px-6 py-8 text-center text-white sm:min-h-[210px]',
         className,
       )}
       style={{

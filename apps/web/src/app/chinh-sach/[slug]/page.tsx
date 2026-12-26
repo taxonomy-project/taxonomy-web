@@ -1,3 +1,4 @@
+import { cmsMetadata } from '@/lib/cms';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -24,10 +25,10 @@ export async function generateMetadata({
   if (!policy) {
     return { title: 'Không tìm thấy trang chính sách' };
   }
-  return {
+  return cmsMetadata('/chinh-sach/' + slug, {
     title: policy.title,
     description: policy.subtitle,
-  };
+  });
 }
 
 export default async function PolicySlugPage({ params }: PolicySlugPageProps) {

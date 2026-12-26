@@ -1,13 +1,27 @@
-import Link from 'next/link';
-import { Button } from '@/components/ui/button';
+import { redirect } from 'next/navigation';
+import { requirePortal } from '@/features/auth/authorization';
+import type { Metadata } from 'next';
+import { AnalyticsReport } from '@/features/dashboard/analytics-report';
+import { RecentOrders } from '@/features/dashboard/recent-orders';
+import type { ReportParams } from '@/features/dashboard/report';
 
-export default function DashboardPage() {
+export const metadata: Metadata = { title: 'Tổng quan website' };
+
+export default async function DashboardPage({
+  searchParams,
+}: {
+  searchParams: Promise<ReportParams>;
+}) {
+  const { paths } = await requirePortal();
+  if (!paths.includes('/')) redirect(paths[0]);
   return (
-    <section className="space-y-4">
-      <h1 className="text-3xl font-semibold tracking-tight">Tổng quan</h1>
-      <Button asChild>
-        <Link href="/orders">Xem danh sách đăng ký</Link>
-      </Button>
-    </section>
+    <div className="space-y-8">
+      {paths.includes('/analytics') ? (
+        <AnalyticsReport params={await searchParams} overview />
+      ) : (
+        <h1 className="admin-title">Tổng quan</h1>
+      )}
+      {paths.includes('/orders') && <RecentOrders />}
+    </div>
   );
 }

@@ -1,20 +1,8 @@
 'use client';
 
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
 import { useState } from 'react';
-import {
-  CountdownTimer,
-  FuwaButton,
-  ReviewCarousel,
-  SectionHeading,
-} from '@taxonomy/ui';
-import type { HomeCategoryRow, HomeReviewWithSlug } from '@/data/home';
-import type { ComboDeal, Product } from '@/data/types';
-import { ComboPicker } from '@/features/checkout/combo-picker';
-import { ProductGrid } from '@/features/catalog/product-grid';
-import { ROUTES } from '@/lib/routes';
-
+import type { HomeCategoryRow } from '@/data/home';
 export function HomeCategoryShowcase({
   categories,
 }: {
@@ -66,9 +54,9 @@ export function HomeCategoryShowcase({
                 {cat.description}
               </p>
               <div className="flex flex-wrap gap-2 pt-1">
-                {cat.highlights.map((item) => (
+                {cat.highlights.map((item, index) => (
                   <span
-                    key={item}
+                    key={index}
                     className="inline-flex items-center rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-[var(--color-brand-brown)] ring-1 ring-[var(--color-border-subtle)]"
                   >
                     {item}
@@ -77,83 +65,23 @@ export function HomeCategoryShowcase({
               </div>
             </div>
 
-            <div className="overflow-hidden rounded-[var(--radius-lg)] bg-white/80 p-3">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={cat.imageUrl}
-                alt={cat.title}
-                className={`aspect-[3/2] w-full rounded-[var(--radius-md)] object-cover transition-transform duration-300 ${
-                  isActive
-                    ? '-translate-y-1.5 scale-[1.04]'
-                    : 'group-hover:-translate-y-1.5 group-hover:scale-[1.04]'
-                }`}
-              />
-            </div>
+            {cat.imageUrl && (
+              <div className="overflow-hidden rounded-[var(--radius-lg)] bg-white/80 p-3">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={cat.imageUrl}
+                  alt={cat.title}
+                  className={`aspect-[3/2] w-full rounded-[var(--radius-md)] object-cover transition-transform duration-300 ${
+                    isActive
+                      ? '-translate-y-1.5 scale-[1.04]'
+                      : 'group-hover:-translate-y-1.5 group-hover:scale-[1.04]'
+                  }`}
+                />
+              </div>
+            )}
           </Link>
         );
       })}
-    </div>
-  );
-}
-
-export function HomeBestSellersGrid({ products }: { products: Product[] }) {
-  return <ProductGrid products={products} />;
-}
-
-export function HomeReviewSection({
-  reviews,
-}: {
-  reviews: HomeReviewWithSlug[];
-}) {
-  const router = useRouter();
-
-  return (
-    <ReviewCarousel
-      reviews={reviews}
-      heading="Phản hồi từ khách hàng"
-      onViewProduct={(review) => {
-        const matched = reviews.find((item) => item.id === review.id);
-        router.push(
-          matched
-            ? ROUTES.PRODUCT_DETAIL(matched.productSlug)
-            : ROUTES.PRODUCTS,
-        );
-      }}
-    />
-  );
-}
-
-export function HomeDealHotSection({
-  title,
-  subtitle,
-  countdownSeconds,
-  combos,
-}: {
-  title: string;
-  subtitle: string;
-  countdownSeconds: number;
-  combos: ComboDeal[];
-}) {
-  return (
-    <div className="space-y-8">
-      <div className="flex flex-col items-center gap-6 text-center">
-        <SectionHeading title={title} subtitle={subtitle} />
-        <CountdownTimer initialSeconds={countdownSeconds} />
-      </div>
-
-      <div className="grid gap-6 lg:grid-cols-2 lg:gap-8">
-        {combos.map((combo) => (
-          <ComboPicker key={combo.id} deal={combo} />
-        ))}
-      </div>
-
-      <div className="flex justify-center pt-2">
-        <Link href={ROUTES.SPECIAL_OFFERS}>
-          <FuwaButton variant="outline-green" size="md">
-            XEM TẤT CẢ ƯU ĐÃI SPECIAL OFFERS
-          </FuwaButton>
-        </Link>
-      </div>
     </div>
   );
 }

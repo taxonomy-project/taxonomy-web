@@ -1,19 +1,24 @@
+import { cmsMetadata } from '@/lib/cms';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { FuwaButton, SectionHeading, SubNavBar } from '@taxonomy/ui';
 import { ECO_ENZYME_SUB_NAV_ITEMS } from '@/data/about';
 import { getAboutContent } from '@/data/repositories/content';
-import { HomeBestSellersGrid } from '@/features/home/home-interactive';
+import { ProductGrid } from '@/features/catalog/product-grid';
+import { listProducts } from '@/data/repositories/commerce';
 import { ROUTES } from '@/lib/routes';
 
-export const metadata: Metadata = {
-  title: 'Cách thức hoạt động của Eco-Enzymes',
-  description:
-    'Tìm hiểu cơ chế làm sạch sinh học của 4 nhóm enzyme tự nhiên (Amylases, Proteases, Lipases, Pectinases) và chất hoạt động bề mặt gốc thực vật.',
-};
+export function generateMetadata(): Promise<Metadata> {
+  return cmsMetadata('/eco-enzyme/khoi-nguon', {
+    title: 'Cách thức hoạt động của Eco-Enzymes',
+    description:
+      'Tìm hiểu cơ chế làm sạch sinh học của 4 nhóm enzyme tự nhiên (Amylases, Proteases, Lipases, Pectinases) và chất hoạt động bề mặt gốc thực vật.',
+  });
+}
 
 export default async function EcoEnzymeOriginPage() {
-  const { ecoOrigin, bestSellers, certBadges } = await getAboutContent();
+  const { ecoOrigin, certBadges } = await getAboutContent();
+  const products = await listProducts();
 
   return (
     <div className="w-full">
@@ -164,13 +169,13 @@ export default async function EcoEnzymeOriginPage() {
         </div>
       </section>
 
-      {/* Best Sellers + Next Step CTA */}
+      {/* Products + Next Step CTA */}
       <section className="mx-auto max-w-[var(--container-max)] space-y-10 px-4 py-16 sm:px-8 lg:py-20">
         <SectionHeading
           title="Trải nghiệm sức mạnh Eco-Enzyme"
-          subtitle="Bộ 3 sản phẩm bán chạy nhất ứng dụng công nghệ Eco-Enzyme lên men 90 ngày."
+          subtitle="Khám phá các sản phẩm ứng dụng công nghệ Eco-Enzyme lên men 90 ngày."
         />
-        <HomeBestSellersGrid products={bestSellers} />
+        {products.length > 0 && <ProductGrid products={products.slice(0, 3)} />}
         <div className="flex flex-wrap justify-center gap-4 pt-2">
           <Link href={ROUTES.ECO_ENZYME_PROCESS}>
             <FuwaButton variant="solid-green" size="md">

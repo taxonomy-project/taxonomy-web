@@ -1,3 +1,4 @@
+import { cmsMetadata } from '@/lib/cms';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { FuwaButton, SubNavBar } from '@taxonomy/ui';
@@ -5,11 +6,13 @@ import { BRAND_SUB_NAV_ITEMS } from '@/data/about';
 import { getAboutContent } from '@/data/repositories/content';
 import { ROUTES } from '@/lib/routes';
 
-export const metadata: Metadata = {
-  title: 'Lịch sử phát triển 2019 – 2026',
-  description:
-    'Các cột mốc phát triển của Công ty TNHH FUWA Biotech từ xưởng lên men vỏ dứa đầu tiên năm 2019 đến hệ sinh thái 200+ trạm Refill.',
-};
+export function generateMetadata(): Promise<Metadata> {
+  return cmsMetadata('/ve-fuwa3e/lich-su', {
+    title: 'Lịch sử phát triển 2019 – 2026',
+    description:
+      'Các cột mốc phát triển của Công ty TNHH FUWA Biotech từ xưởng lên men vỏ dứa đầu tiên năm 2019 đến hệ sinh thái 200+ trạm Refill.',
+  });
+}
 
 export default async function AboutHistoryPage() {
   const { history } = await getAboutContent();

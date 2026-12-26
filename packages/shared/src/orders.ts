@@ -10,8 +10,11 @@ export const orderStatusLabels: Record<OrderStatus, string> = {
 
 export const permissions = {
   readOrders: 'orders.read',
+  readAnalytics: 'analytics.read',
   updateOrders: 'orders.update',
   manageProducts: 'products.manage',
+  manageContent: 'content.manage',
+  manageAccounts: 'accounts.manage',
 } as const;
 export type Permission = (typeof permissions)[keyof typeof permissions];
 

@@ -18,10 +18,11 @@ import { ROUTES } from '@/lib/routes';
 import {
   dailyDiscount,
   discountFor,
-  saveDemoOrder,
+  orderLines,
   shippingSchema,
   voucher,
-} from './demo-order';
+} from './checkout';
+import { placeOrder } from './place-order';
 
 export function CheckoutPage({ user }: { user: UserSession }) {
   const router = useRouter();
@@ -38,6 +39,7 @@ export function CheckoutPage({ user }: { user: UserSession }) {
   const [applied, setApplied] = useState(false);
   const [voucherError, setVoucherError] = useState('');
   const [saving, setSaving] = useState(false);
+  const retry = useRef<{ signature: string; key: string } | null>(null);
   const submitted = useRef(false);
   const promotion = dailyDiscount(selectedItems);
   const voucherDiscount = applied
@@ -52,7 +54,7 @@ export function CheckoutPage({ user }: { user: UserSession }) {
     setVoucherError(valid ? '' : 'Mã giảm giá không hợp lệ.');
   }
 
-  function submit(event: FormEvent<HTMLFormElement>) {
+  async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (submitted.current || !selectedItems.length) return;
     setError('');
@@ -73,30 +75,42 @@ export function CheckoutPage({ user }: { user: UserSession }) {
     }
     submitted.current = true;
     setSaving(true);
-    let confirmation: OrderConfirmation;
     try {
-      confirmation = saveDemoOrder(
-        {
-          customer: parsed.data,
-          items: selectedItems,
-          subtotal: selectedSubtotal,
-          discountAmount: discount,
-          total,
-          voucherCode: applied ? voucher.code : undefined,
-          paymentMethod: 'cod',
-        },
-        window.localStorage,
-      );
+      const items = orderLines(selectedItems);
+      if (items.some((item) => item.quantity > 99)) {
+        setError(
+          'Mỗi biến thể được đặt tối đa 99 sản phẩm. Vui lòng sửa giỏ hàng.',
+        );
+        return;
+      }
+      const payload = {
+        customer: parsed.data,
+        userId: user.id,
+        items,
+        total,
+        voucherCode: applied ? voucher.code : undefined,
+      };
+      const signature = JSON.stringify(payload);
+      if (retry.current?.signature !== signature)
+        retry.current = { signature, key: crypto.randomUUID() };
+      const result = await placeOrder({
+        ...payload,
+        requestKey: retry.current.key,
+      });
+      if ('error' in result) {
+        setError(result.error);
+        return;
+      }
+      setReceipt(result.receipt);
+      for (const item of selectedItems) removeItem(item.key);
     } catch {
       setError(
-        'Không thể lưu đơn hàng trên thiết bị này. Giỏ hàng vẫn được giữ nguyên. Vui lòng thử lại.',
+        'Chưa thể xác nhận đơn. Giỏ hàng vẫn được giữ nguyên. Vui lòng thử lại.',
       );
+    } finally {
       submitted.current = false;
       setSaving(false);
-      return;
     }
-    setReceipt(confirmation);
-    for (const item of selectedItems) removeItem(item.key);
   }
 
   if (receipt)
@@ -107,14 +121,14 @@ export function CheckoutPage({ user }: { user: UserSession }) {
           if (node && !node.open) node.showModal();
         }}
         onCancel={() => router.replace(ROUTES.CART)}
-        className="m-auto max-h-[90dvh] w-[calc(100%-2rem)] max-w-[760px] rounded-[var(--radius-xl)] bg-transparent backdrop:bg-[var(--color-overlay)]"
+        className="m-auto max-h-[90dvh] overflow-y-auto overscroll-contain text-inherit w-[calc(100%-2rem)] max-w-[760px] rounded-[var(--radius-xl)] bg-transparent backdrop:bg-[var(--color-overlay)]"
       >
         <OrderSuccessModal
           presentation="inline"
           open
           orderCode={receipt.orderCode}
           subtitle={
-            'Đã lưu đơn demo gồm ' +
+            'Đã nhận đơn gồm ' +
             receipt.itemCount +
             ' sản phẩm · ' +
             formatVnd(receipt.total)
@@ -251,7 +265,7 @@ export function CheckoutPage({ user }: { user: UserSession }) {
           >
             {applied
               ? 'Đã áp dụng ' + voucher.code
-              : 'Mã demo ' + voucher.code + ' · ' + voucher.label}
+              : 'Mã ' + voucher.code + ' · ' + voucher.label}
           </p>
           {voucherError && (
             <p
@@ -283,7 +297,8 @@ export function CheckoutPage({ user }: { user: UserSession }) {
           </div>
         </dl>
         <p className="text-sm">
-          Đơn demo được lưu trên thiết bị này và không giao hàng thực tế.
+          Đơn hàng được thanh toán khi nhận hàng. Vui lòng kiểm tra thông tin
+          trước khi đặt.
         </p>
         {error && (
           <p

@@ -1,0 +1,52 @@
+import { describe, expect, it } from 'vitest';
+import { reportingPeriod, reportSchema, summarize } from './report';
+
+describe('Báo cáo quản trị', () => {
+  it('lấy 7 ngày gồm hôm nay theo giờ Việt Nam', () => {
+    expect(reportingPeriod({}, new Date('2026-12-31T17:00:00Z'))).toEqual({
+      from: '2026-12-26',
+      to: '2027-01-01',
+    });
+  });
+  it('giới hạn 366 ngày và từ chối ngày sai', () => {
+    expect(
+      reportingPeriod({ from: '2024-01-01', to: '2024-12-31' }),
+    ).toBeTruthy();
+    expect(
+      reportingPeriod({ from: '2024-01-01', to: '2025-01-01' }),
+    ).toBeNull();
+    expect(
+      reportingPeriod({ from: '2026-02-29', to: '2026-03-01' }),
+    ).toBeNull();
+    expect(
+      reportingPeriod({ from: '2026-05-03', to: '2026-05-02' }),
+    ).toBeNull();
+  });
+  it('đếm người dùng duy nhất trong kỳ và cho phép tỷ lệ vượt 100%', () => {
+    const day = { users: 1, views: 0, clicks: 1, home: 1, opens: 0, orders: 1 };
+    const report = reportSchema.parse({
+      products: [],
+      sources: [],
+      totalUsers: 1,
+      trafficSources: {
+        social: 0,
+        survey: 0,
+        referral: 0,
+        direct: 1,
+        other: 0,
+      },
+      daily: [
+        { ...day, day: '2026-01-01' },
+        { ...day, opens: 1, day: '2026-01-02' },
+      ],
+    });
+    expect(summarize(report)).toMatchObject({
+      totalUsers: 1,
+      ctaClicks: 2,
+      formStarts: 1,
+      formSubmissions: 2,
+      conversionRate: null,
+      formCompletionRate: 200,
+    });
+  });
+});

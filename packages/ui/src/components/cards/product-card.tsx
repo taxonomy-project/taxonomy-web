@@ -7,12 +7,12 @@ import { PriceDisplay, RatingStars } from '../controls/ecommerce-controls';
 export interface ProductCardProps {
   variant?: 'vertical' | 'horizontal';
   name: string;
-  price: number;
+  price: number | null;
   originalPrice?: number;
   categoryLabel?: string;
   isBestSeller?: boolean;
   reviewCount?: number;
-  rating?: number;
+  rating?: number | null;
   soldText?: string;
   imageUrl?: string;
   imageAlt?: string;
@@ -92,14 +92,22 @@ export function ProductCard({
               {name}
             </h3>
 
-            <RatingStars rating={rating} reviewCount={reviewCount} />
+            {rating !== null && (
+              <RatingStars rating={rating} reviewCount={reviewCount} />
+            )}
 
-            <PriceDisplay
-              price={price}
-              originalPrice={originalPrice}
-              accent="sale"
-              size="md"
-            />
+            {price === null ? (
+              <p className="font-semibold text-[var(--color-brand-green)]">
+                Chưa có giá
+              </p>
+            ) : (
+              <PriceDisplay
+                price={price}
+                originalPrice={originalPrice}
+                accent="sale"
+                size="md"
+              />
+            )}
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5 pt-2">
@@ -108,9 +116,10 @@ export function ProductCard({
             </FuwaButton>
             <button
               type="button"
+              disabled={price === null}
               onClick={onQuickAdd}
               aria-label={`Thêm ${name} vào giỏ hàng`}
-              className="inline-flex h-9 w-11 cursor-pointer items-center justify-center rounded-[var(--radius-sm)] border border-[var(--color-brand-green)] bg-white text-[var(--color-brand-green)] transition hover:bg-[var(--color-brand-green)] hover:text-white"
+              className="inline-flex h-9 w-11 cursor-pointer disabled:cursor-not-allowed disabled:opacity-40 items-center justify-center rounded-[var(--radius-sm)] border border-[var(--color-brand-green)] bg-white text-[var(--color-brand-green)] transition hover:bg-[var(--color-brand-green)] hover:text-white"
             >
               <svg
                 width="18"
@@ -170,19 +179,27 @@ export function ProductCard({
         <span className="font-semibold text-[var(--color-brand-brown)]">
           {soldText ?? 'Đã bán 10k+'}
         </span>
-        <RatingStars rating={rating} reviewCount={reviewCount} />
+        {rating !== null && (
+          <RatingStars rating={rating} reviewCount={reviewCount} />
+        )}
       </div>
 
       <h3 className="text-lg font-bold tracking-tight text-[var(--color-brand-brown)] uppercase transition group-hover:text-[var(--color-brand-green)] sm:text-xl">
         {name}
       </h3>
 
-      <PriceDisplay
-        price={price}
-        originalPrice={originalPrice}
-        accent="sale"
-        size="md"
-      />
+      {price === null ? (
+        <p className="font-semibold text-[var(--color-brand-green)]">
+          Chưa có giá
+        </p>
+      ) : (
+        <PriceDisplay
+          price={price}
+          originalPrice={originalPrice}
+          accent="sale"
+          size="md"
+        />
+      )}
     </article>
   );
 }

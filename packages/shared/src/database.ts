@@ -17,12 +17,15 @@ type ProductRow = ProductSummary & {
   category_id: string | null;
   published: boolean;
   image_path: string | null;
+  ingredients: string;
+  instructions: string;
 };
 type VariantRow = {
   id: string;
   product_id: string;
   name: string;
   available: boolean;
+  price: number | null;
 };
 type FormAttemptRow = {
   data_scope: DataScope;
@@ -34,7 +37,21 @@ type FormAttemptRow = {
   started_at: string | null;
   submitted_at: string | null;
 };
+export type CheckoutLine = {
+  product_id: string;
+  variant_id: string;
+  product_name: string;
+  variant_name: string;
+  quantity: number;
+  unit_price: number;
+};
 type OrderRow = {
+  checkout_items: CheckoutLine[] | null;
+  subtotal: number | null;
+  discount_amount: number | null;
+  total: number | null;
+  voucher_code: string | null;
+  customer_id: string | null;
   id: string;
   data_scope: DataScope;
   idempotency_key: string;
@@ -51,6 +68,24 @@ type OrderRow = {
   status: OrderStatus;
   form_attempt_id: string | null;
   created_at: string;
+  updated_at: string;
+};
+export type PublishedEntry = {
+  id: string;
+  data_scope: DataScope;
+  kind: 'article' | 'page' | 'menu' | 'banner' | 'seo';
+  title: string;
+  path: string;
+  category: string;
+  parent: string;
+  og_title: string;
+  og_description: string;
+  description: string;
+  body: string;
+  image: string;
+  alt: string;
+  position: number;
+  published: boolean;
   updated_at: string;
 };
 type AnalyticsRow = {
@@ -79,8 +114,10 @@ export type Database = {
         | 'description'
         | 'is_sample'
         | 'image_path'
+        | 'ingredients'
+        | 'instructions'
       >;
-      product_variants: Table<VariantRow, 'id' | 'available'>;
+      product_variants: Table<VariantRow, 'id' | 'available' | 'price'>;
       admin_roles: Table<{ name: string }>;
       admin_role_permissions: Table<{ role_name: string; permission: string }>;
       admin_user_roles: Table<{ user_id: string; role_name: string }>;
@@ -91,6 +128,12 @@ export type Database = {
         | 'note'
         | 'status'
         | 'form_attempt_id'
+        | 'checkout_items'
+        | 'subtotal'
+        | 'discount_amount'
+        | 'total'
+        | 'voucher_code'
+        | 'customer_id'
         | 'created_at'
         | 'updated_at'
       >;
@@ -105,6 +148,46 @@ export type Database = {
     };
     Views: Record<never, never>;
     Functions: {
+      save_catalog_product: {
+        Args: { payload: Record<string, unknown> };
+        Returns: string;
+      };
+      remove_catalog_product: { Args: { target: string }; Returns: boolean };
+      admin_analytics: {
+        Args: {
+          requested_scope: DataScope;
+          first_day: string;
+          last_day: string;
+        };
+        Returns: unknown;
+      };
+      published_content: {
+        Args: {
+          requested_scope: DataScope;
+          requested_kind: PublishedEntry['kind'];
+        };
+        Returns: PublishedEntry[];
+      };
+      admin_directory: {
+        Args: Record<never, never>;
+        Returns: {
+          id: string;
+          email: string;
+          full_name: string;
+          locked: boolean;
+          roles: string[];
+        }[];
+      };
+      set_admin_access: {
+        Args: {
+          target_email: string;
+          display_name: string;
+          new_role: string;
+          disabled: boolean;
+          expected_id?: string;
+        };
+        Returns: boolean;
+      };
       has_permission: {
         Args: { requested_permission: string };
         Returns: boolean;
@@ -131,6 +214,18 @@ export type Database = {
           cta?: string;
         };
         Returns: boolean;
+      };
+      checkout_cart: {
+        Args: {
+          requested_scope: DataScope;
+          buyer: string;
+          request_key: string;
+          shipping: Record<string, string>;
+          lines: Omit<CheckoutLine, 'product_name' | 'variant_name'>[];
+          expected_total: number;
+          voucher?: string;
+        };
+        Returns: unknown;
       };
       register_order: {
         Args: {

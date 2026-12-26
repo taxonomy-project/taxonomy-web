@@ -1,14 +1,17 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { BlogCategoryCard, FuwaButton, SectionHeading } from '@taxonomy/ui';
-import { getBlogHubData } from '@/data/repositories/content';
+import { getBlogHubData } from '@/data/repositories/blog';
 import { ROUTES } from '@/lib/routes';
 
-export const metadata: Metadata = {
-  title: 'Bài viết & Cẩm nang sống xanh',
-  description:
-    'Kho kiến thức 32 bài viết về cẩm nang sản phẩm tẩy rửa sinh học, mẹo vệ sinh nhà cửa an toàn và tin tức cộng đồng FUWA3E.',
-};
+import { cmsMetadata } from '@/lib/cms';
+export function generateMetadata(): Promise<Metadata> {
+  return cmsMetadata(ROUTES.BLOG, {
+    title: 'Bài viết & Cẩm nang sống xanh',
+    description:
+      'Kho kiến thức về cẩm nang sản phẩm tẩy rửa sinh học, mẹo vệ sinh nhà cửa an toàn và tin tức cộng đồng FUWA3E.',
+  });
+}
 
 export default async function BlogHubPage() {
   const { featured, latest, categories, totalArticles } =
@@ -29,7 +32,7 @@ export default async function BlogHubPage() {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={featured.imageUrl}
-                  alt={featured.title}
+                  alt={featured.coverAlt || featured.title}
                   className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]"
                 />
               </div>
@@ -88,7 +91,7 @@ export default async function BlogHubPage() {
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
                           src={article.imageUrl}
-                          alt={article.title}
+                          alt={article.coverAlt || article.title}
                           className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
                         />
                       </div>

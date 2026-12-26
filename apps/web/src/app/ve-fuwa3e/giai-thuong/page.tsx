@@ -1,3 +1,4 @@
+import { cmsMetadata } from '@/lib/cms';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { FuwaButton, SubNavBar } from '@taxonomy/ui';
@@ -6,11 +7,13 @@ import { getAboutContent } from '@/data/repositories/content';
 import { AnchorSubNav } from '@/features/about/anchor-sub-nav';
 import { ROUTES } from '@/lib/routes';
 
-export const metadata: Metadata = {
-  title: 'Giải thưởng & Dấu ấn 2020 – 2024',
-  description:
-    '9 giải thưởng và vinh danh tiêu biểu của FUWA3E từ 2020 đến 2024 về khởi nghiệp xanh, kinh tế tuần hoàn và hành động vì cộng đồng.',
-};
+export function generateMetadata(): Promise<Metadata> {
+  return cmsMetadata('/ve-fuwa3e/giai-thuong', {
+    title: 'Giải thưởng & Dấu ấn 2020 – 2024',
+    description:
+      '9 giải thưởng và vinh danh tiêu biểu của FUWA3E từ 2020 đến 2024 về khởi nghiệp xanh, kinh tế tuần hoàn và hành động vì cộng đồng.',
+  });
+}
 
 export default async function AboutAwardsPage() {
   const { awards } = await getAboutContent();

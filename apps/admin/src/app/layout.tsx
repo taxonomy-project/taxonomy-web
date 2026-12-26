@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: { default: 'Quản trị Taxonomy', template: '%s | Quản trị Taxonomy' },
+  title: { default: 'Quản trị FUWA3E', template: '%s | Quản trị FUWA3E' },
   robots: { index: false, follow: false },
 };
 

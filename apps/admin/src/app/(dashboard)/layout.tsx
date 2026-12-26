@@ -1,59 +1,65 @@
 import Link from 'next/link';
-import { ClipboardList, LayoutDashboard } from 'lucide-react';
-import { permissions } from '@taxonomy/shared';
-import { Button } from '@/components/ui/button';
-import { requirePermission } from '@/features/auth/authorization';
+import Image from 'next/image';
+import { LogOut, CircleUserRound } from 'lucide-react';
+import { AdminNavigation, MobileMenu } from './admin-navigation';
+import { requirePortal } from '@/features/auth/authorization';
 import { signOut } from '@/features/auth/actions';
 import { adminScope } from '@/lib/environment';
-
 export const dynamic = 'force-dynamic';
-
 export default async function DashboardLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  const { user } = await requirePermission(permissions.readOrders);
-  const scope = adminScope();
+  const { user, paths } = await requirePortal();
+  const menu = (
+    <div className="flex-1 bg-primary py-2 text-white md:rounded-tr-[2rem] md:py-6">
+      <AdminNavigation paths={paths} />
+      <form action={signOut}>
+        <button className="flex w-full cursor-pointer items-center gap-3 px-3 py-3 text-sm font-semibold hover:bg-white/10 lg:mt-3 lg:px-6 lg:text-base">
+          <LogOut size={20} />
+          Đăng xuất
+        </button>
+      </form>
+    </div>
+  );
   return (
-    <div className="min-h-dvh bg-zinc-50 lg:grid lg:grid-cols-[13rem_minmax(0,1fr)]">
-      <aside className="border-b border-border bg-white p-5 lg:border-r lg:border-b-0">
-        <Link href="/" className="text-lg font-semibold">
-          Quản trị Taxonomy
-        </Link>
-        <nav
-          aria-label="Quản trị"
-          className="mt-4 flex flex-wrap gap-3 text-sm lg:flex-col"
+    <div className="portal mx-auto min-h-dvh max-w-[1920px] md:grid md:grid-cols-[clamp(12rem,21vw,20rem)_minmax(0,1fr)]">
+      <aside className="relative flex items-center justify-between border-b border-border px-4 md:flex-col md:items-stretch md:border-none md:px-0">
+        <Link
+          href="/"
+          className="flex h-16 items-center justify-center md:h-20 lg:h-24"
         >
-          <Link
-            href="/"
-            className="inline-flex items-center gap-2 rounded p-2 hover:bg-accent"
-          >
-            <LayoutDashboard aria-hidden size={16} /> Tổng quan
-          </Link>
-          <Link
-            href="/orders"
-            className="inline-flex items-center gap-2 rounded p-2 hover:bg-accent"
-          >
-            <ClipboardList aria-hidden size={16} /> Đăng ký
-          </Link>
-        </nav>
+          <Image
+            src="/logo.png"
+            width={178}
+            className="w-32 md:w-40 lg:w-44"
+            height={53}
+            alt="FUWA3E"
+            priority
+          />
+        </Link>
+        <div className="hidden flex-1 md:flex">{menu}</div>
+        <MobileMenu>{menu}</MobileMenu>{' '}
       </aside>
-      <div className="min-w-0">
-        <header className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-white px-5 py-4 sm:px-8">
-          <p className="text-sm font-medium">
-            {scope === 'test' ? 'Dữ liệu thử nghiệm' : 'Dữ liệu chính thức'}
-          </p>
-          <div className="flex min-w-0 flex-wrap items-center gap-3 text-sm">
-            <span className="break-all">{user.email ?? user.id}</span>
-            <form action={signOut}>
-              <Button variant="outline" size="sm" type="submit">
-                Đăng xuất
-              </Button>
-            </form>
+      <div className="min-w-0 px-4 pb-12 lg:px-7 xl:px-12">
+        <header className="flex flex-wrap items-center justify-between gap-4 py-5 sm:flex-nowrap md:min-h-20 lg:min-h-24">
+          <AdminNavigation paths={paths} search />
+          <div className="flex min-w-0 items-center gap-3 sm:min-w-44">
+            <CircleUserRound className="shrink-0" size={36} />
+            <div className="min-w-0">
+              <p title={user.email} className="truncate text-sm font-semibold">
+                {user.email ?? user.id}
+              </p>
+              <p className="text-xs text-zinc-600">
+                {adminScope() === 'test'
+                  ? 'Dữ liệu thử nghiệm'
+                  : 'Dữ liệu chính thức'}
+              </p>
+            </div>
           </div>
         </header>
-        <main className="p-5 sm:p-8">{children}</main>
+        <main>{children}</main>
       </div>
     </div>
   );

@@ -1,3 +1,4 @@
+import { cmsMetadata } from '@/lib/cms';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { FuwaButton, SubNavBar } from '@taxonomy/ui';
@@ -6,11 +7,13 @@ import { getAboutContent } from '@/data/repositories/content';
 import { AnchorSubNav } from '@/features/about/anchor-sub-nav';
 import { ROUTES } from '@/lib/routes';
 
-export const metadata: Metadata = {
-  title: 'Chứng nhận chất lượng & an toàn',
-  description:
-    '5 chứng nhận kiểm định uy tín của FUWA3E: Hàng Việt Nam Chất Lượng Cao, The Vegan Society, OCOP, HACCP Codex 2020 và ISO 9001:2015.',
-};
+export function generateMetadata(): Promise<Metadata> {
+  return cmsMetadata('/ve-fuwa3e/chung-nhan', {
+    title: 'Chứng nhận chất lượng & an toàn',
+    description:
+      '5 chứng nhận kiểm định uy tín của FUWA3E: Hàng Việt Nam Chất Lượng Cao, The Vegan Society, OCOP, HACCP Codex 2020 và ISO 9001:2015.',
+  });
+}
 
 export default async function AboutCertificationsPage() {
   const { certifications } = await getAboutContent();

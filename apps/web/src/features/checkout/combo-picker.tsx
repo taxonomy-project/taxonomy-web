@@ -39,7 +39,7 @@ export function ComboPicker({ deal }: { deal: ComboDeal }) {
       <dialog
         ref={dialog}
         aria-label={'Chọn ' + deal.title}
-        className="m-auto max-h-[90dvh] w-[calc(100%-2rem)] max-w-lg space-y-5 overflow-y-auto rounded-[var(--radius-lg)] bg-[var(--color-bg-page)] p-6 text-inherit backdrop:bg-[var(--color-overlay)]"
+        className="m-auto max-h-[90dvh] w-[calc(100%-2rem)] max-w-lg space-y-5 overflow-y-auto overscroll-contain [overflow-wrap:anywhere] rounded-[var(--radius-lg)] bg-[var(--color-bg-page)] p-4 sm:p-6 text-inherit backdrop:bg-[var(--color-overlay)]"
       >
         <div className="flex items-center justify-between gap-3">
           <h2 className="text-2xl font-bold text-[var(--color-brand-brown)]">
@@ -47,14 +47,14 @@ export function ComboPicker({ deal }: { deal: ComboDeal }) {
           </h2>
           <button
             type="button"
-            className="size-11 text-2xl"
+            className="size-11 shrink-0 text-2xl"
             aria-label="Đóng"
             onClick={() => dialog.current?.close()}
           >
             ×
           </button>
         </div>
-        <fieldset className="space-y-3">
+        <fieldset className="min-w-0 space-y-3">
           <legend className="mb-2 font-bold">Chọn bộ sản phẩm</legend>
           {(['optionA', 'optionB'] as const).map((key) => (
             <label

@@ -1,29 +1,30 @@
+import { PageTracking } from '@/features/analytics/tracking';
+import { analyticsEnabled } from '@/lib/supabase';
+import { cmsMetadata } from '@/lib/cms';
 import Link from 'next/link';
 import Image from 'next/image';
 import { NeedPosterCard, SectionHeading } from '@taxonomy/ui';
-import { listProducts } from '@/data/repositories/commerce';
-import { categories } from '@/features/catalog/category-nav';
+import { getCatalog } from '@/data/repositories/commerce';
 import { ProductGrid } from '@/features/catalog/product-grid';
-import { createPlaceholderImage } from '@/lib/placeholder-image';
 import { ROUTES } from '@/lib/routes';
 
-export const metadata = { title: 'Sản phẩm' };
-const linkStyle =
-  'inline-flex min-h-12 items-center justify-center rounded-[var(--radius-pill)] bg-[var(--color-brand-green)] px-6 font-bold text-white hover:bg-[var(--color-brand-green-hover)]';
-const needs = [
-  { accent: 'green', subtitle: 'Sàn nhà, bề mặt và phòng tắm' },
-  { accent: 'yellow', subtitle: 'Bát đĩa, máy rửa chén và thực phẩm' },
-  { accent: 'brown', subtitle: 'Giặt giũ và chăm sóc cá nhân' },
-] as const;
+export function generateMetadata() {
+  return cmsMetadata('/san-pham', { title: 'Sản phẩm' });
+}
 
-export default function ProductHub() {
-  const favorites = listProducts()
-    .filter((p) => p.isBestSeller)
-    .slice(0, 3);
+export default async function ProductHub() {
+  const { products, categories, unavailable } = await getCatalog();
+  const hero = products.find((p) => p.imageUrl);
   return (
     <>
+      {analyticsEnabled() && <PageTracking page="products" />}
       <section className="bg-[var(--color-brand-green-tint)]">
-        <div className="mx-auto grid max-w-[var(--container-max)] items-center gap-8 px-[var(--container-pad)] py-12 md:grid-cols-2 lg:py-20">
+        <div
+          className={
+            'mx-auto grid max-w-[var(--container-max)] items-center gap-8 px-[var(--container-pad)] py-12 lg:py-16 ' +
+            (hero ? 'md:grid-cols-2' : 'text-center')
+          }
+        >
           <div className="space-y-6">
             <p className="font-bold tracking-widest text-[var(--color-brand-green)]">
               FUWA3E · ECO-ENZYME
@@ -31,69 +32,60 @@ export default function ProductHub() {
             <h1 className="text-4xl leading-tight font-extrabold text-[var(--color-brand-brown)] lg:text-6xl">
               Chăm sóc từng góc nhà
             </h1>
-            <p>
-              Tìm sản phẩm từ enzyme vỏ dứa cho căn bếp, phòng tắm và những mẻ
-              giặt hằng ngày.
-            </p>
-            <div className="flex flex-wrap items-center gap-6">
-              <Link className={linkStyle} href={ROUTES.PRODUCTS_ALL}>
+            {products.length ? (
+              <Link
+                className="inline-flex min-h-12 items-center justify-center rounded-[var(--radius-pill)] bg-[var(--color-brand-green)] px-6 font-bold text-white hover:bg-[var(--color-brand-green-hover)]"
+                href={ROUTES.PRODUCTS_ALL}
+              >
                 Tất cả sản phẩm
               </Link>
-              <a
-                href="#deal-hot"
-                className="font-bold underline underline-offset-4"
-              >
-                Deal HOT ↓
-              </a>
-            </div>
+            ) : (
+              <p role="status">
+                {unavailable
+                  ? 'Chưa thể tải danh mục. Vui lòng thử lại sau.'
+                  : 'Chưa có sản phẩm được đăng bán.'}
+              </p>
+            )}
           </div>
-          <Image
-            unoptimized
-            priority
-            width={800}
-            height={600}
-            className="w-full rounded-[var(--radius-xl)]"
-            alt="Bộ sản phẩm FUWA3E"
-            src={createPlaceholderImage({
-              label: 'FUWA3E',
-              subtitle: 'Vệ sinh nhà cửa • Nhà bếp • Hằng ngày',
-            })}
-          />
+          {hero && (
+            <Image
+              unoptimized
+              priority
+              width={800}
+              height={600}
+              className="max-h-96 w-full rounded-[var(--radius-xl)] object-contain"
+              alt={hero.name}
+              src={hero.imageUrl}
+            />
+          )}
         </div>
       </section>
-      <div className="mx-auto max-w-[var(--container-max)] space-y-16 px-[var(--container-pad)] py-12 lg:py-20">
-        <section
-          id="deal-hot"
-          className="flex scroll-mt-24 flex-wrap items-center justify-between gap-6 rounded-[var(--radius-xl)] bg-[var(--color-brand-yellow-soft)] p-8"
-        >
-          <SectionHeading
-            variant="accent-bar"
-            title="Deal HOT"
-            subtitle="Chọn combo tiết kiệm cho cả nhà"
-          />
-          <Link className={linkStyle} href={ROUTES.SPECIAL_OFFERS}>
-            Khám phá ưu đãi →
-          </Link>
-        </section>
-        <section>
-          <SectionHeading title="Danh mục theo nhu cầu" />
-          <div className="mt-8 grid gap-6 md:grid-cols-3">
-            {categories.slice(1).map(({ key, label, href }, index) => (
-              <NeedPosterCard
-                key={key}
-                title={label}
-                href={href}
-                {...needs[index]}
-                className="aspect-[4/3]! md:aspect-[2/3]!"
-              />
-            ))}
-          </div>
-        </section>
-        <section>
-          <SectionHeading title="Sản phẩm bán chạy" className="mb-8" />
-          <ProductGrid products={favorites} />
-        </section>
-      </div>
+      {products.length > 0 && (
+        <div className="mx-auto max-w-[var(--container-max)] space-y-16 px-[var(--container-pad)] py-12 lg:py-20">
+          {categories.length > 0 && (
+            <section>
+              <SectionHeading title="Danh mục sản phẩm" />
+              <div className="mt-8 grid gap-6 md:grid-cols-3">
+                {categories.map(({ key, label, count, href, imageUrl }, i) => (
+                  <NeedPosterCard
+                    key={key}
+                    title={label}
+                    subtitle={count + ' sản phẩm'}
+                    href={href}
+                    imageUrl={imageUrl}
+                    accent={(['green', 'yellow', 'brown'] as const)[i % 3]}
+                    className="aspect-[4/3]! wrap-anywhere"
+                  />
+                ))}
+              </div>
+            </section>
+          )}
+          <section>
+            <SectionHeading title="Khám phá sản phẩm" className="mb-8" />
+            <ProductGrid products={products.slice(0, 6)} />
+          </section>
+        </div>
+      )}
       <section className="bg-[var(--color-brand-yellow-soft)] px-6 py-16 text-center">
         <SectionHeading
           title="Eco-enzymes"

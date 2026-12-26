@@ -17,7 +17,18 @@ import { ROUTES, type BlogCategoryRouteSlug } from '@/lib/routes';
 export interface BlogListingClientProps {
   category: BlogCategoryRouteSlug;
   categoryTitle: string;
-  articles: Article[];
+  articles: Pick<
+    Article,
+    | 'id'
+    | 'slug'
+    | 'title'
+    | 'subcategory'
+    | 'categoryLabel'
+    | 'subcategoryLabel'
+    | 'publishedAt'
+    | 'excerpt'
+    | 'imageUrl'
+  >[];
   subcategories: BlogSubcategoryMeta[];
   initialSubcategory?: string;
   initialQuery?: string;

@@ -2,16 +2,14 @@
 import { useRef, useState } from 'react';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import {
-  DEFAULT_FUNCTION_GROUPS,
   DEFAULT_PRICE_OPTIONS,
   FuwaButton,
   ProductFilterOverlay,
 } from '@taxonomy/ui';
-import type { Product } from '@/data/types';
+import type { CatalogProduct as Product } from './model';
 import { cheapest, priceRange } from './product-choices';
 import { ProductGrid } from './product-grid';
 
-const functions = DEFAULT_FUNCTION_GROUPS.flatMap((g) => g.options);
 function toggle(values: string[], code: string) {
   return values.includes(code)
     ? values.filter((x) => x !== code)
@@ -29,37 +27,27 @@ export function ProductList({
   const router = useRouter();
   const path = usePathname();
   const dialog = useRef<HTMLDialogElement>(null);
-  const applied = [...functions, ...DEFAULT_PRICE_OPTIONS].filter(({ code }) =>
+  const applied = DEFAULT_PRICE_OPTIONS.filter(({ code }) =>
     params
-      .getAll(code.startsWith('FNC') ? 'func' : 'price')
-      .flatMap((value) => value.split(','))
+      .getAll('price')
+      .flatMap((v) => v.split(','))
       .includes(code),
   );
   const selected = applied.map((o) => o.code);
   const [draft, setDraft] = useState<string[]>([]);
-  const matchFunction = (p: Product, code: string) =>
-    p.functionCodes.some((value) => value === code);
-  const matchPrice = (p: Product, code: string) =>
-    priceRange(cheapest(p).price) === code;
-  const visible = products.filter((product) =>
-    ['FNC', 'PRC'].every((prefix) => {
-      const group = selected.filter((code) => code.startsWith(prefix));
-      return (
-        !group.length ||
-        group.some((code) =>
-          prefix === 'FNC'
-            ? matchFunction(product, code)
-            : matchPrice(product, code),
-        )
-      );
-    }),
+  function matchPrice(product: Product, code: string) {
+    const variant = cheapest(product);
+    return !!variant && priceRange(variant.price) === code;
+  }
+  const visible = products.filter(
+    (product) =>
+      !selected.length || selected.some((code) => matchPrice(product, code)),
   );
   function apply(codes: string[]) {
     const query = new URLSearchParams(params);
     query.delete('func');
     query.delete('price');
-    for (const code of codes)
-      query.append(code.startsWith('FNC') ? 'func' : 'price', code);
+    for (const code of codes) query.append('price', code);
     router.push(query.size ? path + '?' + query : path, { scroll: false });
     dialog.current?.close();
   }
@@ -111,37 +99,37 @@ export function ProductList({
         <ProductGrid key={params.toString()} products={visible} horizontal />
       ) : (
         <div className="space-y-5 bg-[var(--color-bg-subtle)] px-4 py-16 text-center">
-          <p>Không có sản phẩm phù hợp với bộ lọc này.</p>
-          <FuwaButton variant="solid-green" onClick={() => apply([])}>
-            Xóa bộ lọc
-          </FuwaButton>
+          <p>
+            {products.length
+              ? 'Không có sản phẩm phù hợp với bộ lọc này.'
+              : 'Chưa có sản phẩm đang bán.'}
+          </p>
+          {selected.length > 0 && (
+            <FuwaButton variant="solid-green" onClick={() => apply([])}>
+              Xóa bộ lọc
+            </FuwaButton>
+          )}
         </div>
       )}
       <dialog
         ref={dialog}
         aria-label="Bộ lọc sản phẩm"
-        className="fixed inset-x-0 top-auto bottom-0 mx-auto max-h-[92dvh] w-full max-w-[490px] overflow-y-auto rounded-t-[var(--radius-lg)] bg-transparent text-inherit backdrop:bg-[var(--color-overlay)] sm:inset-y-0 sm:my-auto sm:rounded-[var(--radius-lg)]"
+        className="fixed inset-x-0 top-auto bottom-0 mx-auto max-h-[92dvh] w-full max-w-[490px] overflow-y-auto overscroll-contain pb-[env(safe-area-inset-bottom)] rounded-t-[var(--radius-lg)] bg-transparent text-inherit backdrop:bg-[var(--color-overlay)] sm:inset-y-0 sm:my-auto sm:rounded-[var(--radius-lg)]"
         onClick={(e) => {
           if (e.target === e.currentTarget) dialog.current?.close();
         }}
       >
         <ProductFilterOverlay
           presentation="inline"
-          className="max-sm:rounded-b-none! max-sm:p-4!"
-          selectedFunctions={draft.filter((c) => c.startsWith('FNC'))}
-          selectedPrices={draft.filter((c) => c.startsWith('PRC'))}
-          functionGroups={DEFAULT_FUNCTION_GROUPS.map((group) => ({
-            ...group,
-            options: group.options.map((o) => ({
-              ...o,
-              count: products.filter((p) => matchFunction(p, o.code)).length,
-            })),
-          }))}
+          className="max-sm:rounded-b-none! "
+          selectedFunctions={[]}
+          selectedPrices={draft}
+          functionGroups={[]}
           priceOptions={DEFAULT_PRICE_OPTIONS.map((o) => ({
             ...o,
             count: products.filter((p) => matchPrice(p, o.code)).length,
           }))}
-          onToggleFunction={(code) => setDraft(toggle(draft, code))}
+          onToggleFunction={() => {}}
           onTogglePrice={(code) => setDraft(toggle(draft, code))}
           onClearAll={() => setDraft([])}
           onClose={() => dialog.current?.close()}

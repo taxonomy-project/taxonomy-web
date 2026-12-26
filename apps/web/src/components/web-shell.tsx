@@ -1,77 +1,54 @@
-'use client';
-
 import type { ReactNode } from 'react';
-import { usePathname, useRouter } from 'next/navigation';
-import {
-  AnnouncementBar,
-  DEFAULT_NAV_ITEMS,
-  SiteFooter,
-  SiteNavbar,
-} from '@taxonomy/ui';
-import { withReturn } from '@/features/account/navigation';
-import { useAuth } from '@/features/auth/auth-context';
-import { useCart } from '@/features/cart/cart-context';
-import { resolveActiveNavKey, ROUTES } from '@/lib/routes';
+import { getCatalog } from '@/data/repositories/commerce';
+import { availableOffers } from '@/data/promotions';
+import { ROUTES } from '@/lib/routes';
+import { publishedEntries } from '@/lib/cms';
+import { menuGroups } from './menu-groups';
+import { WebShellClient } from './web-shell-client';
 
-export const ANNOUNCEMENT_MESSAGES = [
-  'Miễn phí vận chuyển với đơn hàng 1,500,000đ',
-  'Đăng kí tài khoản để nhận ngay voucher 5% cho đơn hàng đầu tiên',
-  'Cảnh giác lừa đảo, chỉ thanh toán khi trực tiếp nhận hàng',
-];
-
-export function WebShell({ children }: { children: ReactNode }) {
-  const pathname = usePathname();
-  const router = useRouter();
-  const { user, logout } = useAuth();
-  const { totalCount } = useCart();
-
-  const activeKey = resolveActiveNavKey(pathname);
-  const userLabel = user ? (user.fullName ?? user.email.split('@')[0]) : null;
-
-  const handleNavigate = (href: string) => {
-    router.push(href);
+export async function WebShell({ children }: { children: ReactNode }) {
+  const [pages, menu, { products, categories }] = await Promise.all([
+    publishedEntries('page'),
+    publishedEntries('menu'),
+    getCatalog(),
+  ]);
+  const entries = [...pages, ...menu];
+  const productMenu = {
+    key: 'products',
+    label: 'Sản phẩm',
+    href: ROUTES.PRODUCTS,
+    columns: categories.map(({ key, label, href }) => ({
+      title: label,
+      href,
+      items: products
+        .filter((item) => item.category === key)
+        .slice(0, 5)
+        .map((item) => ({
+          label: item.name,
+          href:
+            item.slug === 'tat-ca'
+              ? ROUTES.PRODUCTS_ALL + '?product=tat-ca'
+              : ROUTES.PRODUCT_DETAIL(item.slug),
+        })),
+    })),
+    footerLink: { label: 'Xem tất cả sản phẩm', href: ROUTES.PRODUCTS_ALL },
   };
-
-  const handleLogout = () => {
-    void logout().then(() => {
-      router.push(ROUTES.HOME);
-    });
-  };
-
+  const announcements: string[] = availableOffers(products).map((offer) =>
+    offer.id === 'daily'
+      ? 'Giảm 15% khi mua từ 3 sản phẩm vệ sinh hàng ngày'
+      : 'Nhập mã FUWA10 để giảm 10% khi đặt hàng',
+  );
+  announcements.push(
+    'Cảnh giác lừa đảo, chỉ thanh toán khi trực tiếp nhận hàng',
+  );
   return (
-    <div className="fuwa-scope flex min-h-dvh flex-col">
-      <a
-        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-[var(--radius-sm)] focus:bg-[var(--color-brand-green)] focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-white"
-        href="#main"
-      >
-        Đến nội dung chính
-      </a>
-
-      <AnnouncementBar messages={ANNOUNCEMENT_MESSAGES} />
-
-      <SiteNavbar
-        items={DEFAULT_NAV_ITEMS}
-        homeHref={ROUTES.HOME}
-        activeKey={activeKey}
-        cartCount={totalCount}
-        userLabel={userLabel}
-        onNavigate={handleNavigate}
-        onAccountClick={() =>
-          window.location.assign(
-            user
-              ? ROUTES.ACCOUNT
-              : withReturn(ROUTES.ACCOUNT, pathname + window.location.search),
-          )
-        }
-        onLogoutClick={user ? handleLogout : undefined}
-        onCartClick={() => router.push(ROUTES.CART)}
-      />
-
-      <main id="main" className="w-full flex-1">
-        {children}
-      </main>
-
-      <SiteFooter onNavigate={handleNavigate} />
-    </div>
+    <WebShellClient
+      announcements={announcements}
+      productMenu={productMenu}
+      navigation={menuGroups(entries, 'Điều hướng')}
+      footer={menuGroups(entries, 'Footer')}
+    >
+      {children}
+    </WebShellClient>
   );
 }

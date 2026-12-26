@@ -29,11 +29,8 @@ export function OrderSuccessModal({
 
   const content = (
     <div
-      role="dialog"
-      aria-modal={presentation === 'modal' ? 'true' : undefined}
-      aria-label={title}
       className={cn(
-        'flex w-full max-w-[760px] flex-col items-center gap-5 rounded-[var(--radius-xl)] bg-[var(--color-bg-page)] px-6 py-10 text-center sm:px-12 sm:py-12',
+        'flex w-full min-w-0 [overflow-wrap:anywhere] max-w-[760px] flex-col items-center gap-5 rounded-[var(--radius-xl)] bg-[var(--color-bg-page)] px-4 py-6 text-center sm:px-12 sm:py-12',
         className,
       )}
       style={{ boxShadow: 'var(--shadow-popover)' }}
@@ -45,7 +42,7 @@ export function OrderSuccessModal({
       {/* Green Circle Checkmark */}
       <div
         aria-hidden="true"
-        className="flex h-28 w-28 items-center justify-center rounded-full border-[6px] border-[var(--color-brand-green)] bg-[var(--color-brand-green-tint)] text-[var(--color-brand-green)]"
+        className="flex size-20 sm:size-28 items-center justify-center rounded-full border-[6px] border-[var(--color-brand-green)] bg-[var(--color-brand-green-tint)] text-[var(--color-brand-green)]"
       >
         <svg
           width="54"
@@ -71,11 +68,11 @@ export function OrderSuccessModal({
         </p>
       )}
 
-      <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+      <div className="flex max-w-full flex-wrap items-center justify-center gap-3 pt-2">
         <button
           type="button"
           onClick={onAction ?? onClose}
-          className="inline-flex h-12 cursor-pointer items-center justify-center rounded-[var(--radius-pill)] bg-[var(--color-brand-green)] px-8 text-base font-bold text-white transition hover:bg-[var(--color-brand-green-hover)]"
+          className="inline-flex min-h-12 max-w-full py-2 cursor-pointer items-center justify-center rounded-[var(--radius-pill)] bg-[var(--color-brand-green)] px-4 text-base font-bold text-white transition hover:bg-[var(--color-brand-green-hover)]"
         >
           {ctaLabel}
         </button>
@@ -83,7 +80,7 @@ export function OrderSuccessModal({
           <button
             type="button"
             onClick={onClose}
-            className="inline-flex h-12 cursor-pointer items-center justify-center rounded-[var(--radius-pill)] border border-[var(--color-border-subtle)] bg-white px-6 text-sm font-semibold text-[var(--color-text-body)] transition hover:bg-[var(--color-bg-subtle)]"
+            className="inline-flex min-h-12 max-w-full py-2 cursor-pointer items-center justify-center rounded-[var(--radius-pill)] border border-[var(--color-border-subtle)] bg-white px-6 text-sm font-semibold text-[var(--color-text-body)] transition hover:bg-[var(--color-bg-subtle)]"
           >
             Đóng
           </button>
@@ -95,14 +92,18 @@ export function OrderSuccessModal({
   if (presentation === 'inline') return content;
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4"
-      style={{ backgroundColor: 'var(--color-overlay)' }}
+    <dialog
+      ref={(node) => {
+        if (node && !node.open) node.showModal();
+      }}
+      aria-label={title}
+      onCancel={onClose}
+      className="m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-[760px] overflow-y-auto overscroll-contain rounded-[var(--radius-lg)] bg-transparent text-inherit backdrop:bg-[var(--color-overlay)]"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose?.();
       }}
     >
       {content}
-    </div>
+    </dialog>
   );
 }

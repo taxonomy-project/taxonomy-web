@@ -19,6 +19,8 @@ export function LoginForm({ configured }: { configured: boolean }) {
           type="email"
           required
           maxLength={254}
+          placeholder="Email được cấp"
+          className="h-12"
           autoComplete="username"
         />
       </div>
@@ -32,6 +34,8 @@ export function LoginForm({ configured }: { configured: boolean }) {
           type="password"
           required
           maxLength={256}
+          placeholder="Nhập mật khẩu"
+          className="h-12"
           autoComplete="current-password"
         />
       </div>
@@ -41,7 +45,7 @@ export function LoginForm({ configured }: { configured: boolean }) {
         </p>
       )}
       <Button
-        className="w-full"
+        className="h-12 w-full"
         type="submit"
         disabled={pending || !configured}
       >

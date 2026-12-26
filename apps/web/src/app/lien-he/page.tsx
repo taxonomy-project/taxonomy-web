@@ -1,3 +1,4 @@
+import { cmsMetadata } from '@/lib/cms';
 import type { Metadata } from 'next';
 import { SectionHeading, SubNavBar } from '@taxonomy/ui';
 import { getContactInfo } from '@/data/repositories/content';
@@ -7,11 +8,13 @@ import {
   SupportPromoBanner,
 } from '@/features/support/contact-form-client';
 
-export const metadata: Metadata = {
-  title: 'Liên hệ với chúng tôi',
-  description:
-    'Gửi câu hỏi tư vấn sản phẩm Eco-Enzyme, tra cứu trạm Refill hoặc liên hệ hợp tác cùng Công ty TNHH FUWA Biotech.',
-};
+export function generateMetadata(): Promise<Metadata> {
+  return cmsMetadata('/lien-he', {
+    title: 'Liên hệ với chúng tôi',
+    description:
+      'Gửi câu hỏi tư vấn sản phẩm Eco-Enzyme, tra cứu trạm Refill hoặc liên hệ hợp tác cùng Công ty TNHH FUWA Biotech.',
+  });
+}
 
 export default function ContactPage() {
   const contact = getContactInfo();

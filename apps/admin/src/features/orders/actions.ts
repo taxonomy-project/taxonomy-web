@@ -2,6 +2,8 @@
 
 import { revalidatePath } from 'next/cache';
 import { z } from 'zod';
+import { filters, workbook, type Filters } from './list';
+import { loadOrders } from './load';
 import { orderStatus, permissions } from '@taxonomy/shared';
 import { getAuthorizedSession } from '@/features/auth/authorization';
 import { adminScope } from '@/lib/environment';
@@ -31,8 +33,23 @@ export async function updateStatus(
     );
     if (error || !data) return 'Chưa cập nhật được trạng thái.';
     revalidatePath('/orders');
+    revalidatePath(`/orders/${parsed.data.id}`);
+    revalidatePath('/');
     return 'Đã lưu.';
   } catch {
     return 'Chưa cập nhật được trạng thái.';
   }
+}
+
+export async function searchOrders(input: Filters) {
+  const parsed = filters.safeParse(input);
+  if (!parsed.success) return null;
+  return loadOrders(parsed.data);
+}
+
+export async function exportOrders(input: Filters) {
+  const parsed = filters.safeParse(input);
+  if (!parsed.success) return null;
+  const { rows } = await loadOrders(parsed.data, true);
+  return workbook(rows);
 }
