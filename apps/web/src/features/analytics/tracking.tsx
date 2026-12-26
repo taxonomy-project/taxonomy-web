@@ -55,7 +55,7 @@ export async function track(event: EventPayload) {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
       keepalive: true,
-      signal: AbortSignal.timeout(2200),
+      signal: AbortSignal.timeout(8000),
       body: JSON.stringify({
         ...getIdentity(),
         eventId: crypto.randomUUID(),

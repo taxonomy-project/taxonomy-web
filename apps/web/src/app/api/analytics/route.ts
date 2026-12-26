@@ -2,7 +2,7 @@ import { analyticsEvent } from '@taxonomy/shared';
 import { analyticsEnabled, ingestionClient, webScope } from '@/lib/supabase';
 import { queuePostHog } from '@/features/analytics/posthog';
 
-const maxBodyBytes = 2048;
+const maxBodyBytes = 5120; // Up to 100 distinct product UUIDs.
 
 async function readPayload(request: Request): Promise<unknown> {
   const reader = request.body?.getReader();
@@ -43,18 +43,29 @@ export async function POST(request: Request) {
   const ctaId = 'ctaId' in event ? event.ctaId : undefined;
   const page = 'page' in event ? event.page : undefined;
   try {
-    const { data, error } = await ingestionClient().rpc('record_event', {
+    const context = {
       scope: webScope(),
       event_id: event.eventId,
-      event_name: event.name,
       visitor: event.visitorId,
       session_id: event.sessionId,
       source: event.source,
-      product: productId,
-      cta: ctaId,
-      attempt: 'attemptId' in event ? event.attemptId : undefined,
-      page_name: page,
-    });
+    };
+    const db = ingestionClient();
+    const { data, error } =
+      event.name === 'order_form_opened' && event.checkoutProducts
+        ? await db.rpc('record_checkout_open', {
+            ...context,
+            products: event.checkoutProducts,
+            attempt: event.attemptId,
+          })
+        : await db.rpc('record_event', {
+            ...context,
+            event_name: event.name,
+            product: productId,
+            cta: ctaId,
+            attempt: 'attemptId' in event ? event.attemptId : undefined,
+            page_name: page,
+          });
     if (error) return new Response(null, { status: 503 });
     if (data)
       queuePostHog(event.name, event.visitorId, {

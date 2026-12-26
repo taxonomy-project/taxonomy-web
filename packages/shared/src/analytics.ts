@@ -18,19 +18,29 @@ export const analyticsIdentity = z.strictObject({
 const common = analyticsIdentity.extend({ eventId: z.uuid() });
 const product = common.extend({ productId: z.uuid() });
 const attempt = product.extend({ attemptId: z.uuid() });
-export const analyticsEvent = z.discriminatedUnion('name', [
-  common.extend({
-    name: z.literal('page_viewed'),
-    page: z.enum(['home', 'products', 'product']),
-  }),
-  product.extend({ name: z.literal('product_viewed') }),
-  common.extend({
-    name: z.literal('cta_clicked'),
-    ctaId: z.literal('home-products'),
-  }),
-  attempt.extend({ name: z.literal('order_form_opened') }),
-  attempt.extend({ name: z.literal('order_form_started') }),
-]);
+export const analyticsEvent = z
+  .discriminatedUnion('name', [
+    common.extend({
+      name: z.literal('page_viewed'),
+      page: z.enum(['home', 'products', 'product']),
+    }),
+    product.extend({ name: z.literal('product_viewed') }),
+    common.extend({
+      name: z.literal('cta_clicked'),
+      ctaId: z.literal('home-products'),
+    }),
+    attempt.extend({
+      name: z.literal('order_form_opened'),
+      checkoutProducts: z.array(z.uuid()).min(1).max(100).optional(),
+    }),
+    attempt.extend({ name: z.literal('order_form_started') }),
+  ])
+  .refine((event) => {
+    if (event.name !== 'order_form_opened' || !event.checkoutProducts)
+      return true;
+    const ids = event.checkoutProducts;
+    return ids[0] === event.productId && new Set(ids).size === ids.length;
+  });
 export const orderAnalytics = analyticsIdentity.extend({ attemptId: z.uuid() });
 export type AnalyticsEvent = z.infer<typeof analyticsEvent>;
 export type AnalyticsIdentity = z.infer<typeof analyticsIdentity>;

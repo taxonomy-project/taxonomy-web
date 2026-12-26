@@ -1,13 +1,15 @@
 # Đo lường khảo sát
 
-Supabase là nguồn chính. Chỉ bật `ANALYTICS_ENABLED=true` sau khi duyệt thông báo quyền riêng tư, phạm vi thu thập và thời hạn lưu. Gắn điều kiện đồng ý của người tham gia trước khi render `PageTracking`, truyền cờ vào biểu mẫu và cho endpoint máy chủ chấp nhận sự kiện nếu quy trình yêu cầu xác nhận từng người. Bản hiện tại có công tắc theo môi trường.
+Supabase là nguồn chính. Checkout ghi một lượt mở khi giỏ tải xong. Báo cáo theo sản phẩm tính một lượt cho từng sản phẩm khác nhau trong giỏ. Tổng ngày đếm một lượt cho cả biểu mẫu. Thay đổi số lượng, nhập voucher và render lại không tạo thêm lượt mở. Tải lại trang là lượt mở mới. Sự kiện bắt đầu nhập chỉ ghi nhận lần đầu nhập thông tin giao hàng có nội dung, không lưu giá trị trường.
+
+Chỉ bật `ANALYTICS_ENABLED=true` sau khi duyệt thông báo quyền riêng tư, phạm vi thu thập và thời hạn lưu. Gắn điều kiện đồng ý của người tham gia trước khi render `PageTracking`, truyền cờ vào biểu mẫu và cho endpoint máy chủ chấp nhận sự kiện nếu quy trình yêu cầu xác nhận từng người. Bản hiện tại có công tắc theo môi trường.
 
 | Event                  | Thời điểm                                                 | Thuộc tính bổ sung                       |
 | ---------------------- | --------------------------------------------------------- | ---------------------------------------- |
 | `page_viewed`          | Khi trang chủ, danh sách hoặc chi tiết được mở            | Mã trang cố định                         |
 | `product_viewed`       | Khi mở trang chi tiết hợp lệ                              | UUID sản phẩm                            |
 | `cta_clicked`          | Khi nhấn CTA đến danh mục trên trang chủ                  | `home-products`                          |
-| `order_form_opened`    | Khi mở vùng liên hệ                                       | UUID sản phẩm và lượt mở                 |
+| `order_form_opened`    | Khi mở vùng liên hệ hoặc checkout có sản phẩm đã chọn     | UUID sản phẩm và lượt mở                 |
 | `order_form_started`   | Khi nhập giá trị liên hệ hoặc ghi chú có nội dung lần đầu | UUID sản phẩm và lượt mở                 |
 | `order_form_submitted` | Chỉ khi tạo đơn mới thành công                            | UUID sản phẩm và lượt mở nếu đã liên kết |
 

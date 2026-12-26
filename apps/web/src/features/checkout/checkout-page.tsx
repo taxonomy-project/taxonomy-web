@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import {
@@ -13,6 +13,7 @@ import {
   formatVnd,
 } from '@taxonomy/ui';
 import type { OrderConfirmation, UserSession } from '@/data/types';
+import { track } from '../analytics/tracking';
 import { useCart } from '@/features/cart/cart-context';
 import { ROUTES } from '@/lib/routes';
 import {
@@ -24,7 +25,13 @@ import {
 } from './checkout';
 import { placeOrder } from './place-order';
 
-export function CheckoutPage({ user }: { user: UserSession }) {
+export function CheckoutPage({
+  user,
+  trackingEnabled,
+}: {
+  user: UserSession;
+  trackingEnabled: boolean;
+}) {
   const router = useRouter();
   const {
     hydrated,
@@ -47,6 +54,60 @@ export function CheckoutPage({ user }: { user: UserSession }) {
     : 0;
   const discount = promotion + voucherDiscount;
   const total = selectedSubtotal - discount;
+
+  const attempt = useRef<{
+    attemptId: string;
+    productId: string;
+    opening: Promise<void>;
+    started: boolean;
+  } | null>(null);
+
+  useEffect(() => {
+    if (
+      !trackingEnabled ||
+      !hydrated ||
+      !selectedItems.length ||
+      receipt ||
+      attempt.current
+    )
+      return;
+    const checkoutProducts = [
+      ...new Set(selectedItems.map((item) => item.productId)),
+    ];
+    const productId = checkoutProducts[0];
+    const attemptId = crypto.randomUUID();
+    attempt.current = {
+      productId,
+      attemptId,
+      started: false,
+      opening: track({
+        name: 'order_form_opened',
+        productId,
+        attemptId,
+        checkoutProducts,
+      }),
+    };
+  }, [trackingEnabled, hydrated, selectedItems, receipt]);
+
+  function firstInput(event: FormEvent<HTMLElement>) {
+    const current = attempt.current;
+    const input = event.target;
+    if (
+      !current ||
+      current.started ||
+      !(
+        input instanceof HTMLInputElement ||
+        input instanceof HTMLTextAreaElement
+      ) ||
+      !input.value.trim()
+    )
+      return;
+    current.started = true;
+    const { productId, attemptId } = current;
+    void current.opening.then(() =>
+      track({ name: 'order_form_started', productId, attemptId }),
+    );
+  }
 
   function applyVoucher() {
     const valid = code.trim().toUpperCase() === voucher.code;
@@ -164,7 +225,7 @@ export function CheckoutPage({ user }: { user: UserSession }) {
       onSubmit={submit}
       className="mx-auto grid max-w-[var(--container-max)] items-start gap-10 px-[var(--container-pad)] py-12 lg:grid-cols-2 lg:gap-16"
     >
-      <section className="min-w-0 space-y-5">
+      <section onInput={firstInput} className="min-w-0 space-y-5">
         <SectionHeading variant="accent-bar" title="Thông tin đặt hàng" />
         <PillInput
           required
