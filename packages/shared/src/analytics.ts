@@ -68,8 +68,8 @@ export type SurveyMetrics = {
   trafficSources: Record<TrafficSource, number>;
 };
 
-export function conversionRate(submissions: number, productViews: number) {
-  return productViews > 0 ? (submissions / productViews) * 100 : null;
+export function conversionRate(convertedSessions: number, sessions: number) {
+  return sessions > 0 ? (convertedSessions / sessions) * 100 : null;
 }
 
 export function formCompletionRate(submissions: number, formStarts: number) {

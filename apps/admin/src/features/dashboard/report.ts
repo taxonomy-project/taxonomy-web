@@ -10,6 +10,8 @@ import {
 const count = z.int().nonnegative();
 export const reportSchema = z.object({
   totalUsers: count,
+  converted: count,
+  completed: count,
   trafficSources: z.record(trafficSource, count),
   products: z.array(
     z.object({
@@ -20,6 +22,9 @@ export const reportSchema = z.object({
         .transform((name) => name ?? 'Sản phẩm đã xóa'),
       views: count,
       opens: count,
+      viewers: count,
+      buyers: count,
+      completed: count,
       orders: count,
     }),
   ),
@@ -27,6 +32,7 @@ export const reportSchema = z.object({
     z.object({
       source: trafficSource,
       users: count,
+      converted: count,
       views: count,
       orders: count,
     }),
@@ -62,8 +68,11 @@ export function summarize(report: Report): SurveyMetrics {
     ctaClicks: sum('clicks'),
     formSubmissions,
     formStarts,
-    conversionRate: conversionRate(formSubmissions, productPageViews),
-    formCompletionRate: formCompletionRate(formSubmissions, formStarts),
+    conversionRate: conversionRate(
+      report.converted,
+      Object.values(trafficSources).reduce((a, b) => a + b, 0),
+    ),
+    formCompletionRate: formCompletionRate(report.completed, formStarts),
   };
 }
 

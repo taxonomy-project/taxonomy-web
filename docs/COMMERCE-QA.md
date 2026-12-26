@@ -6,7 +6,7 @@
 - Dùng cơ sở dữ liệu **trống, dùng một lần**, đã áp dụng các migration 100–1100 và có vai trò Supabase. Chạy [checkout_attribution.sql](../supabase/tests/checkout_attribution.sql) và [commerce_matrix.sql](../supabase/tests/commerce_matrix.sql) với quyền tạo dữ liệu thử. Cả hai tự rollback. Không chạy trên Cloud. Lần kiểm tra này dùng PGlite, mô phỏng auth và storage, thực thi các hàm SQL của dự án.
 - Phép thử Live dùng bản đang phát hành trước bản sửa cục bộ. Tách riêng một phiên trình duyệt, ghi mốc số liệu và đánh dấu đơn nội bộ không giao hàng, không thu tiền. Dọn theo đúng ID của phiên, khách và sản phẩm. Kiểm tra lại cả URL và số liệu.
 
-## Đối chiếu Web → Admin trên Live
+## Đối chiếu Web → Admin trên Live trước migration 1200
 
 | Mã  | Thao tác                                                  | Kết quả quan sát                                                                                                              |
 | --- | --------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
@@ -21,6 +21,12 @@
 | L09 | Xem báo cáo nguồn                                         | Khảo sát có 1 phiên, 1 người, 2 xem, 1 gửi, 50%                                                                               |
 | L10 | Kiểm tra liên kết                                         | 2 mã sản phẩm, 1 lượt mở, 1 bắt đầu, 1 gửi cùng form_attempt_id                                                               |
 | L11 | Đăng xuất, ẩn, dọn dữ liệu                                | Xóa 2 sản phẩm, 3 biến thể, khách, đơn, lượt mở và 8 sự kiện. Cả hai URL trả 404. Còn 0 đơn, 0 lượt mở và 5 sự kiện như trước |
+
+## Kỳ vọng từ migration 1200
+
+- Hai tab cùng trình duyệt trong 30 phút hoạt động dùng chung phiên và nguồn đầu tiên. Một khách xem A hai lần, B một lần rồi mua cả hai có 3 lượt xem, 2 lượt xem duy nhất, 1 phiên mua và chuyển đổi 100% ở nguồn đó.
+- Thêm biến thể, đổi sản phẩm, tải lại checkout và mở checkout ở tab khác giữ nguyên mã hành trình. Sau khi đặt thành công, đơn kế tiếp dùng mã mới.
+- Trong ma trận SQL, 35 đơn tương ứng 5 phiên có đơn. Sản phẩm A có 15 lượt xem trong 5 phiên. Sản phẩm B được mua mà không có lượt xem nên tỷ lệ theo phiên xem để trống.
 
 ## Ma trận SQL
 

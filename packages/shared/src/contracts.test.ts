@@ -145,11 +145,13 @@ describe('analytics', () => {
       occurred_at,
       visitor_id: id,
       session_id: id,
+      form_attempt_id: null,
       source: 'survey',
     } as const;
     const report = calculateSurveyMetrics(
       {
         events: [
+          { ...event, name: 'order_form_submitted', form_attempt_id: id },
           { ...event, name: 'product_viewed' },
           { ...event, name: 'cta_clicked' },
           { ...event, name: 'product_viewed', data_scope: 'test' },
@@ -159,10 +161,14 @@ describe('analytics', () => {
             occurred_at: '2026-12-10T03:00:00Z',
           },
         ],
-        attempts: [{ data_scope, opened_at: occurred_at }],
+        attempts: [{ id, data_scope, opened_at: occurred_at }],
         orders: [
-          { data_scope, created_at: occurred_at },
-          { data_scope: 'test', created_at: occurred_at },
+          { form_attempt_id: id, data_scope, created_at: occurred_at },
+          {
+            form_attempt_id: null,
+            data_scope: 'test',
+            created_at: occurred_at,
+          },
         ],
       },
       { scope: data_scope, start: occurred_at, end: '2026-12-10T03:00:00Z' },

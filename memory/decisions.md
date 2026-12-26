@@ -88,3 +88,10 @@ Thêm quyết định mới ở cuối tệp. Ghi ngày chốt, lý do và ngu�
 - **Lý do** Báo cáo nguồn cần liên kết đơn với lượt mở và sự kiện gửi, đồng thời tránh đếm trùng khi thử lại.
 - **Hệ quả** Áp dụng migration 1100 trước Web. Giữ checkout_cart cho luồng tắt đo lường và phiên bản cũ. Đơn thiếu lượt mở vẫn được lưu.
 - **Nguồn** [Migration 1100](../supabase/migrations/20261210001100_checkout_attribution.sql), [Đo lường](../docs/ANALYTICS.md).
+
+## 2026-12-26 - Đo chuyển đổi theo phiên
+
+- **Quyết định** Dùng chung phiên giữa các tab, hết hạn sau 30 phút không hoạt động. Giữ mã checkout khi sửa giỏ và tạo mã khác sau thành công.
+- **Lý do** Nhiều lượt xem và đơn cùng phiên không làm tăng số phiên có đơn.
+- **Hệ quả** Áp dụng migration 1200 trước khi phát hành. Dữ liệu gốc giữ nguyên. Chỉ tính tử số từ những phiên và lượt mở có liên kết phù hợp trong kỳ.
+- **Nguồn** [Đo lường](../docs/ANALYTICS.md), [Ma trận SQL](../supabase/tests/commerce_matrix.sql).

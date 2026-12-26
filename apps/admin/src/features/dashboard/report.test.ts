@@ -22,12 +22,14 @@ describe('Báo cáo quản trị', () => {
       reportingPeriod({ from: '2026-05-03', to: '2026-05-02' }),
     ).toBeNull();
   });
-  it('đếm người dùng duy nhất trong kỳ và cho phép tỷ lệ vượt 100%', () => {
+  it('đếm người dùng duy nhất trong kỳ và chỉ tính phiên mua một lần', () => {
     const day = { users: 1, views: 0, clicks: 1, home: 1, opens: 0, orders: 1 };
     const report = reportSchema.parse({
       products: [],
       sources: [],
       totalUsers: 1,
+      converted: 1,
+      completed: 1,
       trafficSources: {
         social: 0,
         survey: 0,
@@ -45,8 +47,8 @@ describe('Báo cáo quản trị', () => {
       ctaClicks: 2,
       formStarts: 1,
       formSubmissions: 2,
-      conversionRate: null,
-      formCompletionRate: 200,
+      conversionRate: 100,
+      formCompletionRate: 100,
     });
   });
 });
@@ -55,9 +57,22 @@ it('giữ số liệu khi sản phẩm phụ trong lượt mở đã bị xóa v
   const id = crypto.randomUUID();
   const report = reportSchema.parse({
     totalUsers: 1,
+    converted: 0,
+    completed: 0,
     trafficSources: { direct: 1, social: 0, referral: 0, survey: 0, other: 0 },
     sources: [],
-    products: [{ id, name: null, views: 0, opens: 1, orders: 0 }],
+    products: [
+      {
+        id,
+        name: null,
+        buyers: 0,
+        viewers: 0,
+        completed: 0,
+        views: 0,
+        opens: 1,
+        orders: 0,
+      },
+    ],
     daily: [
       {
         day: '2026-01-01',
@@ -73,6 +88,9 @@ it('giữ số liệu khi sản phẩm phụ trong lượt mở đã bị xóa v
   expect(report.products[0]).toEqual({
     id,
     name: 'Sản phẩm đã xóa',
+    buyers: 0,
+    viewers: 0,
+    completed: 0,
     views: 0,
     opens: 1,
     orders: 0,

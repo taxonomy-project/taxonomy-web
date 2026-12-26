@@ -4,6 +4,8 @@ import { AppProviders } from '@/components/app-providers';
 import { WebShell } from '@/components/web-shell';
 import { getCurrentWebUser } from '@/lib/supabase-auth';
 import './globals.css';
+import { SessionActivity } from '@/features/analytics/tracking';
+import { analyticsEnabled } from '@/lib/supabase';
 
 const montserrat = Montserrat({
   subsets: ['latin', 'vietnamese'],
@@ -40,6 +42,7 @@ export default async function RootLayout({
     >
       <body className="min-h-dvh antialiased">
         <AppProviders initialUser={initialUser}>
+          {analyticsEnabled() && <SessionActivity />}
           <WebShell>{children}</WebShell>
         </AppProviders>
       </body>

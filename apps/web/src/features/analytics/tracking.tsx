@@ -2,54 +2,15 @@
 
 import Link from 'next/link';
 import { useEffect, useRef } from 'react';
-import { analyticsIdentity, classifyTraffic } from '@taxonomy/shared';
+import { identityOf, sharedSession } from './session';
+export { getIdentity } from './session';
 import type { AnalyticsEvent, AnalyticsIdentity } from '@taxonomy/shared';
 
 type EventPayload<T = AnalyticsEvent> = T extends AnalyticsEvent
   ? Omit<T, keyof AnalyticsIdentity | 'eventId'>
   : never;
 
-let memoryIdentity: AnalyticsIdentity | undefined;
-
-export function getIdentity(): AnalyticsIdentity {
-  if (memoryIdentity) return memoryIdentity;
-  const campaign = new URLSearchParams(location.search).get('utm_campaign');
-  const current = {
-    visitorId: crypto.randomUUID(),
-    sessionId: crypto.randomUUID(),
-    source: classifyTraffic(campaign, document.referrer, location.origin),
-  };
-  try {
-    const storedVisitor = localStorage.getItem('taxonomy.visitor');
-    const storedSession = sessionStorage.getItem('taxonomy.session');
-    try {
-      const stored = analyticsIdentity.safeParse({
-        visitorId: storedVisitor,
-        sessionId: storedSession ? JSON.parse(storedSession).id : null,
-        source: storedSession ? JSON.parse(storedSession).source : null,
-      });
-      if (stored.success) {
-        memoryIdentity = stored.data;
-        return memoryIdentity;
-      }
-    } catch {
-      // Replace invalid session storage with a fresh entry.
-    }
-    const visitor = analyticsIdentity.shape.visitorId.safeParse(storedVisitor);
-    if (visitor.success) current.visitorId = visitor.data;
-    localStorage.setItem('taxonomy.visitor', current.visitorId);
-    sessionStorage.setItem(
-      'taxonomy.session',
-      JSON.stringify({ id: current.sessionId, source: current.source }),
-    );
-  } catch {
-    // Storage can be unavailable in private or restricted browsing contexts.
-  }
-  memoryIdentity = current;
-  return memoryIdentity;
-}
-
-export async function track(event: EventPayload) {
+export async function track(event: EventPayload, identity?: AnalyticsIdentity) {
   try {
     await fetch('/api/analytics', {
       method: 'POST',
@@ -57,7 +18,7 @@ export async function track(event: EventPayload) {
       keepalive: true,
       signal: AbortSignal.timeout(8000),
       body: JSON.stringify({
-        ...getIdentity(),
+        ...(identity ?? identityOf(await sharedSession())),
         eventId: crypto.randomUUID(),
         ...event,
       }),
@@ -65,6 +26,26 @@ export async function track(event: EventPayload) {
   } catch {
     // Tracking failures must not interrupt browsing.
   }
+}
+
+// Keep the inactivity timer current without sending interactions or field values.
+export function SessionActivity() {
+  useEffect(() => {
+    let last = 0;
+    function active() {
+      const now = Date.now();
+      if (now - last < 10000) return;
+      last = now;
+      void sharedSession();
+    }
+    const events = ['pointerdown', 'keydown', 'scroll'];
+    events.forEach((name) =>
+      window.addEventListener(name, active, { passive: true }),
+    );
+    return () =>
+      events.forEach((name) => window.removeEventListener(name, active));
+  }, []);
+  return null;
 }
 
 export function PageTracking({

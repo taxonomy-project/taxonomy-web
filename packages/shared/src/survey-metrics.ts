@@ -9,7 +9,13 @@ import type { DataScope } from './environment';
 type Tables = Database['public']['Tables'];
 type Event = Pick<
   Tables['analytics_events']['Row'],
-  'name' | 'visitor_id' | 'session_id' | 'source' | 'data_scope' | 'occurred_at'
+  | 'name'
+  | 'visitor_id'
+  | 'session_id'
+  | 'source'
+  | 'data_scope'
+  | 'occurred_at'
+  | 'form_attempt_id'
 >;
 
 export function calculateSurveyMetrics(
@@ -17,11 +23,11 @@ export function calculateSurveyMetrics(
     events: readonly Event[];
     attempts: readonly Pick<
       Tables['form_attempts']['Row'],
-      'data_scope' | 'opened_at'
+      'id' | 'data_scope' | 'opened_at'
     >[];
     orders: readonly Pick<
       Tables['orders']['Row'],
-      'data_scope' | 'created_at'
+      'form_attempt_id' | 'data_scope' | 'created_at'
     >[];
   },
   interval: { scope: DataScope; start: string; end: string },
@@ -37,13 +43,15 @@ export function calculateSurveyMetrics(
   }
 
   const visitors = new Set<string>();
-  const sessions = new Map<string, Event['source']>();
+  const sessions = new Map<string, Event>();
   let productPageViews = 0;
   let ctaClicks = 0;
   for (const event of rows.events) {
     if (!inPeriod(event.data_scope, event.occurred_at)) continue;
     visitors.add(event.visitor_id);
-    sessions.set(event.session_id, event.source);
+    const first = sessions.get(event.session_id);
+    if (!first || Date.parse(event.occurred_at) < Date.parse(first.occurred_at))
+      sessions.set(event.session_id, event);
     if (event.name === 'product_viewed') productPageViews++;
     if (event.name === 'cta_clicked') ctaClicks++;
   }
@@ -54,22 +62,36 @@ export function calculateSurveyMetrics(
     referral: 0,
     other: 0,
   };
-  for (const source of sessions.values()) trafficSources[source]++;
-  const formStarts = rows.attempts.filter((attempt) =>
+  for (const { source } of sessions.values()) trafficSources[source]++;
+  const opened = rows.attempts.filter((attempt) =>
     inPeriod(attempt.data_scope, attempt.opened_at),
-  ).length;
-  const formSubmissions = rows.orders.filter((order) =>
+  );
+  const formStarts = opened.length;
+  const purchases = rows.orders.filter((order) =>
     inPeriod(order.data_scope, order.created_at),
-  ).length;
-
+  );
+  const formSubmissions = purchases.length;
+  const ids = new Set(purchases.map((o) => o.form_attempt_id));
+  const linked = rows.events.filter(
+    (e) =>
+      inPeriod(e.data_scope, e.occurred_at) &&
+      e.name === 'order_form_submitted' &&
+      e.form_attempt_id &&
+      ids.has(e.form_attempt_id),
+  );
+  const converted = new Set(linked.map((e) => e.session_id));
+  const completed = new Set(linked.map((e) => e.form_attempt_id));
   return {
     totalUsers: visitors.size,
     productPageViews,
     ctaClicks,
     formStarts,
     formSubmissions,
-    conversionRate: conversionRate(formSubmissions, productPageViews),
-    formCompletionRate: formCompletionRate(formSubmissions, formStarts),
+    conversionRate: conversionRate(converted.size, sessions.size),
+    formCompletionRate: formCompletionRate(
+      opened.filter((a) => completed.has(a.id)).length,
+      formStarts,
+    ),
     trafficSources,
   };
 }
