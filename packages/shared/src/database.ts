@@ -228,6 +228,14 @@ export type Database = {
         };
         Returns: boolean;
       };
+      checkout_with_attempt: {
+        Args: Database['public']['Functions']['checkout_cart']['Args'] & {
+          attempt: string;
+          visitor: string;
+          visit_session: string;
+        };
+        Returns: unknown;
+      };
       checkout_cart: {
         Args: {
           requested_scope: DataScope;
