@@ -1,6 +1,12 @@
 'use client';
 
-import { useEffect, useRef, useState, type FormEvent } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type FormEvent,
+} from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import {
@@ -13,7 +19,8 @@ import {
   formatVnd,
 } from '@taxonomy/ui';
 import type { OrderConfirmation, UserSession } from '@/data/types';
-import { getIdentity, track } from '../analytics/tracking';
+import { identityOf, sharedSession, finishJourney } from '../analytics/session';
+import { track } from '../analytics/tracking';
 import { useCart } from '@/features/cart/cart-context';
 import { ROUTES } from '@/lib/routes';
 import {
@@ -57,49 +64,67 @@ export function CheckoutPage({
   const discount = promotion + voucherDiscount;
   const total = selectedSubtotal - discount;
 
-  const attempt = useRef<{
+  type Attempt = {
+    identity: ReturnType<typeof identityOf>;
     attemptId: string;
     productId: string;
     products: string[];
     opening: Promise<void>;
     starting?: Promise<void>;
-  } | null>(null);
-
-  useEffect(() => {
-    if (!trackingEnabled || !hydrated || receipt || !selectedItems.length) {
-      attempt.current = null;
-      return;
-    }
-    // Another tab can change the cart while checkout is open. Only a
-    // different product set requires a new attribution attempt.
-    if (saving) return;
-    const checkoutProducts = checkoutProductIds(selectedItems);
+  };
+  const attempt = useRef<Attempt | null>(null);
+  const prepare = useCallback(async (products: string[]) => {
+    const state = await sharedSession(products[0]);
+    const previous = attempt.current;
     if (
-      attempt.current &&
-      sameProductSet(attempt.current.products, checkoutProducts)
+      previous &&
+      previous.attemptId === state.attemptId &&
+      sameProductSet(previous.products, products)
+    )
+      return previous;
+    const identity = identityOf(state);
+    const attemptId = state.attemptId!;
+    // Serialize updates so a slow request cannot restore an older cart.
+    const opening = Promise.resolve(previous?.opening).then(() =>
+      track(
+        {
+          name: 'order_form_opened',
+          attemptId,
+          productId: products[0],
+          checkoutProducts: products,
+        },
+        identity,
+      ),
+    );
+    const current: Attempt = {
+      identity,
+      attemptId,
+      productId: state.first!,
+      products,
+      opening,
+      starting:
+        previous?.attemptId === attemptId ? previous?.starting : undefined,
+    };
+    attempt.current = current;
+    return current;
+  }, []);
+  useEffect(() => {
+    if (
+      !trackingEnabled ||
+      !hydrated ||
+      receipt ||
+      saving ||
+      !selectedItems.length
     )
       return;
-    const productId = checkoutProducts[0];
-    const attemptId = crypto.randomUUID();
-    attempt.current = {
-      productId,
-      attemptId,
-      products: checkoutProducts,
-      opening: track({
-        name: 'order_form_opened',
-        productId,
-        attemptId,
-        checkoutProducts,
-      }),
-    };
-  }, [trackingEnabled, hydrated, selectedItems, receipt, saving]);
+    void prepare(checkoutProductIds(selectedItems));
+  }, [trackingEnabled, hydrated, selectedItems, receipt, saving, prepare]);
 
   function firstInput(event: FormEvent<HTMLElement>) {
-    const current = attempt.current;
     const input = event.target;
     if (
-      !current ||
-      current.starting ||
+      !trackingEnabled ||
+      !selectedItems.length ||
       !(
         input instanceof HTMLInputElement ||
         input instanceof HTMLTextAreaElement
@@ -107,10 +132,18 @@ export function CheckoutPage({
       !input.value.trim()
     )
       return;
-    const { productId, attemptId } = current;
-    current.starting = current.opening.then(() =>
-      track({ name: 'order_form_started', productId, attemptId }),
-    );
+    void prepare(checkoutProductIds(selectedItems)).then((current) => {
+      current.starting ??= current.opening.then(() =>
+        track(
+          {
+            name: 'order_form_started',
+            productId: current.productId,
+            attemptId: current.attemptId,
+          },
+          current.identity,
+        ),
+      );
+    });
   }
 
   function applyVoucher() {
@@ -158,24 +191,27 @@ export function CheckoutPage({
       const signature = JSON.stringify(payload);
       if (retry.current?.signature !== signature)
         retry.current = { signature, key: crypto.randomUUID() };
-      const current = attempt.current;
+      const current = trackingEnabled
+        ? await prepare(checkoutProductIds(selectedItems))
+        : null;
       if (current) {
         // A slow analytics endpoint must not block a purchase indefinitely.
         await Promise.race([
-          current.starting ?? current.opening,
+          Promise.all([current.starting, current.opening]),
           new Promise((resolve) => setTimeout(resolve, 1500)),
         ]);
       }
       const result = await placeOrder(
         { ...payload, requestKey: retry.current.key },
         current
-          ? { ...getIdentity(), attemptId: current.attemptId }
+          ? { ...current.identity, attemptId: current.attemptId }
           : undefined,
       );
       if ('error' in result) {
         setError(result.error);
         return;
       }
+      if (current) void finishJourney(current.attemptId);
       setReceipt(result.receipt);
       completeOrder(selectedItems);
     } catch {

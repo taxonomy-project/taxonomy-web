@@ -125,6 +125,8 @@ export function ReportContent({
   query: string;
 }) {
   const m = summarize(report);
+  const sessions = Object.values(m.trafficSources).reduce((a, b) => a + b, 0);
+  const uniqueViews = report.products.reduce((n, p) => n + p.viewers, 0);
   const sources = trafficSource.options.map((source) => ({
     source,
     stats: report.sources.find((row) => row.source === source),
@@ -155,10 +157,10 @@ export function ReportContent({
           : undefined
       }
       rows={[
-        ['Người dùng', m.totalUsers],
+        ['Phiên', sessions],
         ['Xem sản phẩm', m.productPageViews],
         ['Mở biểu mẫu', m.formStarts],
-        ['Gửi đăng ký', m.formSubmissions],
+        ['Đơn đã lưu', m.formSubmissions],
       ]}
     />
   );
@@ -174,7 +176,8 @@ export function ReportContent({
             'Phiên',
             'Người dùng',
             'Xem SP',
-            'Đã gửi',
+            'Đơn',
+            'Phiên mua',
             'Chuyển đổi',
           ]}
           rows={sources.map(({ source, stats }) => ({
@@ -186,13 +189,16 @@ export function ReportContent({
               fmt(stats?.users ?? 0),
               fmt(stats?.views ?? 0),
               fmt(stats?.orders ?? 0),
-              percent(conversionRate(stats?.orders ?? 0, stats?.views ?? 0)),
+              fmt(stats?.converted ?? 0),
+              percent(
+                conversionRate(stats?.converted ?? 0, m.trafficSources[source]),
+              ),
             ],
           }))}
         />
         <p className="text-sm">
-          Chưa thu thập phương tiện truy cập. Chỉ tính đăng ký có thể đối chiếu
-          với nguồn trong kỳ.
+          Chuyển đổi là tỷ lệ phiên có đơn trong tổng số phiên của từng nguồn.
+          Nhiều đơn trong cùng phiên chỉ tăng số đơn.
         </p>
       </>
     );
@@ -247,9 +253,13 @@ export function ReportContent({
       'sources',
     ],
     ['Lượt mở biểu mẫu', fmt(m.formStarts), 'conversion'],
-    ['Đăng ký đã gửi', fmt(m.formSubmissions), 'conversion'],
+    ['Đơn đã lưu', fmt(m.formSubmissions), 'conversion'],
     ['Tỷ lệ chuyển đổi', percent(m.conversionRate), 'conversion'],
     ['Tỷ lệ hoàn thành', percent(m.formCompletionRate), 'conversion'],
+    ['Phiên', fmt(sessions), 'sources'],
+    ['Phiên có đơn', fmt(report.converted), 'sources'],
+    ['Lượt xem SP duy nhất', fmt(uniqueViews), 'conversion'],
+    ['Checkout hoàn tất', fmt(report.completed), 'conversion'],
   ];
   return (
     <>
@@ -282,6 +292,8 @@ export function ReportContent({
             headers={[
               'Sản phẩm',
               'Lượt xem',
+              'Phiên xem',
+              'Phiên xem có mua',
               'Mở biểu mẫu',
               'Đã gửi',
               'Chuyển đổi',
@@ -292,19 +304,20 @@ export function ReportContent({
               cells: [
                 p.name,
                 fmt(p.views),
+                fmt(p.viewers),
+                fmt(p.buyers),
                 fmt(p.opens),
                 fmt(p.orders),
-                percent(conversionRate(p.orders, p.views)),
-                percent(conversionRate(p.orders, p.opens)),
+                percent(conversionRate(p.buyers, p.viewers)),
+                percent(conversionRate(p.completed, p.opens)),
               ],
             }))}
           />
           <p className="text-sm">
-            Mỗi sản phẩm được tính một lần trong mỗi đơn, kể cả khi có nhiều
-            biến thể. Một đơn chứa nhiều sản phẩm vẫn chỉ tính một lần trong
-            tổng số đơn. Tỷ lệ chuyển đổi tính trên lượt xem sản phẩm. Tỷ lệ
-            hoàn thành tính trên lượt mở biểu mẫu. Hai tỷ lệ có thể vượt 100%
-            khi lượt xem và lượt gửi khác kỳ.
+            Mỗi sản phẩm tính một lượt xem duy nhất trong mỗi phiên, kể cả khi
+            mở nhiều tab. Chuyển đổi sản phẩm là tỷ lệ phiên xem có mua sản phẩm
+            đó. Hoàn thành là tỷ lệ checkout mở trong kỳ có đơn liên kết trong
+            kỳ. Đơn thiếu liên kết vẫn nằm trong tổng đơn.
           </p>
         </>
       )}
