@@ -32,7 +32,7 @@ const VARIANT_CLASSES: Record<FuwaButtonVariant, string> = {
   'subtle-dark':
     'rounded-[var(--radius-sm)] bg-[var(--color-text-body)] text-white font-medium hover:bg-[var(--color-brand-green)]',
   'gradient-lg':
-    'rounded-[var(--radius-pill)] text-white font-extrabold uppercase tracking-wider hover:brightness-105 hover:-translate-y-0.5',
+    'rounded-[var(--radius-pill)] text-white font-extrabold uppercase tracking-wider hover:shadow-md hover:-translate-y-0.5',
 };
 
 const SIZE_CLASSES: Record<FuwaButtonSize, string> = {

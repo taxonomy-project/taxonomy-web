@@ -64,8 +64,9 @@ export default async function EcoEnzymeOriginPage() {
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {ecoOrigin.mechanismSteps.map((item) => (
             <article
+              id={item.step === '04' ? 'phan-huy-sinh-hoc' : undefined}
               key={item.step}
-              className="flex flex-col gap-3 rounded-[var(--radius-xl)] border border-[var(--color-border-subtle)] bg-[var(--color-bg-surface)] p-6 shadow-xs"
+              className="scroll-mt-28 flex flex-col gap-3 rounded-[var(--radius-xl)] border border-[var(--color-border-subtle)] bg-[var(--color-bg-surface)] p-6 shadow-xs"
             >
               <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--color-brand-green)] text-base font-extrabold text-white">
                 {item.step}

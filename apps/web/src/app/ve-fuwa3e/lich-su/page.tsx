@@ -65,7 +65,7 @@ export default async function AboutHistoryPage() {
                   }`}
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="text-3xl font-extrabold text-[var(--color-brand-yellow-hover)] tabular-nums">
+                    <span className="text-3xl font-extrabold text-[var(--color-brand-brown)] tabular-nums">
                       {milestone.year}
                     </span>
                     <span className="rounded-full bg-[var(--color-brand-green-tint)] px-3 py-1 text-xs font-bold text-[var(--color-brand-green)]">

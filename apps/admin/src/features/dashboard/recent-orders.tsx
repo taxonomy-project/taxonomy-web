@@ -68,7 +68,9 @@ export async function RecentOrders() {
       <header className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 className="text-xl font-semibold">Đơn hàng và đăng ký</h2>
-          <p className="mt-1 text-sm text-zinc-600">Tất cả thời gian</p>
+          <p className="mt-1 text-sm text-[var(--color-text-body)]">
+            Tất cả thời gian
+          </p>
         </div>
         <Button asChild>
           <Link href="/orders">
@@ -85,13 +87,13 @@ export async function RecentOrders() {
                 href={`/orders?status=${status}`}
                 className="group flex h-full items-center justify-between gap-3 admin-panel p-4 transition hover:border-input hover:shadow-sm sm:flex-col sm:items-start lg:p-5"
               >
-                <span className="flex w-full items-center gap-2 text-sm font-medium text-zinc-600">
+                <span className="flex w-full items-center gap-2 text-sm font-medium text-[var(--color-text-body)]">
                   <Icon aria-hidden size={17} className="shrink-0" />
                   {orderStatusLabels[status]}
                   <ArrowUpRight
                     aria-hidden
                     size={16}
-                    className="ml-auto hidden text-zinc-400 group-hover:text-foreground sm:block"
+                    className="ml-auto hidden text-[var(--color-text-body)] group-hover:text-foreground sm:block"
                   />
                 </span>
                 <span className="text-2xl font-semibold tracking-tight tabular-nums sm:text-3xl">
@@ -107,7 +109,7 @@ export async function RecentOrders() {
           Đơn gần đây
         </h2>
         {recent.data.length === 0 ? (
-          <div className="flex flex-col items-center gap-3 px-4 py-12 text-center text-sm text-zinc-600">
+          <div className="flex flex-col items-center gap-3 px-4 py-12 text-center text-sm text-[var(--color-text-body)]">
             <Inbox aria-hidden size={28} strokeWidth={1.5} />
             Chưa có đơn trong phạm vi này.
           </div>
@@ -131,7 +133,7 @@ export async function RecentOrders() {
                     </Link>
                     <p className="font-medium">{order.customer_name}</p>
                     <time
-                      className="text-xs text-zinc-600"
+                      className="text-xs text-[var(--color-text-body)]"
                       dateTime={order.created_at}
                     >
                       {displayTime.format(new Date(order.created_at))}
@@ -146,7 +148,7 @@ export async function RecentOrders() {
                           (checkout.checkout_items.length - 1) +
                           ' mục khác'}
                     </p>
-                    <p className="text-xs text-zinc-600">
+                    <p className="text-xs text-[var(--color-text-body)]">
                       {checkout
                         ? orderQuantity(order.quantity, checkout) +
                           ' sản phẩm · COD ' +

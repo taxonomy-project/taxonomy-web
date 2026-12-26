@@ -314,7 +314,7 @@ export function CheckoutPage({
           maxLength={300}
         />
         <PillTextarea
-          label="Ghi chú giao hàng (không bắt buộc)"
+          label="Ghi chú cho shop/ shipper"
           id="note"
           name="note"
           maxLength={500}
@@ -347,7 +347,7 @@ export function CheckoutPage({
             <div className="min-w-40 flex-1">
               <PillInput
                 id="voucher"
-                label="Mã giảm giá"
+                label="Sử dụng mã giảm giá"
                 value={code}
                 onChange={(e) => {
                   setCode(e.target.value);

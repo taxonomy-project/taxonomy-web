@@ -73,7 +73,7 @@ export default async function HomePage() {
           </HomeBannerLink>
         </section>
       ) : (
-        <section className="relative bg-gradient-to-br from-[var(--color-brand-green)] via-[#3f6a29] to-[var(--color-brand-brown)] text-white">
+        <section className="relative bg-gradient-to-br from-[var(--color-brand-green)] to-[var(--color-brand-brown)] text-white">
           <div className="mx-auto grid max-w-[var(--container-max)] items-center gap-10 px-4 py-14 sm:px-8 lg:grid-cols-[1.15fr_0.85fr] lg:py-20">
             <div className="space-y-6">
               <p className="inline-flex items-center rounded-full bg-white/15 px-4 py-1.5 text-xs font-extrabold tracking-widest text-[var(--color-brand-yellow)] uppercase backdrop-blur-xs">
@@ -137,7 +137,7 @@ export default async function HomePage() {
       {rows.length > 0 && (
         <section className="mx-auto max-w-[var(--container-max)] px-4 py-16 sm:px-8 lg:py-20">
           <SectionHeading
-            title="Danh mục sản phẩm"
+            title="Khám phá danh mục sản phẩm"
 
             className="mb-10 sm:mb-12"
           />
@@ -148,7 +148,7 @@ export default async function HomePage() {
       <section className="bg-[var(--color-brand-yellow-soft)] py-16 lg:py-20">
         <div className="mx-auto max-w-[var(--container-max)] px-4 sm:px-8">
           <SectionHeading
-            title="Cam kết từ FUWA3E"
+            title="Cam kết của FUWA3E"
             subtitle="4 chuẩn mực xuyên suốt từ nông trại vỏ dứa Thanh Hóa đến từng giọt sản phẩm trên tay gia đình bạn."
             className="mb-10 sm:mb-12"
           />
@@ -249,7 +249,7 @@ export default async function HomePage() {
       {/* Section 07: Chứng nhận kiểm định */}
       <section className="mx-auto max-w-[var(--container-max)] px-4 py-16 sm:px-8 lg:py-20">
         <SectionHeading
-          title="Chứng nhận chất lượng & an toàn"
+          title="Chứng nhận và Giải thưởng"
           subtitle="Được kiểm chứng độc lập bởi các tổ chức uy tín trong nước và quốc tế."
           className="mb-10 sm:mb-12"
         />
@@ -287,7 +287,7 @@ export default async function HomePage() {
           id="deal-hot"
           className="mx-auto max-w-[var(--container-max)] space-y-8 px-4 py-16 sm:px-8 lg:py-20"
         >
-          <SectionHeading title="Ưu đãi nổi bật" />
+          <SectionHeading title="Deal HOT!!!" />
           <OfferBanners offers={offers} />
           <div className="text-center">
             <Link
@@ -349,7 +349,7 @@ export default async function HomePage() {
       {/* Section 11: Tin tức & Cẩm nang */}
       <section className="mx-auto max-w-[var(--container-max)] px-4 py-16 sm:px-8 lg:py-20">
         <SectionHeading
-          title="Tin tức & Cẩm nang sống xanh"
+          title="Bài viết mới nhất"
           subtitle="Kiến thức đọc nhãn thành phần, mẹo vệ sinh nhà cửa an toàn và câu chuyện hành trình tái sinh vỏ dứa."
           className="mb-10 sm:mb-12"
         />

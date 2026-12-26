@@ -1,4 +1,5 @@
 'use client';
+import { normalizeSearchText } from '@/lib/normalize-search-text';
 import { useRef, useState } from 'react';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import {
@@ -39,7 +40,12 @@ export function ProductList({
     const variant = cheapest(product);
     return !!variant && priceRange(variant.price) === code;
   }
-  const visible = products.filter(
+  const term = params.get('q')?.trim().slice(0, 100);
+  const keyword = normalizeSearchText(term ?? '');
+  const matches = keyword
+    ? products.filter((p) => normalizeSearchText(p.name).includes(keyword))
+    : products;
+  const visible = matches.filter(
     (product) =>
       !selected.length || selected.some((code) => matchPrice(product, code)),
   );
@@ -73,6 +79,18 @@ export function ProductList({
           Bộ lọc {selected.length > 0 ? '(' + selected.length + ')' : ''}
         </FuwaButton>
       </div>
+      {term && (
+        <button
+          className="mb-5 max-w-full wrap-anywhere text-left font-semibold underline"
+          onClick={() => {
+            const query = new URLSearchParams(params);
+            query.delete('q');
+            router.push(query.size ? path + '?' + query : path);
+          }}
+        >
+          Bỏ tìm kiếm “{term}” ×
+        </button>
+      )}
       {applied.length > 0 && (
         <div className="mb-6 flex flex-wrap items-center gap-3">
           {applied.map(({ code, label }) => (
@@ -100,9 +118,11 @@ export function ProductList({
       ) : (
         <div className="space-y-5 bg-[var(--color-bg-subtle)] px-4 py-16 text-center">
           <p>
-            {products.length
-              ? 'Không có sản phẩm phù hợp với bộ lọc này.'
-              : 'Chưa có sản phẩm đang bán.'}
+            {!matches.length && term
+              ? 'Không tìm thấy sản phẩm phù hợp.'
+              : products.length
+                ? 'Không có sản phẩm phù hợp với bộ lọc này.'
+                : 'Chưa có sản phẩm đang bán.'}
           </p>
           {selected.length > 0 && (
             <FuwaButton variant="solid-green" onClick={() => apply([])}>
@@ -127,7 +147,7 @@ export function ProductList({
           functionGroups={[]}
           priceOptions={DEFAULT_PRICE_OPTIONS.map((o) => ({
             ...o,
-            count: products.filter((p) => matchPrice(p, o.code)).length,
+            count: matches.filter((p) => matchPrice(p, o.code)).length,
           }))}
           onToggleFunction={() => {}}
           onTogglePrice={(code) => setDraft(toggle(draft, code))}

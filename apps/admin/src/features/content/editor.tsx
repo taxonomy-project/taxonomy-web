@@ -317,7 +317,7 @@ export function Editor({
               {kind === 'seo' && (
                 <div className="rounded-md bg-background p-4 break-words">
                   <small>{draft.path}</small>
-                  <p className="text-xl text-blue-800">
+                  <p className="text-xl text-[var(--color-brand-green)]">
                     {draft.title || 'Tiêu đề SEO'}
                   </p>
                   <p className="text-sm">{draft.description}</p>
@@ -389,7 +389,7 @@ export function Editor({
         </fieldset>
       )}
       {error && (
-        <p role="alert" className="text-sm text-red-800">
+        <p role="alert" className="text-sm text-[var(--color-error)]">
           {error}
         </p>
       )}
@@ -419,7 +419,7 @@ export function Editor({
           <Button
             disabled={pending}
             variant="outline"
-            className="text-red-800"
+            className="text-[var(--color-error)]"
             onClick={() => save(false, true)}
           >
             <Trash2 size={16} />

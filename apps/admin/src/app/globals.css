@@ -4,13 +4,13 @@
 
 :root {
   color-scheme: light;
-  --background: #ffffff;
-  --foreground: #18181b;
-  --primary: #18181b;
-  --primary-foreground: #fafafa;
-  --accent: #f4f4f5;
-  --input: #a1a1aa;
-  --border: #e4e4e7;
+  --background: var(--color-bg-page);
+  --foreground: var(--color-text-body);
+  --primary: var(--color-text-body);
+  --primary-foreground: var(--color-bg-surface);
+  --accent: var(--color-bg-subtle);
+  --input: var(--color-text-body);
+  --border: var(--color-border-default);
 }
 @theme inline {
   --color-background: var(--background);
@@ -26,7 +26,7 @@ body {
   background: var(--background);
 }
 :focus-visible {
-  outline: 2px solid #0369a1;
+  outline: 2px solid var(--color-brand-green);
   outline-offset: 3px;
 }
 .portal {
@@ -47,7 +47,7 @@ body {
     textarea,
     select
   ) {
-  background-color: white;
+  background-color: var(--color-bg-surface);
 }
 .admin-title,
 .portal h1 {
@@ -71,7 +71,7 @@ body {
 .admin-table thead,
 .portal table thead tr {
   background: var(--primary);
-  color: white;
+  color: var(--color-bg-surface);
 }
 .admin-table :is(th, td) {
   padding: 0.9rem 1rem;

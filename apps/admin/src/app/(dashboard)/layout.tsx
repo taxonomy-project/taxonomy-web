@@ -51,7 +51,7 @@ export default async function DashboardLayout({
               <p title={user.email} className="truncate text-sm font-semibold">
                 {user.email ?? user.id}
               </p>
-              <p className="text-xs text-zinc-600">
+              <p className="text-xs text-[var(--color-text-body)]">
                 {adminScope() === 'test'
                   ? 'Dữ liệu thử nghiệm'
                   : 'Dữ liệu chính thức'}

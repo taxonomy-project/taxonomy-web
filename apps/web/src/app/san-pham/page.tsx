@@ -64,7 +64,7 @@ export default async function ProductHub() {
         <div className="mx-auto max-w-[var(--container-max)] space-y-16 px-[var(--container-pad)] py-12 lg:py-20">
           {categories.length > 0 && (
             <section>
-              <SectionHeading title="Danh mục sản phẩm" />
+              <SectionHeading title="Danh mục theo nhu cầu" />
               <div className="mt-8 grid gap-6 md:grid-cols-3">
                 {categories.map(({ key, label, count, href, imageUrl }, i) => (
                   <NeedPosterCard

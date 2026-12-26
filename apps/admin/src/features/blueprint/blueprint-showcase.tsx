@@ -45,39 +45,18 @@ interface BlueprintShowcaseProps {
 
 const COLOR_SWATCHES = [
   { token: '--color-brand-yellow', hex: '#F9CC26', label: 'Vàng chính' },
-  {
-    token: '--color-brand-yellow-hover',
-    hex: '#E5B81A',
-    label: 'Vàng hover',
-  },
+  { token: '--color-bg-page', hex: '#FDFEFD', label: 'Trắng chính' },
+  { token: '--color-brand-brown', hex: '#552C2D', label: 'Nâu chính' },
+  { token: '--color-text-body', hex: '#635E5E', label: 'Nội dung 1' },
+  { token: '--color-brand-green', hex: '#4E7A33', label: 'Xanh chính' },
   {
     token: '--color-brand-yellow-soft',
     hex: '#FFF8DB',
-    label: 'Vàng nhạt',
+    label: 'Vàng nhạt chính',
   },
-  { token: '--color-brand-green', hex: '#4E7A33', label: 'Xanh chính' },
-  {
-    token: '--color-brand-green-hover',
-    hex: '#3F6528',
-    label: 'Xanh hover',
-  },
-  {
-    token: '--color-brand-green-light',
-    hex: '#A9CB87',
-    label: 'Xanh nhạt USP',
-  },
-  {
-    token: '--color-brand-green-tint',
-    hex: '#F5FAF0',
-    label: 'Xanh tint',
-  },
-  { token: '--color-brand-brown', hex: '#552C2D', label: 'Nâu chính' },
-  { token: '--color-bg-page', hex: '#FDFEFD', label: 'Nền trang' },
-  { token: '--color-bg-subtle', hex: '#F5F5F5', label: 'Nền subtle' },
-  { token: '--color-text-strong', hex: '#1F2E1A', label: 'Text strong' },
-  { token: '--color-text-body', hex: '#635E5E', label: 'Text body' },
-  { token: '--color-text-muted', hex: '#9D9D9D', label: 'Text muted' },
-  { token: '--color-sale', hex: '#FF383C', label: 'Giá sale' },
+  { token: '--color-brand-green-light', hex: '#A9CB87', label: 'Color' },
+  { token: '--color-bg-surface', hex: '#FFFFFF', label: 'Color 2' },
+  { token: '--color-bg-subtle', hex: '#F5F5F5', label: 'Trắng bổ trợ' },
 ];
 
 const DEMO_REVIEWS: CustomerReviewItem[] = [
@@ -244,7 +223,7 @@ export function BlueprintShowcase({ adminLabel }: BlueprintShowcaseProps) {
   return (
     <div className="fuwa-scope min-h-dvh bg-[var(--color-bg-page)]">
       {/* Top Dev Banner */}
-      <div className="sticky top-0 z-40 border-b border-[var(--color-border-subtle)] bg-[#1f2e1a] text-white">
+      <div className="sticky top-0 z-40 border-b border-[var(--color-border-subtle)] bg-[var(--color-brand-brown)] text-white">
         <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-8">
           <div className="flex flex-wrap items-center gap-3">
             <span className="rounded bg-[var(--color-brand-yellow)] px-2.5 py-0.5 text-xs font-extrabold text-[var(--color-brand-brown)] uppercase">
@@ -265,7 +244,7 @@ export function BlueprintShowcase({ adminLabel }: BlueprintShowcaseProps) {
         </div>
 
         {/* Quick Section Nav */}
-        <div className="border-t border-white/10 bg-[#273921]">
+        <div className="border-t border-white/10 bg-[var(--color-text-body)]">
           <div className="mx-auto flex max-w-[1440px] items-center gap-2 overflow-x-auto px-4 py-2 sm:px-8">
             {NAV_SECTIONS.map((sec) => (
               <a
@@ -313,7 +292,7 @@ export function BlueprintShowcase({ adminLabel }: BlueprintShowcaseProps) {
                   className="group flex cursor-pointer flex-col overflow-hidden rounded-[var(--radius-sm)] border border-[var(--color-border-subtle)] text-left transition hover:-translate-y-0.5 hover:shadow-sm"
                 >
                   <span
-                    className="h-14 w-full border-b border-black/5"
+                    className="h-14 w-full border-b border-[var(--color-brand-brown)]/5"
                     style={{ backgroundColor: swatch.hex }}
                   />
                   <span className="space-y-0.5 p-2.5">

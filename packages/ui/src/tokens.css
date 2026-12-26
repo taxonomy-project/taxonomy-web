@@ -1,35 +1,37 @@
 /* FUWA3E Design System Tokens — Single Source of Truth (docs/design.md §2.4) */
 
 :root {
-  /* Brand Colors */
+  /* Approved Figma variables. Semantic roles inherit these nine colors. */
   --color-brand-yellow: #f9cc26;
-  --color-brand-yellow-hover: #e5b81a;
-  --color-brand-yellow-soft: #fff8db;
-  --color-brand-green: #4e7a33;
-  --color-brand-green-hover: #3f6528;
-  --color-brand-green-light: #a9cb87;
-  --color-brand-green-tint: #f5faf0;
-  --color-brand-brown: #552c2d;
-
-  /* Neutral & Surfaces */
   --color-bg-page: #fdfefd;
+  --color-brand-brown: #552c2d;
+  --color-text-body: #635e5e;
+  --color-brand-green: #4e7a33;
+  --color-brand-yellow-soft: #fff8db;
+  --color-brand-green-light: #a9cb87;
   --color-bg-surface: #ffffff;
   --color-bg-subtle: #f5f5f5;
-  --color-bg-muted: #ededed;
-  --color-text-strong: #1f2e1a;
-  --color-text-body: #635e5e;
-  --color-text-secondary: #5c6659;
-  --color-text-muted: #9d9d9d;
-  --color-border-subtle: #d6e0d1;
-  --color-border-default: #d9d9d9;
-  --color-border-strong: #552c2d;
 
-  /* Semantic */
-  --color-sale: #ff383c;
-  --color-success: #4e7a33;
-  --color-warning: #f9cc26;
-  --color-overlay: rgba(99, 94, 94, 0.65);
-  --gradient-cta-promo: linear-gradient(90deg, #4e7a33 0%, #a9cb87 100%);
+  --color-brand-yellow-hover: var(--color-brand-yellow-soft);
+  --color-brand-green-hover: var(--color-brand-brown);
+  --color-brand-green-tint: var(--color-bg-subtle);
+  --color-bg-muted: var(--color-bg-subtle);
+  --color-text-strong: var(--color-brand-brown);
+  --color-text-secondary: var(--color-text-body);
+  --color-text-muted: var(--color-text-body);
+  --color-border-subtle: var(--color-brand-green-light);
+  --color-border-default: var(--color-brand-green-light);
+  --color-border-strong: var(--color-brand-brown);
+  --color-sale: var(--color-brand-brown);
+  --color-success: var(--color-brand-green);
+  --color-warning: var(--color-brand-yellow);
+  --color-error: var(--color-brand-brown);
+  --color-overlay: color-mix(in srgb, var(--color-text-body) 65%, transparent);
+  --gradient-cta-promo: linear-gradient(
+    90deg,
+    var(--color-brand-green),
+    var(--color-brand-green-light)
+  );
 
   /* Typography */
   --font-sans:
@@ -59,14 +61,18 @@
   --radius-pill: 9999px;
 
   /* Shadows */
-  --shadow-nav: 0 4px 12px rgba(0, 0, 0, 0.08);
-  --shadow-card: 8px 8px 15px 4px rgba(0, 0, 0, 0.1);
-  --shadow-popover: 0 12px 32px rgba(31, 46, 26, 0.14);
-  --shadow-sticky-bottom: 0 -4px 12px rgba(0, 0, 0, 0.12);
+  --shadow-nav: 0 4px 12px
+    color-mix(in srgb, var(--color-brand-brown) 8%, transparent);
+  --shadow-card: 8px 8px 15px 4px
+    color-mix(in srgb, var(--color-brand-brown) 10%, transparent);
+  --shadow-popover: 0 12px 32px
+    color-mix(in srgb, var(--color-brand-brown) 14%, transparent);
+  --shadow-sticky-bottom: 0 -4px 12px
+    color-mix(in srgb, var(--color-brand-brown) 12%, transparent);
 
   /* Layout */
-  --header-announcement-h: 40px;
-  --header-navbar-h: 76px;
+  --header-announcement-h: 44px;
+  --header-navbar-h: 88px;
   --container-max: 1440px;
   --container-pad: clamp(16px, 4.5vw, 80px);
 
@@ -79,7 +85,7 @@
 
 .fuwa-scope {
   font-family: var(--font-sans);
-  color: var(--color-text-strong);
+  color: var(--color-text-body);
   background-color: var(--color-bg-page);
 }
 
@@ -97,4 +103,16 @@
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+@theme inline {
+  --color-white: var(--color-bg-surface);
+  --shadow-xs: 0 1px 2px
+    color-mix(in srgb, var(--color-brand-brown) 6%, transparent);
+  --shadow-sm: 0 2px 4px
+    color-mix(in srgb, var(--color-brand-brown) 8%, transparent);
+  --shadow-md: var(--shadow-nav);
+  --shadow-lg: var(--shadow-card);
+  --shadow-xl: var(--shadow-popover);
+  --shadow-2xl: var(--shadow-popover);
 }

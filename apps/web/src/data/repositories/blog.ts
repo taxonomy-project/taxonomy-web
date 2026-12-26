@@ -1,3 +1,4 @@
+import { normalizeSearchText } from '../../lib/normalize-search-text';
 import { cache } from 'react';
 import { publishedEntries, type PublishedEntry } from '../../lib/cms';
 import {
@@ -121,16 +122,6 @@ export interface PaginatedArticlesResult {
   page: number;
   pageSize: number;
   totalPages: number;
-}
-
-function normalizeSearchText(input: string): string {
-  return input
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/đ/g, 'd')
-    .replace(/Đ/g, 'D')
-    .toLowerCase()
-    .trim();
 }
 
 export async function getBlogHubData() {

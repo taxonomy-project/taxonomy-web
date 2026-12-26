@@ -65,7 +65,7 @@ export const HOME_CONTENT: HomeContentData = {
   hero: {
     brandMark: 'FUWA3E',
     eyebrow: 'ECO-ENZYME LÊN MEN 90 NGÀY TỪ VỎ DỨA THANH HÓA',
-    slogan: 'Sạch sâu từ vỏ dứa — An toàn cho cả nhà',
+    slogan: 'Sạch sâu từ vỏ dứa An toàn cho cả nhà',
     description:
       'Chế phẩm tẩy rửa sinh học thế hệ mới kết hợp hệ enzyme tự nhiên cùng tinh dầu thực vật. Làm sạch hiệu quả, dịu nhẹ cho da nhạy cảm và góp phần làm sạch nguồn nước sinh hoạt.',
     primaryCta: {
@@ -93,7 +93,7 @@ export const HOME_CONTENT: HomeContentData = {
     {
       id: 'commit-ferment',
       number: '01',
-      title: '90 ngày lên men chuẩn hóa',
+      title: 'Có nguồn gốc từ thiên nhiên',
       description:
         'Thu gom vỏ dứa tươi từ nông trại Thanh Hóa, lên men tự nhiên đủ 90 ngày để đạt hoạt lực enzyme ổn định.',
     },
@@ -107,7 +107,7 @@ export const HOME_CONTENT: HomeContentData = {
     {
       id: 'commit-eco',
       number: '03',
-      title: 'Làm sạch cả đường ống nước',
+      title: 'Thân thiện với môi trường',
       description:
         'Hệ vi sinh và enzyme tiếp tục phân giải cặn hữu cơ trong đường ống, giảm mùi hôi cống rãnh và hạn chế ô nhiễm nguồn nước.',
     },
@@ -120,8 +120,8 @@ export const HOME_CONTENT: HomeContentData = {
     },
   ],
   ecoEnzyme: {
-    badge: 'SỨC MẠNH CỦA ECO-ENZYMES',
-    title: 'Khi thiên nhiên tự giải quyết vết bẩn cứng đầu',
+    badge: 'SỨC MẠNH CỦA ENZYMES',
+    title: 'Điều gì làm nên sự khác biệt của eco-enzymes?',
     description:
       'Eco-Enzyme là dung dịch sinh học giàu các nhóm enzyme tự nhiên (Amylase, Protease, Lipase, Pectinase) sinh ra từ quá trình lên men vỏ dứa. Thay vì bào mòn bề mặt bằng hóa chất mạnh, enzyme cắt nhỏ liên kết dầu mỡ và vết bẩn hữu cơ để nước cuốn trôi nhẹ nhàng.',
     bullets: [
@@ -177,8 +177,8 @@ export const HOME_CONTENT: HomeContentData = {
     },
   ],
   rebirthStory: {
-    eyebrow: 'HÀNH TRÌNH TÁI SINH TỪ PHỤ PHẨM NÔNG NGHIỆP',
-    title: 'Đãi “rác” tìm vàng trên những cánh đồng dứa Thanh Hóa',
+    eyebrow: 'Hành trình tái sinh từ vỏ dứa',
+    title: 'ĐÃI “RÁC” TÌM VÀNG Ở NHỮNG CÁNH ĐỒNG THANH HÓA',
     description:
       'Khởi đầu từ trăn trở trước hàng trăm tấn vỏ dứa bị bỏ lại sau mỗi mùa chế biến nông sản, FUWA3E biến phụ phẩm tưởng chừng bỏ đi thành chế phẩm sinh học lành tính — tạo thêm thu nhập cho nông dân và bảo vệ hệ sinh thái nước.',
     highlights: [

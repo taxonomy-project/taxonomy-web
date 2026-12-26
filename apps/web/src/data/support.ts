@@ -11,7 +11,7 @@ export const SUPPORT_SUB_NAV_ITEMS: SubNavItem[] = [
   },
   {
     key: 'chinh-sach-ban-hang',
-    label: 'Chính sách bán hàng',
+    label: 'Chính sách mua hàng',
     href: ROUTES.POLICY('chinh-sach-ban-hang'),
   },
   {
@@ -160,7 +160,7 @@ export const POLICY_PAGES: Record<PolicyRouteSlug, PolicyPage> = {
   },
   'chinh-sach-ban-hang': {
     slug: 'chinh-sach-ban-hang',
-    title: 'Chính sách bán hàng & Vận chuyển',
+    title: 'Chính sách mua hàng & Vận chuyển',
     subtitle:
       'Quy định minh bạch về giá niêm yết, ưu đãi vận chuyển, thời gian giao hàng và quyền lợi đổi trả dành cho khách hàng mua sắm tại FUWA3E.',
     updatedAt: '2026-12-19',

@@ -39,7 +39,7 @@ const ABOUT_LINKS = [
 const SUPPORT_LINKS = [
   { label: 'Hỏi đáp (FAQ)', href: '/chinh-sach/hoi-dap' },
   { label: 'Hướng dẫn mua hàng', href: '/chinh-sach/huong-dan-mua-hang' },
-  { label: 'Chính sách bán hàng', href: '/chinh-sach/chinh-sach-ban-hang' },
+  { label: 'Chính sách mua hàng', href: '/chinh-sach/chinh-sach-ban-hang' },
   {
     label: 'Chính sách giải quyết khiếu nại',
     href: '/chinh-sach/giai-quyet-khieu-nai',

@@ -55,7 +55,10 @@ export default async function AboutMissionPage() {
       </section>
 
       {/* 3 Pillars: Tầm nhìn / Sứ mệnh / Giá trị cốt lõi */}
-      <section className="mx-auto max-w-[var(--container-max)] space-y-12 px-4 py-16 sm:px-8 lg:py-20">
+      <section
+        id="cam-ket"
+        className="scroll-mt-28 mx-auto max-w-[var(--container-max)] space-y-12 px-4 py-16 sm:px-8 lg:py-20"
+      >
         <SectionHeading
           title="3 Trụ cột định hướng FUWA3E"
           subtitle="Kim chỉ nam cho từng công thức sản phẩm, quy trình sản xuất và dịch vụ khách hàng."

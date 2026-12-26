@@ -25,7 +25,10 @@ export function ProductImage({
           className="object-contain"
         />
       ) : (
-        <ImageIcon aria-label="Chưa có ảnh" className="text-zinc-400" />
+        <ImageIcon
+          aria-label="Chưa có ảnh"
+          className="text-[var(--color-text-body)]"
+        />
       )}
     </div>
   );
@@ -81,7 +84,7 @@ export function ProductPreview({
           <Button
             type="button"
             disabled
-            className="bg-yellow-400 text-black disabled:opacity-100"
+            className="bg-[var(--color-brand-yellow)] text-[var(--color-brand-brown)] disabled:opacity-100"
           >
             Mua ngay
           </Button>

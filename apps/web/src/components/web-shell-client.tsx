@@ -1,9 +1,10 @@
 'use client';
 
-import type { ReactNode } from 'react';
+import { useRef, type ReactNode } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import {
   AnnouncementBar,
+  FuwaButton,
   DEFAULT_NAV_ITEMS,
   type NavItem,
   SiteFooter,
@@ -27,6 +28,7 @@ export function WebShellClient({
   announcements: string[];
   footer: NavItem[];
 }) {
+  const search = useRef<HTMLDialogElement>(null);
   const pathname = usePathname();
   const router = useRouter();
   const { user, logout } = useAuth();
@@ -70,6 +72,13 @@ export function WebShellClient({
       <AnnouncementBar messages={announcements} />
 
       <SiteNavbar
+        showSearch
+        layout={
+          navigation.length && navigation.length !== 5
+            ? 'left-logo'
+            : 'centered-logo'
+        }
+        onSearchClick={() => search.current?.showModal()}
         className={
           navigation.length
             ? '[&_nav]:min-w-0 [&_nav]:overflow-x-auto [&_a]:wrap-anywhere'
@@ -98,6 +107,50 @@ export function WebShellClient({
         onCartClick={() => router.push(ROUTES.CART)}
       />
 
+      <dialog
+        ref={search}
+        aria-labelledby="product-search-title"
+        className="m-auto w-[min(30rem,94vw)] rounded-[var(--radius-lg)] bg-white p-6 text-[var(--color-brand-brown)] backdrop:bg-[var(--color-overlay)]"
+      >
+        <form
+          role="search"
+          action={ROUTES.PRODUCTS_ALL}
+          onSubmit={(event) => {
+            event.preventDefault();
+            const q = String(
+              new FormData(event.currentTarget).get('q') ?? '',
+            ).trim();
+            if (!q) return;
+            search.current?.close();
+            router.push(ROUTES.PRODUCTS_ALL + '?' + new URLSearchParams({ q }));
+          }}
+        >
+          <label
+            id="product-search-title"
+            htmlFor="product-query"
+            className="font-bold"
+          >
+            Tìm kiếm sản phẩm
+          </label>
+          <input
+            type="search"
+            id="product-query"
+            name="q"
+            required
+            pattern=".*\S.*"
+            maxLength={100}
+            className="my-4 min-h-11 w-full rounded-full border px-4"
+          />
+          <div className="flex flex-wrap justify-end gap-4">
+            <button type="button" onClick={() => search.current?.close()}>
+              Đóng
+            </button>
+            <FuwaButton variant="solid-green" type="submit">
+              Tìm kiếm
+            </FuwaButton>
+          </div>
+        </form>
+      </dialog>
       <main id="main" className="w-full flex-1">
         {children}
       </main>

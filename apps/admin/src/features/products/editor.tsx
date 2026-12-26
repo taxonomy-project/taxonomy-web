@@ -76,7 +76,7 @@ export function ProductEditor({ categories, entry }: Props) {
           <Link href="/seo">Cài đặt SEO</Link>
         </Button>
       </div>
-      <p className="text-sm text-zinc-600">
+      <p className="text-sm text-[var(--color-text-body)]">
         {entry && (
           <strong>
             {entry.product.published ? 'Đã xuất bản. ' : 'Bản nháp. '}

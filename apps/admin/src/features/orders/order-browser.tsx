@@ -219,11 +219,11 @@ export function OrderBrowser({
             key={s}
           >
             <span>{orderStatusLabels[s]}</span>
-            <div className="h-3 overflow-hidden rounded-full bg-black/5">
+            <div className="h-3 overflow-hidden rounded-full bg-[var(--color-brand-brown)]/5">
               <div
                 className={
                   s === 'contacted'
-                    ? 'h-full rounded-full bg-amber-400'
+                    ? 'h-full rounded-full bg-[var(--color-brand-yellow)]'
                     : 'h-full rounded-full bg-primary'
                 }
                 style={{

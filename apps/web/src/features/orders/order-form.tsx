@@ -9,9 +9,9 @@ import { getIdentity, track } from '@/features/analytics/tracking';
 import { submitOrder } from './actions';
 
 const inputClass =
-  'w-full rounded-md border border-emerald-950/30 bg-white px-3 py-2';
+  'w-full rounded-md border border-[var(--color-brand-green)]/30 bg-white px-3 py-2';
 const buttonClass =
-  'rounded-md bg-emerald-800 px-4 py-2.5 font-semibold text-white hover:bg-emerald-900 disabled:opacity-60';
+  'rounded-md bg-[var(--color-brand-green)] px-4 py-2.5 font-semibold text-white hover:bg-[var(--color-brand-green-hover)] disabled:opacity-60';
 const fields = [
   {
     key: 'name',
@@ -128,7 +128,10 @@ export function OrderForm({
 
   if (orderId)
     return (
-      <section role="status" className="rounded-xl bg-emerald-100 p-6">
+      <section
+        role="status"
+        className="rounded-xl bg-[var(--color-brand-yellow-soft)] p-6"
+      >
         <h2 className="text-xl font-semibold">Đã nhận đăng ký</h2>
         <p className="mt-2 break-all text-sm">Mã đăng ký {orderId}</p>
       </section>
@@ -140,7 +143,7 @@ export function OrderForm({
         void handleSubmit(saveOrder)(event);
       }}
       noValidate
-      className="space-y-4 rounded-xl border border-emerald-950/15 bg-white p-5 sm:p-7"
+      className="space-y-4 rounded-xl border border-[var(--color-brand-green)]/15 bg-white p-5 sm:p-7"
     >
       <h2 className="text-xl font-semibold">Đăng ký sản phẩm</h2>
       <input type="hidden" {...register('productId')} />
@@ -179,7 +182,7 @@ export function OrderForm({
         <p
           id="order-quantity-error"
           role="alert"
-          className="text-sm text-red-800"
+          className="text-sm text-[var(--color-error)]"
         >
           Nhập số nguyên từ 1 đến {maximumQuantity}.
         </p>
@@ -216,7 +219,7 @@ export function OrderForm({
                 <p
                   id={'error-' + key}
                   role="alert"
-                  className="text-sm text-red-800"
+                  className="text-sm text-[var(--color-error)]"
                 >
                   {errors[key].message}
                 </p>
@@ -233,12 +236,12 @@ export function OrderForm({
             />
           </label>
           {errors.note && (
-            <p role="alert" className="text-sm text-red-800">
+            <p role="alert" className="text-sm text-[var(--color-error)]">
               {errors.note.message}
             </p>
           )}
           {errors.root && (
-            <p role="alert" className="text-sm text-red-800">
+            <p role="alert" className="text-sm text-[var(--color-error)]">
               {errors.root.message}
             </p>
           )}
