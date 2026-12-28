@@ -1,6 +1,12 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { BlogCategoryCard, FuwaButton, SectionHeading } from '@taxonomy/ui';
+import {
+  BlogCategoryCard,
+  fuwaButtonClasses,
+  SectionHeading,
+} from '@taxonomy/ui';
+import { PageTracking, TrackedLink } from '@/features/analytics/tracking';
+import { analyticsEnabled } from '@/lib/supabase';
 import { getBlogHubData } from '@/data/repositories/blog';
 import { ROUTES } from '@/lib/routes';
 
@@ -17,8 +23,11 @@ export default async function BlogHubPage() {
   const { featured, latest, categories, totalArticles } =
     await getBlogHubData();
 
+  const trackingOn = analyticsEnabled();
+
   return (
     <div className="w-full">
+      {trackingOn && <PageTracking page="content" />}
       {/* 02_Bài viết nổi bật & Bài viết mới nhất */}
       <section className="mx-auto max-w-[var(--container-max)] px-4 py-12 sm:px-8 lg:py-16">
         <div className="grid gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:gap-10">
@@ -113,11 +122,17 @@ export default async function BlogHubPage() {
             </div>
 
             <div className="flex justify-start">
-              <Link href={ROUTES.BLOG_ALL}>
-                <FuwaButton variant="solid-green" size="md">
-                  KHÁM PHÁ TOÀN BỘ {totalArticles} BÀI VIẾT
-                </FuwaButton>
-              </Link>
+              <TrackedLink
+                ctaId="explore"
+                trackingEnabled={trackingOn}
+                href={ROUTES.BLOG_ALL}
+                className={fuwaButtonClasses({
+                  variant: 'solid-green',
+                  size: 'md',
+                })}
+              >
+                KHÁM PHÁ TOÀN BỘ {totalArticles} BÀI VIẾT
+              </TrackedLink>
             </div>
           </div>
         </div>
