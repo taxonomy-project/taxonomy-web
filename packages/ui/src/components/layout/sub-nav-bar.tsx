@@ -37,41 +37,43 @@ export function SubNavBar({
       aria-label="Điều hướng phụ"
       className={cn('w-full', TONE_CLASSES[tone], className)}
     >
-      <div className="mx-auto flex max-w-[var(--container-max)] items-center justify-start gap-6 overflow-x-auto px-4 py-3.5 sm:justify-center sm:gap-10 sm:px-8">
-        {items.map((item) => {
-          const isActive = item.key === activeKey;
-          const sharedClass = cn(
-            'relative shrink-0 pb-1 text-sm font-bold whitespace-nowrap transition-colors sm:text-base',
-            isActive
-              ? 'text-[var(--color-brand-green)] after:absolute after:right-0 after:bottom-0 after:left-0 after:h-[2.5px] after:rounded-full after:bg-[var(--color-brand-green)]'
-              : 'text-[var(--color-text-body)] hover:text-[var(--color-brand-green)]',
-          );
+      <div className="mx-auto max-w-[var(--container-max)] overflow-x-auto px-4 py-3.5 sm:px-8">
+        <div className="mx-auto flex w-max items-center gap-6 sm:gap-10">
+          {items.map((item) => {
+            const isActive = item.key === activeKey;
+            const sharedClass = cn(
+              'relative shrink-0 pb-1 text-sm font-bold whitespace-nowrap transition-colors sm:text-base',
+              isActive
+                ? 'text-[var(--color-brand-green)] after:absolute after:right-0 after:bottom-0 after:left-0 after:h-[2.5px] after:rounded-full after:bg-[var(--color-brand-green)]'
+                : 'text-[var(--color-text-body)] hover:text-[var(--color-brand-green)]',
+            );
 
-          if (item.href && !onSelect) {
+            if (item.href && !onSelect) {
+              return (
+                <a
+                  key={item.key}
+                  href={item.href}
+                  aria-current={isActive ? 'page' : undefined}
+                  className={sharedClass}
+                >
+                  {item.label}
+                </a>
+              );
+            }
+
             return (
-              <a
+              <button
                 key={item.key}
-                href={item.href}
+                type="button"
+                onClick={() => onSelect?.(item.key)}
                 aria-current={isActive ? 'page' : undefined}
                 className={sharedClass}
               >
                 {item.label}
-              </a>
+              </button>
             );
-          }
-
-          return (
-            <button
-              key={item.key}
-              type="button"
-              onClick={() => onSelect?.(item.key)}
-              aria-current={isActive ? 'page' : undefined}
-              className={sharedClass}
-            >
-              {item.label}
-            </button>
-          );
-        })}
+          })}
+        </div>
       </div>
     </nav>
   );
