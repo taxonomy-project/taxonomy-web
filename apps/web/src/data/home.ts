@@ -1,19 +1,26 @@
 import type { PressQuote } from '@taxonomy/ui';
-import { createPlaceholderImage } from '../lib/placeholder-image';
 import { ROUTES } from '../lib/routes';
+
+export interface HomeCategoryBottle {
+  slug: string;
+  name: string;
+  description: string;
+  src: string;
+  alt: string;
+  href: string;
+}
 
 export interface HomeCategoryRow {
   slug: string;
-  indexLabel: string;
   title: string;
   description: string;
-  highlights: string[];
   href: string;
-  imageUrl: string;
+  bottles: HomeCategoryBottle[];
 }
 
 export interface HomeCommitmentItem {
   id: string;
+  iconUrl: string;
   number: string;
   title: string;
   description: string;
@@ -25,6 +32,7 @@ export interface HomeCertificationBadge {
   fullName: string;
   year: string;
   href: string;
+  imageUrl: string;
 }
 
 export interface HomeContentData {
@@ -61,13 +69,157 @@ export interface HomeContentData {
   pressQuotes: PressQuote[];
 }
 
+export const HOME_CATEGORY_ROWS: HomeCategoryRow[] = [
+  {
+    slug: 've-sinh-nha-cua',
+    title: 'VỆ SINH NHÀ CỬA',
+    description: 'Giải pháp làm sạch dành cho nhà cửa',
+    href: ROUTES.PRODUCT_CATEGORY('ve-sinh-nha-cua'),
+    bottles: [
+      {
+        slug: 'nuoc-lau-san',
+        name: 'Nước lau sàn Fuwa3e',
+        description:
+          'Làm sạch hiệu quả vết bẩn ngăn ngừa vi khuẩn, đuổi muỗi tối ưu.',
+        src: '/images/home/categories/nlssc-500ml.webp',
+        alt: 'Nước lau sàn sả chanh FUWA3E',
+        href: ROUTES.PRODUCT_CATEGORY('ve-sinh-nha-cua'),
+      },
+      {
+        slug: 'lau-da-nang',
+        name: 'Lau đa năng Fuwa3e',
+        description: 'Làm sạch vết bẩn dầu mỡ giúp sáng bóng các loại bề mặt.',
+        src: '/images/home/categories/ldn-500ml.webp',
+        alt: 'Lau đa năng FUWA3E',
+        href: ROUTES.PRODUCT_CATEGORY('ve-sinh-nha-cua'),
+      },
+      {
+        slug: 'nuoc-lau-ban-tho',
+        name: 'Nước lau bàn thờ Fuwa3e',
+        description: 'Làm sạch bụi bẩn, xịt thơm và khử mùi ấm mức dịu nhẹ.',
+        src: '/images/home/categories/lbt-500ml.webp',
+        alt: 'Nước lau bàn thờ FUWA3E',
+        href: ROUTES.PRODUCT_CATEGORY('ve-sinh-nha-cua'),
+      },
+      {
+        slug: 've-sinh-nha-tam-toilet',
+        name: 'Vệ sinh nhà tắm và toilet Fuwa3e',
+        description:
+          'Làm sạch mảng bám, vết hoen ố, khử mùi hôi toilet hiệu quả.',
+        src: '/images/home/categories/vsnt-500ml.webp',
+        alt: 'Vệ sinh nhà tắm & toilet FUWA3E',
+        href: ROUTES.PRODUCT_CATEGORY('ve-sinh-nha-cua'),
+      },
+    ],
+  },
+  {
+    slug: 've-sinh-nha-bep',
+    title: 'VỆ SINH NHÀ BẾP',
+    description: 'Giải pháp làm sạch dành cho căn bếp',
+    href: ROUTES.PRODUCT_CATEGORY('ve-sinh-nha-bep'),
+    bottles: [
+      {
+        slug: 'muoi-rua-chen-cho-may',
+        name: 'Muối rửa chén cho máy Fuwa3e',
+        description: 'Làm mềm nước cứng, hạn chế cặn vôi bảo vệ máy rửa chén.',
+        src: '/images/home/categories/muoi-rua-chen.webp',
+        alt: 'Muối rửa chén FUWA3E',
+        href: ROUTES.PRODUCT_CATEGORY('ve-sinh-nha-bep'),
+      },
+      {
+        slug: 'nuoc-rua-chen',
+        name: 'Nước rửa chén Fuwa3e',
+        description: 'Làm sạch dầu mỡ, khử mùi tanh, lành tính dịu nhẹ da tay.',
+        src: '/images/home/categories/nrc-500ml.webp',
+        alt: 'Nước rửa chén FUWA3E',
+        href: ROUTES.PRODUCT_CATEGORY('ve-sinh-nha-bep'),
+      },
+      {
+        slug: 'gel-rua-chen-cho-may',
+        name: 'Gel rửa chén cho máy Fuwa3e',
+        description: 'Làm sạch chén dĩa, vết dầu mỡ hiệu quả hạn chế đóng cặn.',
+        src: '/images/home/categories/grccm-500ml.webp',
+        alt: 'Gel rửa chén cho máy FUWA3E',
+        href: ROUTES.PRODUCT_CATEGORY('ve-sinh-nha-bep'),
+      },
+      {
+        slug: 'nuoc-ho-tro-xa-lam-bong',
+        name: 'Nước hỗ trợ xả và làm bóng Fuwa3e',
+        description: 'Giúp chén dĩa nhanh khô, sáng bóng và giảm vết nước.',
+        src: '/images/home/categories/lam-bong.webp',
+        alt: 'Nước hỗ trợ xả và làm bóng FUWA3E',
+        href: ROUTES.PRODUCT_CATEGORY('ve-sinh-nha-bep'),
+      },
+      {
+        slug: 'nuoc-ngam-rua-thuc-pham',
+        name: 'Nước ngâm rửa thực phẩm Fuwa3e',
+        description:
+          'Hỗ trợ làm sạch bụi bẩn, tạp chất bề mặt rau củ quả tươi.',
+        src: '/images/home/categories/nrtp-1l.webp',
+        alt: 'Nước ngâm rửa thực phẩm FUWA3E',
+        href: ROUTES.PRODUCT_CATEGORY('ve-sinh-nha-bep'),
+      },
+    ],
+  },
+  {
+    slug: 've-sinh-hang-ngay',
+    title: 'VỆ SINH HÀNG NGÀY',
+    description: 'Giải pháp chăm sóc dành cho cơ thể',
+    href: ROUTES.PRODUCT_CATEGORY('ve-sinh-hang-ngay'),
+    bottles: [
+      {
+        slug: 'nuoc-rua-tay',
+        name: 'Nước rửa tay Fuwa3e',
+        description: 'Làm sạch dịu nhẹ, bảo vệ làn da tay mỗi ngày.',
+        src: '/images/home/categories/nrt-300ml.webp',
+        alt: 'Nước rửa tay FUWA3E',
+        href: ROUTES.PRODUCT_CATEGORY('ve-sinh-hang-ngay'),
+      },
+      {
+        slug: 'nuoc-rua-tay-dang-bot',
+        name: 'Nước rửa tay dạng bọt Fuwa3e',
+        description: 'Làm sạch da tay bằng bọt mịn, hỗ trợ dưỡng ẩm dịu nhẹ.',
+        src: '/images/home/categories/nrtdb-500ml.webp',
+        alt: 'Nước rửa tay dạng bọt FUWA3E',
+        href: ROUTES.PRODUCT_CATEGORY('ve-sinh-hang-ngay'),
+      },
+      {
+        slug: 'nuoc-giat-do-lot',
+        name: 'Nước giặt đồ lót Fuwa3e',
+        description: 'Làm sạch vết bẩn sinh học, khử mùi và chăm sóc đồ lót.',
+        src: '/images/home/categories/ngdl-500ml.webp',
+        alt: 'Nước giặt đồ lót FUWA3E',
+        href: ROUTES.PRODUCT_CATEGORY('ve-sinh-hang-ngay'),
+      },
+      {
+        slug: 'nuoc-giat-huong-cam',
+        name: 'Nước giặt Fuwa3e Hương cam',
+        description:
+          'Làm sạch vết bẩn trên quần áo, hương cam dịu nhẹ dễ chịu.',
+        src: '/images/home/categories/nghc-3-5l.webp',
+        alt: 'Nước giặt hương cam 3.5L FUWA3E',
+        href: ROUTES.PRODUCT_CATEGORY('ve-sinh-hang-ngay'),
+      },
+      {
+        slug: 'nuoc-giat-huong-bac-ha',
+        name: 'Nước giặt Fuwa3e Hương bạc hà',
+        description:
+          'Làm sạch sâu, lưu hương bạc hà the mát, phù hợp cả da nhạy cảm.',
+        src: '/images/home/categories/ngbh-3-5l.webp',
+        alt: 'Nước giặt hương bạc hà 3.5L FUWA3E',
+        href: ROUTES.PRODUCT_CATEGORY('ve-sinh-hang-ngay'),
+      },
+    ],
+  },
+];
+
 export const HOME_CONTENT: HomeContentData = {
   hero: {
     brandMark: 'FUWA3E',
-    eyebrow: 'ECO-ENZYME LÊN MEN 90 NGÀY TỪ VỎ DỨA THANH HÓA',
-    slogan: 'Sạch sâu từ vỏ dứa An toàn cho cả nhà',
+    eyebrow: 'KHỞI NGUỒN TỪ ĐỒI DỨA XỨ THANH',
+    slogan: 'Sạch sâu từ vỏ dứa\nAn toàn cho cả nhà',
     description:
-      'Chế phẩm tẩy rửa sinh học thế hệ mới kết hợp hệ enzyme tự nhiên cùng tinh dầu thực vật. Làm sạch hiệu quả, dịu nhẹ cho da nhạy cảm và góp phần làm sạch nguồn nước sinh hoạt.',
+      'Làm sạch hiệu quả, dịu nhẹ với da tay, an toàn cho sức khỏe và hệ sinh thái thông qua công nghệ eco-enzyme lên men từ vỏ dứa. FUWA3E là thương hiệu làm sạch từ vỏ dứa đầu tiên của Việt Nam, được tin dùng tại Mỹ và nhiều quốc gia.',
     primaryCta: {
       label: 'MUA NGAY',
       href: ROUTES.PRODUCTS,
@@ -81,106 +233,101 @@ export const HOME_CONTENT: HomeContentData = {
       { value: '200+', label: 'Trạm Refill sống xanh toàn quốc' },
       { value: '100%', label: 'Không hương liệu & phẩm màu tổng hợp' },
     ],
-    heroImageUrl: createPlaceholderImage({
-      label: 'FUWA3E Eco-Enzyme',
-      subtitle: 'Enzyme • Ecosystem • Earth',
-      width: 960,
-      height: 760,
-      tone: 'yellow',
-    }),
+    heroImageUrl: '/images/home/hero-banner.webp',
   },
   commitments: [
     {
       id: 'commit-ferment',
+      iconUrl: '/images/home/commit-nature.webp',
       number: '01',
       title: 'Có nguồn gốc từ thiên nhiên',
       description:
-        'Thu gom vỏ dứa tươi từ nông trại Thanh Hóa, lên men tự nhiên đủ 90 ngày để đạt hoạt lực enzyme ổn định.',
-    },
-    {
-      id: 'commit-safe',
-      number: '02',
-      title: 'Dịu nhẹ cho da nhạy cảm',
-      description:
-        'Không chất tạo màu, không hương liệu hóa học, không Paraben hay chất tẩy trắng quang học gây hại da tay.',
+        'Eco-Enzyme được lên men tự nhiên từ vỏ dứa kết hợp với tinh dầu thiên nhiên.',
     },
     {
       id: 'commit-eco',
-      number: '03',
+      iconUrl: '/images/home/commit-eco.webp',
+      number: '02',
       title: 'Thân thiện với môi trường',
-      description:
-        'Hệ vi sinh và enzyme tiếp tục phân giải cặn hữu cơ trong đường ống, giảm mùi hôi cống rãnh và hạn chế ô nhiễm nguồn nước.',
+      description: 'Cam kết không gây ô nhiễm môi trường',
+    },
+    {
+      id: 'commit-safe',
+      iconUrl: '/images/home/commit-safe.webp',
+      number: '03',
+      title: 'An toàn cho sức khỏe',
+      description: 'An toàn sinh học, không gây hại cho da tay',
     },
     {
       id: 'commit-refill',
+      iconUrl: '/images/home/commit-community.webp',
       number: '04',
-      title: 'Kinh tế tuần hoàn & Refill',
+      title: 'Chia sẻ lợi ích xã hội',
       description:
-        'Hơn 200 trạm đong đầy trên toàn quốc giúp tái sử dụng vỏ chai và cắt giảm hàng chục tấn rác thải nhựa mỗi năm.',
+        'Thúc đẩy kinh tế tuần hoàn và nâng cao nhận thức cộng đồng về môi trường',
     },
   ],
   ecoEnzyme: {
     badge: 'SỨC MẠNH CỦA ENZYMES',
     title: 'Điều gì làm nên sự khác biệt của eco-enzymes?',
     description:
-      'Eco-Enzyme là dung dịch sinh học giàu các nhóm enzyme tự nhiên (Amylase, Protease, Lipase, Pectinase) sinh ra từ quá trình lên men vỏ dứa. Thay vì bào mòn bề mặt bằng hóa chất mạnh, enzyme cắt nhỏ liên kết dầu mỡ và vết bẩn hữu cơ để nước cuốn trôi nhẹ nhàng.',
+      'Quá trình lên men vỏ dứa tạo ra phức hợp làm sạch có nguồn gốc sinh học, chứa enzyme và các axit hữu cơ. Các thành phần này phân giải chất bẩn hữu cơ, loại bỏ mùi khó chịu và làm sạch nhẹ nhàng. Kết hợp cùng chất hoạt động bề mặt có nguồn gốc thực vật, sản phẩm giúp cuốn trôi các vết bẩn cứng đầu, mang lại hiệu quả làm sạch toàn diện.',
     bullets: [
       'Phân giải dầu mỡ, tinh bột và mảng bám protein ở cấp độ phân tử.',
       'Giảm lượng nước xả tráng cần dùng nhờ ít bọt và dễ hòa tan.',
       'An toàn cho cả gia đình có trẻ nhỏ, mẹ bầu và thú cưng.',
     ],
-    ctaLabel: 'KHÁM PHÁ CƠ CHẾ ENZYME',
-    ctaHref: ROUTES.ECO_ENZYME_ORIGIN,
-    imageUrl: createPlaceholderImage({
-      label: 'Cơ chế Eco-Enzyme',
-      subtitle: 'Amylase • Protease • Lipase • Pectinase',
-      width: 780,
-      height: 580,
-      tone: 'green',
-    }),
+    ctaLabel: 'Khám phá quy trình lên men',
+    ctaHref: ROUTES.ECO_ENZYME_PROCESS,
+    imageUrl: '/images/home/eco-enzyme.webp',
   },
   certifications: [
     {
       id: 'hvnclc',
       shortName: 'HVNCLC',
-      fullName: 'Hàng Việt Nam Chất Lượng Cao',
-      year: '2023 – 2026',
+      fullName: 'HÀNG VIỆT NAM CHẤT LƯỢNG CAO',
+      year: '',
       href: `${ROUTES.ABOUT_CERTIFICATIONS}#hvnclc`,
+      imageUrl: '/images/certifications/hvnclc.webp',
     },
     {
       id: 'vegan',
       shortName: 'VEGAN',
-      fullName: 'The Vegan Society (UK)',
-      year: 'Thuần chay quốc tế',
+      fullName: 'THE VEGAN SOCIETY',
+      year: '',
       href: `${ROUTES.ABOUT_CERTIFICATIONS}#vegan`,
+      imageUrl: '/images/certifications/vegan.webp',
     },
     {
       id: 'ocop',
       shortName: 'OCOP',
-      fullName: 'One Commune One Product',
-      year: 'Sản phẩm tiêu biểu 4 sao',
+      fullName: 'OCOP 4 SAO',
+      year: '2020 - 2021',
       href: `${ROUTES.ABOUT_CERTIFICATIONS}#ocop`,
+      imageUrl: '/images/certifications/ocop.webp',
     },
     {
       id: 'haccp',
       shortName: 'HACCP',
-      fullName: 'HACCP Codex 2020',
-      year: 'Kiểm soát an toàn quy trình',
+      fullName: 'HACCP CODEX 2020',
+      year: '(CXC 1-1969)',
       href: `${ROUTES.ABOUT_CERTIFICATIONS}#haccp`,
+      imageUrl: '/images/certifications/haccp.webp',
     },
     {
       id: 'iso-9001',
       shortName: 'ISO 9001',
       fullName: 'ISO 9001:2015',
-      year: 'Quản lý chất lượng quốc tế',
+      year: '',
       href: `${ROUTES.ABOUT_CERTIFICATIONS}#iso-9001`,
+      imageUrl: '/images/certifications/iso-9001.webp',
     },
   ],
   rebirthStory: {
-    eyebrow: 'Hành trình tái sinh từ vỏ dứa',
-    title: 'ĐÃI “RÁC” TÌM VÀNG Ở NHỮNG CÁNH ĐỒNG THANH HÓA',
+    eyebrow: 'ĐÃI “RÁC” TÌM VÀNG Ở NHỮNG CÁNH ĐỒNG THANH HÓA',
+    title: 'Hành trình tái sinh\ntừ vỏ dứa',
     description:
-      'Khởi đầu từ trăn trở trước hàng trăm tấn vỏ dứa bị bỏ lại sau mỗi mùa chế biến nông sản, FUWA3E biến phụ phẩm tưởng chừng bỏ đi thành chế phẩm sinh học lành tính — tạo thêm thu nhập cho nông dân và bảo vệ hệ sinh thái nước.',
+      'Thay vì để vỏ dứa trở thành chất thải, FUWA3E lựa chọn trao cho chúng một vòng đời mới bằng công nghệ eco-enzyme, tạo ra giải pháp làm sạch hiệu quả và góp phần thúc đẩy kinh tế tuần hoàn.',
     highlights: [
       { value: '500+ tấn', label: 'Vỏ dứa được tái sinh mỗi năm' },
       {
@@ -189,21 +336,15 @@ export const HOME_CONTENT: HomeContentData = {
       },
       { value: '3E', label: 'Enzyme • Ecosystem • Earth' },
     ],
-    ctaLabel: 'ĐỌC CÂU CHUYỆN THƯƠNG HIỆU',
+    ctaLabel: 'Tìm hiểu thêm',
     ctaHref: ROUTES.ABOUT_STORY,
-    imageUrl: createPlaceholderImage({
-      label: 'Hành trình tái sinh vỏ dứa',
-      subtitle: 'FUWA Biotech • Từ 2019',
-      width: 820,
-      height: 540,
-      tone: 'yellow',
-    }),
+    imageUrl: '/images/home/rebirth-story.webp',
   },
   pressQuotes: [
     {
       source: 'VTV1',
       quote:
-        'FUWA3E biến hàng trăm tấn vỏ dứa mỗi năm thành chế phẩm tẩy rửa sinh học an toàn, mở ra hướng kinh tế tuần hoàn bền vững tại Việt Nam.',
+        'Giúp người tiêu dùng vừa có thêm một lựa chọn xanh với chi phí ở mức hợp lý đồng thời góp phần hướng tới một lối sống xanh, thân thiện với môi trường',
     },
     {
       source: 'VnExpress',
