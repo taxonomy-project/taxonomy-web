@@ -1,0 +1,1983 @@
+{
+  "_meta": {
+    "fileKey": "q5ubDQgARsm5VvKvNzvoFq",
+    "fileName": "BACK-END",
+    "sourceUrl": "https://www.figma.com/design/q5ubDQgARsm5VvKvNzvoFq/BACK-END?node-id=12-3730",
+    "syncedAt": "2026-12-27T15:38:25+07:00",
+    "pageCount": 1
+  },
+  "page1": {
+    "bytes": 21413,
+    "pageId": "1:2",
+    "pageName": "Admin portal",
+    "topLevelCount": 21,
+    "topLevelNodes": [
+      {
+        "id": "1:3",
+        "name": "01 · Đăng nhập",
+        "type": "FRAME",
+        "w": 1920,
+        "h": 1016,
+        "bg": "#fff8d8",
+        "n": 3,
+        "x": -15,
+        "y": 0,
+        "sections": [
+          {
+            "id": "1:4",
+            "name": "Đối chiếu · Điều hướng",
+            "type": "FRAME",
+            "w": 1920,
+            "h": 94,
+            "bg": "#fff8d8",
+            "n": 0
+          },
+          {
+            "id": "1:6",
+            "name": "Vùng trồng",
+            "type": "FRAME",
+            "w": 1704,
+            "h": 732,
+            "n": 2,
+            "txt": [
+              "Đăng nhập quản trị",
+              "Email được cấp",
+              "Nhập mật khẩu"
+            ]
+          },
+          {
+            "id": "1:23",
+            "name": "Đối chiếu · Footer",
+            "type": "FRAME",
+            "w": 1920,
+            "h": 94,
+            "bg": "#fff8d8",
+            "n": 0
+          }
+        ]
+      },
+      {
+        "id": "1:25",
+        "name": "02 · Tổng quan website",
+        "type": "FRAME",
+        "w": 1920,
+        "h": 1653,
+        "bg": "#fdfefd",
+        "n": 8,
+        "x": 2080,
+        "y": 0,
+        "sections": [
+          {
+            "id": "1:28",
+            "name": "FUWA3E",
+            "type": "FRAME",
+            "w": 1704,
+            "h": 1369,
+            "n": 1,
+            "txt": [
+              "Tổng quan website",
+              "240",
+              "480"
+            ]
+          },
+          {
+            "id": "9:927",
+            "name": "Điều hướng",
+            "type": "INSTANCE",
+            "w": 414,
+            "h": 1506,
+            "n": 11,
+            "txt": [
+              "Tổng quan",
+              "Ảnh và banner",
+              "Đơn đăng ký"
+            ]
+          },
+          {
+            "id": "9:991",
+            "name": "Rectangle 3",
+            "type": "RECTANGLE",
+            "w": 287,
+            "h": 89
+          },
+          {
+            "id": "9:994",
+            "name": "Rectangle 4",
+            "type": "RECTANGLE",
+            "w": 800,
+            "h": 60,
+            "bg": "#fff8d8"
+          },
+          {
+            "id": "9:995",
+            "name": "Dữ liệu minh họa cho khảo sát  •  Mục tiêu 320 người dùng",
+            "type": "TEXT",
+            "w": 760,
+            "h": 27,
+            "bg": "#635e5e"
+          },
+          {
+            "id": "9:997",
+            "name": "Vector",
+            "type": "VECTOR",
+            "w": 29,
+            "h": 29
+          },
+          {
+            "id": "9:999",
+            "name": "Ellipse 1",
+            "type": "ELLIPSE",
+            "w": 74,
+            "h": 74,
+            "bg": "#c3c3c3"
+          },
+          {
+            "id": "9:1000",
+            "name": "Administrator",
+            "type": "TEXT",
+            "w": 191,
+            "h": 39,
+            "bg": "#635e5e"
+          }
+        ]
+      },
+      {
+        "id": "12:1755",
+        "name": "03 - Thống kê đơn đăng kí",
+        "type": "FRAME",
+        "w": 1920,
+        "h": 1653,
+        "bg": "#fdfefd",
+        "n": 8,
+        "x": 2080,
+        "y": 1915,
+        "sections": [
+          {
+            "id": "12:1853",
+            "name": "Điều hướng",
+            "type": "INSTANCE",
+            "w": 414,
+            "h": 1506,
+            "n": 11,
+            "txt": [
+              "Tổng quan",
+              "Ảnh và banner",
+              "Đơn đăng ký"
+            ]
+          },
+          {
+            "id": "12:1854",
+            "name": "Rectangle 3",
+            "type": "RECTANGLE",
+            "w": 287,
+            "h": 89
+          },
+          {
+            "id": "12:1855",
+            "name": "Rectangle 4",
+            "type": "RECTANGLE",
+            "w": 800,
+            "h": 60,
+            "bg": "#fff8d8"
+          },
+          {
+            "id": "12:1856",
+            "name": "Dữ liệu minh họa cho khảo sát  •  Mục tiêu 320 người dùng",
+            "type": "TEXT",
+            "w": 760,
+            "h": 27,
+            "bg": "#635e5e"
+          },
+          {
+            "id": "12:1857",
+            "name": "Vector",
+            "type": "VECTOR",
+            "w": 29,
+            "h": 29
+          },
+          {
+            "id": "12:1858",
+            "name": "Ellipse 1",
+            "type": "ELLIPSE",
+            "w": 74,
+            "h": 74,
+            "bg": "#c3c3c3"
+          },
+          {
+            "id": "12:1859",
+            "name": "Administrator",
+            "type": "TEXT",
+            "w": 191,
+            "h": 39,
+            "bg": "#635e5e"
+          },
+          {
+            "id": "12:1955",
+            "name": "Đơn đăng ký mua hàng",
+            "type": "FRAME",
+            "w": 1360,
+            "h": 989,
+            "n": 5,
+            "txt": [
+              "Đơn đăng ký mua hàng",
+              "Tiến độ liên hệ",
+              "Hiển thị 3 trong 72 đơn minh họa"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "12:2435",
+        "name": "04 - Thông tin sản phẩm",
+        "type": "FRAME",
+        "w": 1920,
+        "h": 1653,
+        "bg": "#fdfefd",
+        "n": 8,
+        "x": -2315,
+        "y": 3920,
+        "sections": [
+          {
+            "id": "12:2436",
+            "name": "Điều hướng",
+            "type": "INSTANCE",
+            "w": 414,
+            "h": 1506,
+            "n": 11,
+            "txt": [
+              "Tổng quan",
+              "Ảnh và banner",
+              "Đơn đăng ký"
+            ]
+          },
+          {
+            "id": "12:2437",
+            "name": "Rectangle 3",
+            "type": "RECTANGLE",
+            "w": 287,
+            "h": 89
+          },
+          {
+            "id": "12:2438",
+            "name": "Rectangle 4",
+            "type": "RECTANGLE",
+            "w": 800,
+            "h": 60,
+            "bg": "#fff8d8"
+          },
+          {
+            "id": "12:2439",
+            "name": "Dữ liệu minh họa cho khảo sát  •  Mục tiêu 320 người dùng",
+            "type": "TEXT",
+            "w": 760,
+            "h": 27,
+            "bg": "#635e5e"
+          },
+          {
+            "id": "12:2440",
+            "name": "Vector",
+            "type": "VECTOR",
+            "w": 29,
+            "h": 29
+          },
+          {
+            "id": "12:2441",
+            "name": "Ellipse 1",
+            "type": "ELLIPSE",
+            "w": 74,
+            "h": 74,
+            "bg": "#c3c3c3"
+          },
+          {
+            "id": "12:2442",
+            "name": "Administrator",
+            "type": "TEXT",
+            "w": 191,
+            "h": 39,
+            "bg": "#635e5e"
+          },
+          {
+            "id": "12:2590",
+            "name": "Thông tin sản phẩm",
+            "type": "FRAME",
+            "w": 1360,
+            "h": 1028,
+            "n": 4,
+            "txt": [
+              "Thông tin sản phẩm",
+              "Chi tiết",
+              "Hình ảnh sản phẩm"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "12:3589",
+        "name": "04 - Xem trước sản phẩm",
+        "type": "FRAME",
+        "w": 1920,
+        "h": 1653,
+        "bg": "#fdfefd",
+        "n": 8,
+        "x": -169,
+        "y": 3920,
+        "sections": [
+          {
+            "id": "12:3590",
+            "name": "Điều hướng",
+            "type": "INSTANCE",
+            "w": 414,
+            "h": 1506,
+            "n": 11,
+            "txt": [
+              "Tổng quan",
+              "Ảnh và banner",
+              "Đơn đăng ký"
+            ]
+          },
+          {
+            "id": "12:3591",
+            "name": "Rectangle 3",
+            "type": "RECTANGLE",
+            "w": 287,
+            "h": 89
+          },
+          {
+            "id": "12:3592",
+            "name": "Rectangle 4",
+            "type": "RECTANGLE",
+            "w": 800,
+            "h": 60,
+            "bg": "#fff8d8"
+          },
+          {
+            "id": "12:3593",
+            "name": "Dữ liệu minh họa cho khảo sát  •  Mục tiêu 320 người dùng",
+            "type": "TEXT",
+            "w": 760,
+            "h": 27,
+            "bg": "#635e5e"
+          },
+          {
+            "id": "12:3594",
+            "name": "Vector",
+            "type": "VECTOR",
+            "w": 29,
+            "h": 29
+          },
+          {
+            "id": "12:3595",
+            "name": "Ellipse 1",
+            "type": "ELLIPSE",
+            "w": 74,
+            "h": 74,
+            "bg": "#c3c3c3"
+          },
+          {
+            "id": "12:3596",
+            "name": "Administrator",
+            "type": "TEXT",
+            "w": 191,
+            "h": 39,
+            "bg": "#635e5e"
+          },
+          {
+            "id": "12:3730",
+            "name": "Xem trước sản phẩm",
+            "type": "FRAME",
+            "w": 1360,
+            "h": 1119,
+            "n": 4,
+            "txt": [
+              "Nước rửa chén",
+              "Xem trước sản phẩm",
+              "Dung tích"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "12:3226",
+        "name": "07 - Thư viện ảnh và banner",
+        "type": "FRAME",
+        "w": 1920,
+        "h": 1653,
+        "bg": "#fdfefd",
+        "n": 8,
+        "x": -169,
+        "y": 5688,
+        "sections": [
+          {
+            "id": "12:3227",
+            "name": "Điều hướng",
+            "type": "INSTANCE",
+            "w": 414,
+            "h": 1506,
+            "n": 11,
+            "txt": [
+              "Tổng quan",
+              "Ảnh và banner",
+              "Đơn đăng ký"
+            ]
+          },
+          {
+            "id": "12:3228",
+            "name": "Rectangle 3",
+            "type": "RECTANGLE",
+            "w": 287,
+            "h": 89
+          },
+          {
+            "id": "12:3229",
+            "name": "Rectangle 4",
+            "type": "RECTANGLE",
+            "w": 800,
+            "h": 60,
+            "bg": "#fff8d8"
+          },
+          {
+            "id": "12:3230",
+            "name": "Dữ liệu minh họa cho khảo sát  •  Mục tiêu 320 người dùng",
+            "type": "TEXT",
+            "w": 760,
+            "h": 27,
+            "bg": "#635e5e"
+          },
+          {
+            "id": "12:3231",
+            "name": "Vector",
+            "type": "VECTOR",
+            "w": 29,
+            "h": 29
+          },
+          {
+            "id": "12:3232",
+            "name": "Ellipse 1",
+            "type": "ELLIPSE",
+            "w": 74,
+            "h": 74,
+            "bg": "#c3c3c3"
+          },
+          {
+            "id": "12:3233",
+            "name": "Administrator",
+            "type": "TEXT",
+            "w": 191,
+            "h": 39,
+            "bg": "#635e5e"
+          },
+          {
+            "id": "12:3367",
+            "name": "Thư viện ảnh và banner",
+            "type": "FRAME",
+            "w": 1360,
+            "h": 1271,
+            "n": 6,
+            "txt": [
+              "Thư viện ảnh và banner",
+              "Banner trang chủ",
+              "Kho hình ảnh"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "12:3420",
+        "name": "08 - SEO",
+        "type": "FRAME",
+        "w": 1920,
+        "h": 1653,
+        "bg": "#fdfefd",
+        "n": 8,
+        "x": 2056,
+        "y": 5688,
+        "sections": [
+          {
+            "id": "12:3421",
+            "name": "Điều hướng",
+            "type": "INSTANCE",
+            "w": 414,
+            "h": 1506,
+            "n": 11,
+            "txt": [
+              "Tổng quan",
+              "Ảnh và banner",
+              "Đơn đăng ký"
+            ]
+          },
+          {
+            "id": "12:3422",
+            "name": "Rectangle 3",
+            "type": "RECTANGLE",
+            "w": 287,
+            "h": 89
+          },
+          {
+            "id": "12:3423",
+            "name": "Rectangle 4",
+            "type": "RECTANGLE",
+            "w": 800,
+            "h": 60,
+            "bg": "#fff8d8"
+          },
+          {
+            "id": "12:3424",
+            "name": "Dữ liệu minh họa cho khảo sát  •  Mục tiêu 320 người dùng",
+            "type": "TEXT",
+            "w": 760,
+            "h": 27,
+            "bg": "#635e5e"
+          },
+          {
+            "id": "12:3425",
+            "name": "Vector",
+            "type": "VECTOR",
+            "w": 29,
+            "h": 29
+          },
+          {
+            "id": "12:3426",
+            "name": "Ellipse 1",
+            "type": "ELLIPSE",
+            "w": 74,
+            "h": 74,
+            "bg": "#c3c3c3"
+          },
+          {
+            "id": "12:3427",
+            "name": "Administrator",
+            "type": "TEXT",
+            "w": 191,
+            "h": 39,
+            "bg": "#635e5e"
+          },
+          {
+            "id": "12:3540",
+            "name": "Tối ưu SEO",
+            "type": "FRAME",
+            "w": 1360,
+            "h": 1260,
+            "n": 3,
+            "txt": [
+              "Tối ưu SEO",
+              "Thông tin tìm kiếm",
+              "Open Graph"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "12:3938",
+        "name": "09 - Tài khoản",
+        "type": "FRAME",
+        "w": 1920,
+        "h": 1653,
+        "bg": "#fdfefd",
+        "n": 8,
+        "x": 4136,
+        "y": 5688,
+        "sections": [
+          {
+            "id": "12:3939",
+            "name": "Điều hướng",
+            "type": "INSTANCE",
+            "w": 414,
+            "h": 1506,
+            "n": 11,
+            "txt": [
+              "Tổng quan",
+              "Ảnh và banner",
+              "Đơn đăng ký"
+            ]
+          },
+          {
+            "id": "12:3940",
+            "name": "Rectangle 3",
+            "type": "RECTANGLE",
+            "w": 287,
+            "h": 89
+          },
+          {
+            "id": "12:3941",
+            "name": "Rectangle 4",
+            "type": "RECTANGLE",
+            "w": 800,
+            "h": 60,
+            "bg": "#fff8d8"
+          },
+          {
+            "id": "12:3942",
+            "name": "Dữ liệu minh họa cho khảo sát  •  Mục tiêu 320 người dùng",
+            "type": "TEXT",
+            "w": 760,
+            "h": 27,
+            "bg": "#635e5e"
+          },
+          {
+            "id": "12:3943",
+            "name": "Vector",
+            "type": "VECTOR",
+            "w": 29,
+            "h": 29
+          },
+          {
+            "id": "12:3944",
+            "name": "Ellipse 1",
+            "type": "ELLIPSE",
+            "w": 74,
+            "h": 74,
+            "bg": "#c3c3c3"
+          },
+          {
+            "id": "12:3945",
+            "name": "Administrator",
+            "type": "TEXT",
+            "w": 191,
+            "h": 39,
+            "bg": "#635e5e"
+          },
+          {
+            "id": "12:4065",
+            "name": "Tài khoản và phân quyền",
+            "type": "FRAME",
+            "w": 1360,
+            "h": 499,
+            "n": 4,
+            "txt": [
+              "Tài khoản và phân quyền",
+              "Tài khoản minh họa",
+              "Tạo tài khoản"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "12:4104",
+        "name": "09 - Tài khoản",
+        "type": "FRAME",
+        "w": 1920,
+        "h": 1653,
+        "bg": "#fdfefd",
+        "n": 8,
+        "x": 6192,
+        "y": 5688,
+        "sections": [
+          {
+            "id": "12:4105",
+            "name": "Điều hướng",
+            "type": "INSTANCE",
+            "w": 414,
+            "h": 1506,
+            "n": 11,
+            "txt": [
+              "Tổng quan",
+              "Ảnh và banner",
+              "Đơn đăng ký"
+            ]
+          },
+          {
+            "id": "12:4106",
+            "name": "Rectangle 3",
+            "type": "RECTANGLE",
+            "w": 287,
+            "h": 89
+          },
+          {
+            "id": "12:4107",
+            "name": "Rectangle 4",
+            "type": "RECTANGLE",
+            "w": 800,
+            "h": 60,
+            "bg": "#fff8d8"
+          },
+          {
+            "id": "12:4108",
+            "name": "Dữ liệu minh họa cho khảo sát  •  Mục tiêu 320 người dùng",
+            "type": "TEXT",
+            "w": 760,
+            "h": 27,
+            "bg": "#635e5e"
+          },
+          {
+            "id": "12:4109",
+            "name": "Vector",
+            "type": "VECTOR",
+            "w": 29,
+            "h": 29
+          },
+          {
+            "id": "12:4110",
+            "name": "Ellipse 1",
+            "type": "ELLIPSE",
+            "w": 74,
+            "h": 74,
+            "bg": "#c3c3c3"
+          },
+          {
+            "id": "12:4111",
+            "name": "Administrator",
+            "type": "TEXT",
+            "w": 191,
+            "h": 39,
+            "bg": "#635e5e"
+          },
+          {
+            "id": "12:4223",
+            "name": "Thiết lập tài khoản",
+            "type": "FRAME",
+            "w": 1360,
+            "h": 1185,
+            "n": 4,
+            "txt": [
+              "Thiết lập tài khoản",
+              "Thông tin tài khoản",
+              "Đối chiếu"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "12:1860",
+        "name": "Rectangle 5",
+        "type": "VECTOR",
+        "w": 100,
+        "h": 148,
+        "bg": "#d9d9d9",
+        "x": -495,
+        "y": 3150
+      },
+      {
+        "id": "12:2659",
+        "name": "05 - Thống kê bài viết",
+        "type": "FRAME",
+        "w": 1920,
+        "h": 1653,
+        "bg": "#fdfefd",
+        "n": 8,
+        "x": 2080,
+        "y": 3920,
+        "sections": [
+          {
+            "id": "12:2660",
+            "name": "Điều hướng",
+            "type": "INSTANCE",
+            "w": 414,
+            "h": 1506,
+            "n": 11,
+            "txt": [
+              "Tổng quan",
+              "Ảnh và banner",
+              "Đơn đăng ký"
+            ]
+          },
+          {
+            "id": "12:2661",
+            "name": "Rectangle 3",
+            "type": "RECTANGLE",
+            "w": 287,
+            "h": 89
+          },
+          {
+            "id": "12:2662",
+            "name": "Rectangle 4",
+            "type": "RECTANGLE",
+            "w": 800,
+            "h": 60,
+            "bg": "#fff8d8"
+          },
+          {
+            "id": "12:2663",
+            "name": "Dữ liệu minh họa cho khảo sát  •  Mục tiêu 320 người dùng",
+            "type": "TEXT",
+            "w": 760,
+            "h": 27,
+            "bg": "#635e5e"
+          },
+          {
+            "id": "12:2664",
+            "name": "Vector",
+            "type": "VECTOR",
+            "w": 29,
+            "h": 29
+          },
+          {
+            "id": "12:2665",
+            "name": "Ellipse 1",
+            "type": "ELLIPSE",
+            "w": 74,
+            "h": 74,
+            "bg": "#c3c3c3"
+          },
+          {
+            "id": "12:2666",
+            "name": "Administrator",
+            "type": "TEXT",
+            "w": 191,
+            "h": 39,
+            "bg": "#635e5e"
+          },
+          {
+            "id": "12:2800",
+            "name": "Bài viết",
+            "type": "FRAME",
+            "w": 1360,
+            "h": 565,
+            "n": 4,
+            "txt": [
+              "Bài viết",
+              "3 bài viết minh họa",
+              "Viết bài mới"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "12:2848",
+        "name": "05 - Soạn bài viết",
+        "type": "FRAME",
+        "w": 1920,
+        "h": 1653,
+        "bg": "#fdfefd",
+        "n": 8,
+        "x": 4136,
+        "y": 3920,
+        "sections": [
+          {
+            "id": "12:2849",
+            "name": "Điều hướng",
+            "type": "INSTANCE",
+            "w": 414,
+            "h": 1506,
+            "n": 11,
+            "txt": [
+              "Tổng quan",
+              "Ảnh và banner",
+              "Đơn đăng ký"
+            ]
+          },
+          {
+            "id": "12:2850",
+            "name": "Rectangle 3",
+            "type": "RECTANGLE",
+            "w": 287,
+            "h": 89
+          },
+          {
+            "id": "12:2851",
+            "name": "Rectangle 4",
+            "type": "RECTANGLE",
+            "w": 800,
+            "h": 60,
+            "bg": "#fff8d8"
+          },
+          {
+            "id": "12:2852",
+            "name": "Dữ liệu minh họa cho khảo sát  •  Mục tiêu 320 người dùng",
+            "type": "TEXT",
+            "w": 760,
+            "h": 27,
+            "bg": "#635e5e"
+          },
+          {
+            "id": "12:2853",
+            "name": "Vector",
+            "type": "VECTOR",
+            "w": 29,
+            "h": 29
+          },
+          {
+            "id": "12:2854",
+            "name": "Ellipse 1",
+            "type": "ELLIPSE",
+            "w": 74,
+            "h": 74,
+            "bg": "#c3c3c3"
+          },
+          {
+            "id": "12:2855",
+            "name": "Administrator",
+            "type": "TEXT",
+            "w": 191,
+            "h": 39,
+            "bg": "#635e5e"
+          },
+          {
+            "id": "12:2974",
+            "name": "Soạn bài viết",
+            "type": "FRAME",
+            "w": 1360,
+            "h": 1363,
+            "n": 3,
+            "txt": [
+              "Soạn bài viết",
+              "Nội dung",
+              "Eco-Enzyme từ vỏ dứa"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "12:3775",
+        "name": "05 - Soạn bài viết",
+        "type": "FRAME",
+        "w": 1920,
+        "h": 1653,
+        "bg": "#fdfefd",
+        "n": 8,
+        "x": 6192,
+        "y": 3920,
+        "sections": [
+          {
+            "id": "12:3776",
+            "name": "Điều hướng",
+            "type": "INSTANCE",
+            "w": 414,
+            "h": 1506,
+            "n": 11,
+            "txt": [
+              "Tổng quan",
+              "Ảnh và banner",
+              "Đơn đăng ký"
+            ]
+          },
+          {
+            "id": "12:3777",
+            "name": "Rectangle 3",
+            "type": "RECTANGLE",
+            "w": 287,
+            "h": 89
+          },
+          {
+            "id": "12:3778",
+            "name": "Rectangle 4",
+            "type": "RECTANGLE",
+            "w": 800,
+            "h": 60,
+            "bg": "#fff8d8"
+          },
+          {
+            "id": "12:3779",
+            "name": "Dữ liệu minh họa cho khảo sát  •  Mục tiêu 320 người dùng",
+            "type": "TEXT",
+            "w": 760,
+            "h": 27,
+            "bg": "#635e5e"
+          },
+          {
+            "id": "12:3780",
+            "name": "Vector",
+            "type": "VECTOR",
+            "w": 29,
+            "h": 29
+          },
+          {
+            "id": "12:3781",
+            "name": "Ellipse 1",
+            "type": "ELLIPSE",
+            "w": 74,
+            "h": 74,
+            "bg": "#c3c3c3"
+          },
+          {
+            "id": "12:3782",
+            "name": "Administrator",
+            "type": "TEXT",
+            "w": 191,
+            "h": 39,
+            "bg": "#635e5e"
+          },
+          {
+            "id": "12:3905",
+            "name": "Xem trước bài viết",
+            "type": "FRAME",
+            "w": 1360,
+            "h": 1119,
+            "n": 6,
+            "txt": [
+              "Phân hủy sinh học",
+              "Xem trước bài viết",
+              "Eco-Enzyme từ vỏ dứa"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "12:3028",
+        "name": "06 - Trang và menu",
+        "type": "FRAME",
+        "w": 1920,
+        "h": 1653,
+        "bg": "#fdfefd",
+        "n": 8,
+        "x": 8296,
+        "y": 3920,
+        "sections": [
+          {
+            "id": "12:3029",
+            "name": "Điều hướng",
+            "type": "INSTANCE",
+            "w": 414,
+            "h": 1506,
+            "n": 11,
+            "txt": [
+              "Tổng quan",
+              "Ảnh và banner",
+              "Đơn đăng ký"
+            ]
+          },
+          {
+            "id": "12:3030",
+            "name": "Rectangle 3",
+            "type": "RECTANGLE",
+            "w": 287,
+            "h": 89
+          },
+          {
+            "id": "12:3031",
+            "name": "Rectangle 4",
+            "type": "RECTANGLE",
+            "w": 800,
+            "h": 60,
+            "bg": "#fff8d8"
+          },
+          {
+            "id": "12:3032",
+            "name": "Dữ liệu minh họa cho khảo sát  •  Mục tiêu 320 người dùng",
+            "type": "TEXT",
+            "w": 760,
+            "h": 27,
+            "bg": "#635e5e"
+          },
+          {
+            "id": "12:3033",
+            "name": "Vector",
+            "type": "VECTOR",
+            "w": 29,
+            "h": 29
+          },
+          {
+            "id": "12:3034",
+            "name": "Ellipse 1",
+            "type": "ELLIPSE",
+            "w": 74,
+            "h": 74,
+            "bg": "#c3c3c3"
+          },
+          {
+            "id": "12:3035",
+            "name": "Administrator",
+            "type": "TEXT",
+            "w": 191,
+            "h": 39,
+            "bg": "#635e5e"
+          },
+          {
+            "id": "12:3158",
+            "name": "Trang và menu",
+            "type": "FRAME",
+            "w": 1360,
+            "h": 1185,
+            "n": 4,
+            "txt": [
+              "Trang và menu",
+              "Cấu trúc trang",
+              "Về FUWA3E"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "12:2037",
+        "name": "04 - Đơn đăng kí chi tiết",
+        "type": "FRAME",
+        "w": 1920,
+        "h": 1653,
+        "bg": "#fdfefd",
+        "n": 8,
+        "x": 4136,
+        "y": 1915,
+        "sections": [
+          {
+            "id": "12:2038",
+            "name": "Điều hướng",
+            "type": "INSTANCE",
+            "w": 414,
+            "h": 1506,
+            "n": 11,
+            "txt": [
+              "Tổng quan",
+              "Ảnh và banner",
+              "Đơn đăng ký"
+            ]
+          },
+          {
+            "id": "12:2039",
+            "name": "Rectangle 3",
+            "type": "RECTANGLE",
+            "w": 287,
+            "h": 89
+          },
+          {
+            "id": "12:2040",
+            "name": "Rectangle 4",
+            "type": "RECTANGLE",
+            "w": 800,
+            "h": 60,
+            "bg": "#fff8d8"
+          },
+          {
+            "id": "12:2041",
+            "name": "Dữ liệu minh họa cho khảo sát  •  Mục tiêu 320 người dùng",
+            "type": "TEXT",
+            "w": 760,
+            "h": 27,
+            "bg": "#635e5e"
+          },
+          {
+            "id": "12:2042",
+            "name": "Vector",
+            "type": "VECTOR",
+            "w": 29,
+            "h": 29
+          },
+          {
+            "id": "12:2043",
+            "name": "Ellipse 1",
+            "type": "ELLIPSE",
+            "w": 74,
+            "h": 74,
+            "bg": "#c3c3c3"
+          },
+          {
+            "id": "12:2044",
+            "name": "Administrator",
+            "type": "TEXT",
+            "w": 191,
+            "h": 39,
+            "bg": "#635e5e"
+          },
+          {
+            "id": "12:2189",
+            "name": "Đơn DK001",
+            "type": "FRAME",
+            "w": 1360,
+            "h": 1134,
+            "n": 3,
+            "txt": [
+              "Đơn DK001",
+              "Thông tin liên hệ",
+              "Sản phẩm đăng ký"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "12:2247",
+        "name": "04 - Quản lý sản phẩm",
+        "type": "FRAME",
+        "w": 1920,
+        "h": 1653,
+        "bg": "#fdfefd",
+        "n": 8,
+        "x": 6192,
+        "y": 1915,
+        "sections": [
+          {
+            "id": "12:2248",
+            "name": "Điều hướng",
+            "type": "INSTANCE",
+            "w": 414,
+            "h": 1506,
+            "n": 11,
+            "txt": [
+              "Tổng quan",
+              "Ảnh và banner",
+              "Đơn đăng ký"
+            ]
+          },
+          {
+            "id": "12:2249",
+            "name": "Rectangle 3",
+            "type": "RECTANGLE",
+            "w": 287,
+            "h": 89
+          },
+          {
+            "id": "12:2250",
+            "name": "Rectangle 4",
+            "type": "RECTANGLE",
+            "w": 800,
+            "h": 60,
+            "bg": "#fff8d8"
+          },
+          {
+            "id": "12:2251",
+            "name": "Dữ liệu minh họa cho khảo sát  •  Mục tiêu 320 người dùng",
+            "type": "TEXT",
+            "w": 760,
+            "h": 27,
+            "bg": "#635e5e"
+          },
+          {
+            "id": "12:2252",
+            "name": "Vector",
+            "type": "VECTOR",
+            "w": 29,
+            "h": 29
+          },
+          {
+            "id": "12:2253",
+            "name": "Ellipse 1",
+            "type": "ELLIPSE",
+            "w": 74,
+            "h": 74,
+            "bg": "#c3c3c3"
+          },
+          {
+            "id": "12:2254",
+            "name": "Administrator",
+            "type": "TEXT",
+            "w": 191,
+            "h": 39,
+            "bg": "#635e5e"
+          },
+          {
+            "id": "12:2379",
+            "name": "Quản lý sản phẩm",
+            "type": "FRAME",
+            "w": 1360,
+            "h": 853,
+            "n": 4,
+            "txt": [
+              "Quản lý sản phẩm",
+              "3 sản phẩm minh họa",
+              "Thêm sản phẩm"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "12:1002",
+        "name": "02 · Hiệu quả CTA",
+        "type": "FRAME",
+        "w": 1920,
+        "h": 1653,
+        "bg": "#fdfefd",
+        "n": 8,
+        "x": 4136,
+        "y": 0,
+        "sections": [
+          {
+            "id": "12:1100",
+            "name": "Điều hướng",
+            "type": "INSTANCE",
+            "w": 414,
+            "h": 1506,
+            "n": 11,
+            "txt": [
+              "Tổng quan",
+              "Ảnh và banner",
+              "Đơn đăng ký"
+            ]
+          },
+          {
+            "id": "12:1101",
+            "name": "Rectangle 3",
+            "type": "RECTANGLE",
+            "w": 287,
+            "h": 89
+          },
+          {
+            "id": "12:1102",
+            "name": "Rectangle 4",
+            "type": "RECTANGLE",
+            "w": 800,
+            "h": 60,
+            "bg": "#fff8d8"
+          },
+          {
+            "id": "12:1103",
+            "name": "Dữ liệu minh họa cho khảo sát  •  Mục tiêu 320 người dùng",
+            "type": "TEXT",
+            "w": 760,
+            "h": 27,
+            "bg": "#635e5e"
+          },
+          {
+            "id": "12:1104",
+            "name": "Vector",
+            "type": "VECTOR",
+            "w": 29,
+            "h": 29
+          },
+          {
+            "id": "12:1105",
+            "name": "Ellipse 1",
+            "type": "ELLIPSE",
+            "w": 74,
+            "h": 74,
+            "bg": "#c3c3c3"
+          },
+          {
+            "id": "12:1106",
+            "name": "Administrator",
+            "type": "TEXT",
+            "w": 191,
+            "h": 39,
+            "bg": "#635e5e"
+          },
+          {
+            "id": "12:1197",
+            "name": "Hiệu quả CTA trang chủ",
+            "type": "FRAME",
+            "w": 1360,
+            "h": 962,
+            "n": 6,
+            "txt": [
+              "Hiệu quả CTA trang chủ",
+              "156 lượt nhấp",
+              "96"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "12:1261",
+        "name": "02 - Chuyển đổi và biểu mẫu",
+        "type": "FRAME",
+        "w": 1920,
+        "h": 1653,
+        "bg": "#fdfefd",
+        "n": 8,
+        "x": 6192,
+        "y": 0,
+        "sections": [
+          {
+            "id": "12:1262",
+            "name": "Điều hướng",
+            "type": "INSTANCE",
+            "w": 414,
+            "h": 1506,
+            "n": 11,
+            "txt": [
+              "Tổng quan",
+              "Ảnh và banner",
+              "Đơn đăng ký"
+            ]
+          },
+          {
+            "id": "12:1263",
+            "name": "Rectangle 3",
+            "type": "RECTANGLE",
+            "w": 287,
+            "h": 89
+          },
+          {
+            "id": "12:1264",
+            "name": "Rectangle 4",
+            "type": "RECTANGLE",
+            "w": 800,
+            "h": 60,
+            "bg": "#fff8d8"
+          },
+          {
+            "id": "12:1265",
+            "name": "Dữ liệu minh họa cho khảo sát  •  Mục tiêu 320 người dùng",
+            "type": "TEXT",
+            "w": 760,
+            "h": 27,
+            "bg": "#635e5e"
+          },
+          {
+            "id": "12:1266",
+            "name": "Vector",
+            "type": "VECTOR",
+            "w": 29,
+            "h": 29
+          },
+          {
+            "id": "12:1267",
+            "name": "Ellipse 1",
+            "type": "ELLIPSE",
+            "w": 74,
+            "h": 74,
+            "bg": "#c3c3c3"
+          },
+          {
+            "id": "12:1268",
+            "name": "Administrator",
+            "type": "TEXT",
+            "w": 191,
+            "h": 39,
+            "bg": "#635e5e"
+          },
+          {
+            "id": "12:1398",
+            "name": "Chuyển đổi và biểu mẫu",
+            "type": "FRAME",
+            "w": 1360,
+            "h": 1379,
+            "n": 6,
+            "txt": [
+              "Chuyển đổi và biểu mẫu",
+              "120",
+              "72"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "12:1498",
+        "name": "02 - Chuyển đổi và biểu mẫu",
+        "type": "FRAME",
+        "w": 1920,
+        "h": 1653,
+        "bg": "#fdfefd",
+        "n": 8,
+        "x": 8248,
+        "y": 0,
+        "sections": [
+          {
+            "id": "12:1499",
+            "name": "Điều hướng",
+            "type": "INSTANCE",
+            "w": 414,
+            "h": 1506,
+            "n": 11,
+            "txt": [
+              "Tổng quan",
+              "Ảnh và banner",
+              "Đơn đăng ký"
+            ]
+          },
+          {
+            "id": "12:1500",
+            "name": "Rectangle 3",
+            "type": "RECTANGLE",
+            "w": 287,
+            "h": 89
+          },
+          {
+            "id": "12:1501",
+            "name": "Rectangle 4",
+            "type": "RECTANGLE",
+            "w": 800,
+            "h": 60,
+            "bg": "#fff8d8"
+          },
+          {
+            "id": "12:1502",
+            "name": "Dữ liệu minh họa cho khảo sát  •  Mục tiêu 320 người dùng",
+            "type": "TEXT",
+            "w": 760,
+            "h": 27,
+            "bg": "#635e5e"
+          },
+          {
+            "id": "12:1503",
+            "name": "Vector",
+            "type": "VECTOR",
+            "w": 29,
+            "h": 29
+          },
+          {
+            "id": "12:1504",
+            "name": "Ellipse 1",
+            "type": "ELLIPSE",
+            "w": 74,
+            "h": 74,
+            "bg": "#c3c3c3"
+          },
+          {
+            "id": "12:1505",
+            "name": "Administrator",
+            "type": "TEXT",
+            "w": 191,
+            "h": 39,
+            "bg": "#635e5e"
+          },
+          {
+            "id": "12:1668",
+            "name": "Nguồn và phương tiện truy cập",
+            "type": "FRAME",
+            "w": 1360,
+            "h": 954,
+            "n": 5,
+            "txt": [
+              "Nguồn và phương tiện truy cập",
+              "Người dùng theo nguồn đầu tiên",
+              "108"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "9:778",
+        "name": "Text hỗ trợ điều hướng",
+        "type": "COMPONENT_SET",
+        "w": 454,
+        "h": 228,
+        "n": 2,
+        "x": -1679,
+        "y": -444,
+        "sections": [
+          {
+            "id": "9:777",
+            "name": "Property 1=Default",
+            "type": "COMPONENT",
+            "w": 414,
+            "h": 84,
+            "n": 1,
+            "txt": [
+              "Tổng quan"
+            ]
+          },
+          {
+            "id": "9:863",
+            "name": "Property 1=Variant2",
+            "type": "COMPONENT",
+            "w": 414,
+            "h": 84,
+            "n": 1,
+            "txt": [
+              "Tổng quan"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "9:926",
+        "name": "Điều hướng",
+        "type": "COMPONENT",
+        "w": 414,
+        "h": 1506,
+        "n": 11,
+        "x": -2008,
+        "y": 148,
+        "sections": [
+          {
+            "id": "9:768",
+            "name": "Rectangle 1",
+            "type": "RECTANGLE",
+            "w": 400,
+            "h": 1506,
+            "bg": "#4e7a33"
+          },
+          {
+            "id": "9:784",
+            "name": "Text hỗ trợ điều hướng",
+            "type": "INSTANCE",
+            "w": 414,
+            "h": 84,
+            "n": 1,
+            "txt": [
+              "Tổng quan"
+            ]
+          },
+          {
+            "id": "9:809",
+            "name": "Text hỗ trợ điều hướng",
+            "type": "INSTANCE",
+            "w": 414,
+            "h": 84,
+            "n": 1,
+            "txt": [
+              "Ảnh và banner"
+            ]
+          },
+          {
+            "id": "9:794",
+            "name": "Text hỗ trợ điều hướng",
+            "type": "INSTANCE",
+            "w": 414,
+            "h": 84,
+            "n": 1,
+            "txt": [
+              "Đơn đăng ký"
+            ]
+          },
+          {
+            "id": "9:810",
+            "name": "Text hỗ trợ điều hướng",
+            "type": "INSTANCE",
+            "w": 414,
+            "h": 84,
+            "n": 1,
+            "txt": [
+              "Sản phẩm"
+            ]
+          },
+          {
+            "id": "9:789",
+            "name": "Text hỗ trợ điều hướng",
+            "type": "INSTANCE",
+            "w": 414,
+            "h": 84,
+            "n": 1,
+            "txt": [
+              "Phân tích"
+            ]
+          },
+          {
+            "id": "9:811",
+            "name": "Text hỗ trợ điều hướng",
+            "type": "INSTANCE",
+            "w": 414,
+            "h": 84,
+            "n": 1,
+            "txt": [
+              "SEO"
+            ]
+          },
+          {
+            "id": "9:795",
+            "name": "Text hỗ trợ điều hướng",
+            "type": "INSTANCE",
+            "w": 414,
+            "h": 84,
+            "n": 1,
+            "txt": [
+              "Bài viết"
+            ]
+          },
+          {
+            "id": "9:812",
+            "name": "Text hỗ trợ điều hướng",
+            "type": "INSTANCE",
+            "w": 414,
+            "h": 84,
+            "n": 1,
+            "txt": [
+              "Tài khoản"
+            ]
+          },
+          {
+            "id": "9:804",
+            "name": "Text hỗ trợ điều hướng",
+            "type": "INSTANCE",
+            "w": 414,
+            "h": 84,
+            "n": 1,
+            "txt": [
+              "Trang và menu"
+            ]
+          },
+          {
+            "id": "9:813",
+            "name": "Text hỗ trợ điều hướng",
+            "type": "INSTANCE",
+            "w": 414,
+            "h": 84,
+            "n": 1,
+            "txt": [
+              "Đăng xuất"
+            ]
+          }
+        ]
+      }
+    ],
+    "componentCount": 2,
+    "components": [
+      {
+        "id": "9:778",
+        "name": "Text hỗ trợ điều hướng",
+        "type": "COMPONENT_SET",
+        "w": 454,
+        "h": 228,
+        "variants": [
+          "Property 1=Default",
+          "Property 1=Variant2"
+        ],
+        "variantCount": 2
+      },
+      {
+        "id": "9:926",
+        "name": "Điều hướng",
+        "type": "COMPONENT",
+        "w": 414,
+        "h": 1506
+      }
+    ],
+    "topInstances": [
+      [
+        "Text hỗ trợ điều hướng",
+        180
+      ],
+      [
+        "Điều hướng",
+        17
+      ],
+      [
+        "Form Starts",
+        2
+      ],
+      [
+        "Form Submissions",
+        2
+      ],
+      [
+        "Conversion Rate",
+        2
+      ],
+      [
+        "Form Completion Rate",
+        2
+      ],
+      [
+        "Total Users",
+        1
+      ],
+      [
+        "Product Page Views",
+        1
+      ],
+      [
+        "CTA Clicks",
+        1
+      ],
+      [
+        "Traffic Sources",
+        1
+      ],
+      [
+        "Vùng trồng",
+        1
+      ],
+      [
+        "Chiết rót",
+        1
+      ],
+      [
+        "Banner trang chủ",
+        1
+      ],
+      [
+        "Nước rửa chén",
+        1
+      ],
+      [
+        "Nước giặt hương cam",
+        1
+      ],
+      [
+        "Rửa tay dạng bọt",
+        1
+      ]
+    ],
+    "tokens": {
+      "colors": [
+        [
+          "#fdfefd",
+          381
+        ],
+        [
+          "#635e5e",
+          271
+        ],
+        [
+          "#fdfefd@0.00",
+          164
+        ],
+        [
+          "#552c2d",
+          147
+        ],
+        [
+          "#4e7a33",
+          124
+        ],
+        [
+          "#fff8db",
+          69
+        ],
+        [
+          "#fff8d8",
+          20
+        ],
+        [
+          "#c3c3c3",
+          17
+        ],
+        [
+          "#f9cc26",
+          15
+        ]
+      ],
+      "strokeColors": [
+        [
+          "#4e7a33/1px",
+          85
+        ]
+      ],
+      "typography": [
+        [
+          "Montserrat:Bold|24px|lh:140%|#fdfefd",
+          164
+        ],
+        [
+          "Montserrat:Regular|18px|lh:135%|#635e5e",
+          155
+        ],
+        [
+          "Montserrat:Bold|18px|lh:135%|#fdfefd",
+          97
+        ],
+        [
+          "Montserrat:Bold|18px|lh:135%|#552c2d",
+          65
+        ],
+        [
+          "Montserrat:Regular|20px|lh:135%|#635e5e",
+          57
+        ],
+        [
+          "Montserrat:Bold|18px|lh:135%|#4e7a33",
+          30
+        ],
+        [
+          "Montserrat:Bold|26px|lh:135%|#552c2d",
+          25
+        ],
+        [
+          "Montserrat:Bold|20px|lh:135%|#552c2d",
+          20
+        ],
+        [
+          "Montserrat:Bold|24px|lh:140%|#552c2d",
+          18
+        ],
+        [
+          "Montserrat:Bold|42px|lh:135%|#552c2d",
+          17
+        ],
+        [
+          "Montserrat:Bold|18px|lh:135%|#635e5e",
+          17
+        ],
+        [
+          "Montserrat:Regular|19px|lh:135%|#635e5e",
+          14
+        ],
+        [
+          "Montserrat:Bold|19px|lh:135%|#635e5e",
+          12
+        ],
+        [
+          "Montserrat:Bold|42px|lh:135%|#4e7a33",
+          12
+        ],
+        [
+          "Montserrat:Regular|17px|lh:135%|#635e5e",
+          12
+        ],
+        [
+          "Montserrat:Regular|24px|lh:135%|#635e5e",
+          4
+        ],
+        [
+          "Montserrat:Bold|40px|lh:135%|#552c2d",
+          2
+        ],
+        [
+          "Montserrat:Bold|48px|lh:135%|#4e7a33",
+          1
+        ],
+        [
+          "Montserrat:Bold|56px|lh:135%|#4e7a33",
+          1
+        ]
+      ],
+      "radii": [
+        [
+          "31px",
+          81
+        ],
+        [
+          "20px",
+          17
+        ]
+      ],
+      "shadows": [],
+      "autoLayoutSpacing": [
+        [
+          "HORIZONTAL:12",
+          79
+        ],
+        [
+          "HORIZONTAL:16",
+          43
+        ],
+        [
+          "VERTICAL:0",
+          40
+        ],
+        [
+          "HORIZONTAL:20",
+          37
+        ],
+        [
+          "VERTICAL:10",
+          30
+        ],
+        [
+          "HORIZONTAL:0",
+          20
+        ],
+        [
+          "VERTICAL:24",
+          19
+        ],
+        [
+          "VERTICAL:12",
+          17
+        ],
+        [
+          "VERTICAL:32",
+          16
+        ],
+        [
+          "HORIZONTAL:24",
+          16
+        ],
+        [
+          "HORIZONTAL:32",
+          7
+        ],
+        [
+          "VERTICAL:22",
+          6
+        ],
+        [
+          "VERTICAL:48",
+          1
+        ],
+        [
+          "VERTICAL:28",
+          1
+        ]
+      ],
+      "autoLayoutPadding": [
+        [
+          "16/16/16/16",
+          79
+        ],
+        [
+          "20/20/20/20",
+          43
+        ],
+        [
+          "18/18/18/18",
+          30
+        ],
+        [
+          "32/32/32/32",
+          21
+        ],
+        [
+          "48/48/48/48",
+          1
+        ]
+      ]
+    }
+  }
+}
