@@ -1,6 +1,8 @@
 'use client';
+import Link from 'next/link';
 import { useState, useTransition } from 'react';
-import { ArrowDown, ArrowUp, Eye, Pencil, Plus } from 'lucide-react';
+import { ArrowDown, ArrowUp, BarChart3, Eye, Pencil, Plus } from 'lucide-react';
+import { AdminSelect, AdminTable } from '@/components/ui/admin-table';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import type { Asset, Entry, Kind } from './model';
@@ -75,16 +77,25 @@ export function Workspace({
         }}
       />
     );
+  const headers = [
+    ...(pages ? ['Thứ tự'] : []),
+    pages ? 'Trang' : 'Tiêu đề',
+    kind === 'article' ? 'Chuyên mục' : 'Liên kết',
+    'Trạng thái',
+    'Thao tác',
+  ];
   return (
-    <section className="space-y-5">
+    <section className="space-y-6">
       <header className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="admin-title">{titles[kind]}</h1>
-        <div className="flex flex-wrap gap-2">
+        <div className="space-y-1">
+          <h1 className="admin-title">{titles[kind]}</h1>
+          <p className="text-sm text-[var(--color-text-body)]">
+            {items.length.toLocaleString('vi-VN')} mục
+          </p>
+        </div>
+        <div className="flex flex-wrap gap-2.5">
           {pages && (
-            <Button
-              variant="outline"
-              onClick={() => setEditing({ kind: 'menu' })}
-            >
+            <Button variant="soft" onClick={() => setEditing({ kind: 'menu' })}>
               Thêm mục menu
             </Button>
           )}
@@ -96,12 +107,12 @@ export function Workspace({
       </header>
       {message && <p role="status">{message}</p>}
       {pages ? (
-        <nav aria-label="Vị trí menu" className="flex gap-2">
+        <nav aria-label="Vị trí menu" className="flex gap-2.5">
           {['Điều hướng', 'Footer'].map((tab) => (
             <Button
               key={tab}
               aria-pressed={location === tab}
-              variant={location === tab ? 'default' : 'outline'}
+              variant={location === tab ? 'default' : 'soft'}
               onClick={() => setLocation(tab)}
             >
               {tab}
@@ -117,8 +128,7 @@ export function Workspace({
             value={search}
             onChange={(e) => setSearch(e.target.value)}
           />
-          <select
-            className="rounded-md border border-input bg-background px-3 py-2 text-sm"
+          <AdminSelect
             aria-label="Trạng thái"
             value={filter}
             onChange={(e) => setFilter(e.target.value)}
@@ -126,91 +136,88 @@ export function Workspace({
             <option value="">Tất cả trạng thái</option>
             <option value="published">Đã xuất bản</option>
             <option value="draft">Bản nháp</option>
-          </select>
+          </AdminSelect>
         </div>
       )}
       {banner && items[0] && (
-        <div className="admin-panel grid gap-4 md:grid-cols-2">
+        <div className="admin-panel grid gap-5 md:grid-cols-2">
           <Preview entry={items[0]} assets={assets} />
           <div className="space-y-3">
-            <h2 className="text-lg font-semibold">Banner trang chủ</h2>
-            <p className="break-all">Liên kết CTA · {items[0].path}</p>
+            <h2 className="text-lg font-bold">Banner trang chủ</h2>
+            <p className="break-all text-sm">Liên kết CTA · {items[0].path}</p>
             <Button onClick={() => edit(items[0]!)}>Thay banner</Button>
           </div>
         </div>
       )}
       {items.length ? (
-        <div className="overflow-x-auto">
-          <table className="admin-table w-full text-left text-sm">
-            <thead>
-              <tr>
-                {pages && <th>Thứ tự</th>}
-                <th>{pages ? 'Trang' : 'Tiêu đề'}</th>
-                <th>{kind === 'article' ? 'Chuyên mục' : 'Liên kết'}</th>
-                <th>Trạng thái</th>
-                <th>Thao tác</th>
-              </tr>
-            </thead>
-            <tbody>
-              {items.map((entry, index) => (
-                <tr key={entry.id}>
-                  {pages && <td>{index + 1}</td>}
-                  <td className="max-w-sm break-words">{entry.title}</td>
-                  <td className="max-w-xs break-all">
-                    {kind === 'article' ? entry.category || '—' : entry.path}
-                  </td>
-                  <td>{entry.published ? 'Đã xuất bản' : 'Bản nháp'}</td>
-                  <td>
-                    <div className="flex flex-wrap gap-2">
-                      {pages ? (
-                        <>
-                          <Button
-                            variant="outline"
-                            size="sm"
-                            aria-label="Lên"
-                            onClick={() => move(entry.id, -1)}
-                            disabled={pending || index === 0}
-                          >
-                            <ArrowUp size={15} />
-                          </Button>
-                          <Button
-                            variant="outline"
-                            size="sm"
-                            aria-label="Xuống"
-                            disabled={pending || index === items.length - 1}
-                            onClick={() => move(entry.id, 1)}
-                          >
-                            <ArrowDown size={15} />
-                          </Button>
-                        </>
-                      ) : (
-                        <Button
-                          variant="outline"
-                          size="sm"
-                          onClick={() => edit(entry, true)}
-                        >
-                          <Eye size={14} />
-                          Xem trước
-                        </Button>
-                      )}
-                      <Button size="sm" onClick={() => edit(entry)}>
-                        <Pencil size={14} />
-                        Sửa
+        <AdminTable label={titles[kind]} headers={headers}>
+          {items.map((entry, index) => (
+            <tr key={entry.id}>
+              {pages && <td className="tabular-nums">{index + 1}</td>}
+              <td className="max-w-sm break-words">{entry.title}</td>
+              <td className="max-w-xs break-all">
+                {kind === 'article' ? entry.category || '—' : entry.path}
+              </td>
+              <td className="whitespace-nowrap">
+                {entry.published ? 'Đã xuất bản' : 'Bản nháp'}
+              </td>
+              <td>
+                <div className="flex flex-wrap gap-2">
+                  {pages ? (
+                    <>
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        aria-label="Lên"
+                        onClick={() => move(entry.id, -1)}
+                        disabled={pending || index === 0}
+                      >
+                        <ArrowUp size={15} />
                       </Button>
-                    </div>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        aria-label="Xuống"
+                        disabled={pending || index === items.length - 1}
+                        onClick={() => move(entry.id, 1)}
+                      >
+                        <ArrowDown size={15} />
+                      </Button>
+                    </>
+                  ) : (
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => edit(entry, true)}
+                    >
+                      <Eye size={14} />
+                      Xem trước
+                    </Button>
+                  )}
+                  <Button size="sm" onClick={() => edit(entry)}>
+                    <Pencil size={14} />
+                    Sửa
+                  </Button>
+                </div>
+              </td>
+            </tr>
+          ))}
+        </AdminTable>
       ) : (
-        <p className="admin-panel">Chưa có nội dung phù hợp.</p>
+        <p className="admin-panel text-sm">Chưa có nội dung phù hợp.</p>
       )}
       {banner && (
         <>
-          <h2 className="text-xl font-semibold">Kho ảnh</h2>
+          <h2 className="text-xl font-bold">Kho ảnh</h2>
           <Gallery assets={assets} selected={image} select={setImage} />
+          <div className="flex justify-center pt-2">
+            <Button asChild>
+              <Link href="/analytics?tab=cta">
+                <BarChart3 size={16} aria-hidden />
+                Hiệu quả CTA
+              </Link>
+            </Button>
+          </div>
         </>
       )}
     </section>

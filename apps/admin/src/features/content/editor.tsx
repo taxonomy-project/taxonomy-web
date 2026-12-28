@@ -10,9 +10,11 @@ import {
   Save,
   Trash2,
 } from 'lucide-react';
+import { AdminSelect } from '@/components/ui/admin-table';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import {
+  ARTICLE_CATEGORIES,
   labels,
   slug,
   type Entry,
@@ -31,15 +33,41 @@ export function Preview({
   assets: Asset[];
 }) {
   const cover = assets.find((asset) => asset.name === entry.image);
+  const storefrontOrigin = (
+    process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'
+  ).replace(/\/$/, '');
+  const resolveImage = (src: string) => {
+    const match =
+      /^\/cms-image\/[a-z]+\/([a-f0-9-]{36}\.(?:jpg|png|webp))$/.exec(src);
+    if (match) {
+      return assets.find((a) => a.name === match[1])?.url ?? src;
+    }
+    if (src.startsWith('/images/')) {
+      return storefrontOrigin + src;
+    }
+    return src;
+  };
   return (
     <article className="space-y-4 break-words">
       <h2 className="text-2xl font-bold text-primary">
         {entry.title || 'Chưa có tiêu đề'}
       </h2>
-      <p className="text-sm">{entry.category}</p>
+      {entry.kind === 'article' && (
+        <p className="text-sm text-[var(--color-text-body)]">
+          {[
+            entry.category,
+            entry.author && `Tác giả: ${entry.author}`,
+            entry.published_label,
+            entry.read_time_minutes && `${entry.read_time_minutes} phút đọc`,
+          ]
+            .filter(Boolean)
+            .join(' · ')}
+        </p>
+      )}
       {cover && (
         <Image
           unoptimized
+          priority={entry.kind === 'banner'}
           width={1080}
           height={480}
           src={cover.url}
@@ -47,13 +75,50 @@ export function Preview({
           className="max-h-96 w-full rounded-md object-cover"
         />
       )}
-      <p className="font-medium">{entry.description}</p>
-      {entry.body.split('\n').map((line, i) =>
-        line.startsWith('## ') ? (
-          <h3 key={i} className="text-lg font-semibold">
-            {line.slice(3)}
-          </h3>
-        ) : (
+      {entry.description && <p className="font-medium">{entry.description}</p>}
+      {entry.body.split(/\r?\n/).map((line, i) => {
+        const trimmed = line.trim();
+        if (!trimmed) return null;
+        if (trimmed.startsWith('## ')) {
+          return (
+            <h3 key={i} className="pt-2 text-xl font-bold text-foreground">
+              {trimmed.slice(3)}
+            </h3>
+          );
+        }
+        if (trimmed.startsWith('### ')) {
+          return (
+            <h4 key={i} className="pt-1 text-lg font-semibold text-foreground">
+              {trimmed.slice(4)}
+            </h4>
+          );
+        }
+        const img = /^!\[([^\]]*)\]\(([^)\s]+)\)$/.exec(trimmed);
+        if (img) {
+          return (
+            <figure key={i} className="space-y-1.5">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={resolveImage(img[2])}
+                alt={img[1] || entry.title}
+                className="max-h-96 w-full rounded-md object-cover"
+              />
+              {img[1] && (
+                <figcaption className="text-center text-xs text-[var(--color-text-body)]">
+                  {img[1]}
+                </figcaption>
+              )}
+            </figure>
+          );
+        }
+        if (/^[-*•]\s+/.test(trimmed)) {
+          return (
+            <p key={i} className="pl-4">
+              • {trimmed.replace(/^[-*•]\s+/, '')}
+            </p>
+          );
+        }
+        return (
           <p key={i} className="whitespace-pre-wrap">
             {line.split(/(\[[^\]]+\]\(\/[a-z0-9_\/-]*\))/).map((chunk, j) => {
               const link = /^\[([^\]]+)\]\((\/(?!\/)[a-z0-9_\/-]*)\)$/.exec(
@@ -72,7 +137,19 @@ export function Preview({
               );
             })}
           </p>
-        ),
+        );
+      })}
+      {entry.tags && entry.tags.length > 0 && (
+        <div className="flex flex-wrap gap-2 pt-2">
+          {entry.tags.map((tag) => (
+            <span
+              key={tag}
+              className="rounded-full bg-accent px-3 py-1 text-xs font-semibold text-foreground"
+            >
+              #{tag}
+            </span>
+          ))}
+        </div>
       )}
     </article>
   );
@@ -110,10 +187,23 @@ export function Editor({
       image: kind === 'banner' ? image : '',
       alt: '',
       published: false,
+      ...(kind === 'article'
+        ? {
+            category: ARTICLE_CATEGORIES[0],
+            tags: [],
+            read_time_minutes: 5,
+            author: 'FUWA3E',
+            published_label: '',
+          }
+        : {}),
     },
+  );
+  const [tagsText, setTagsText] = useState(() =>
+    (entry?.tags ?? []).join(', '),
   );
   const [view, setView] = useState(preview);
   const [showImages, setShowImages] = useState(kind === 'banner');
+  const [showInlineImages, setShowInlineImages] = useState(false);
   const [error, setError] = useState('');
   const [pending, start] = useTransition();
   const body = useRef<HTMLTextAreaElement>(null);
@@ -233,7 +323,86 @@ export function Editor({
                   : 'Tiêu đề',
               180,
             )}
-            {article && input('category', 'Chuyên mục', 100)}
+            {article && (
+              <>
+                <label className="grid gap-1.5 text-sm font-medium">
+                  Chuyên mục
+                  <AdminSelect
+                    className="w-full"
+                    value={draft.category}
+                    onChange={(e) => update({ category: e.target.value })}
+                  >
+                    <option value="">Chọn chuyên mục…</option>
+                    {ARTICLE_CATEGORIES.map((cat) => (
+                      <option key={cat} value={cat}>
+                        {cat}
+                      </option>
+                    ))}
+                    {draft.category &&
+                      !(ARTICLE_CATEGORIES as readonly string[]).includes(
+                        draft.category,
+                      ) && (
+                        <option value={draft.category}>{draft.category}</option>
+                      )}
+                  </AdminSelect>
+                </label>
+                <div className="grid gap-4 sm:grid-cols-3">
+                  <label className="grid gap-1.5 text-sm font-medium">
+                    Tác giả
+                    <Input
+                      maxLength={120}
+                      placeholder="FUWA3E"
+                      value={draft.author ?? ''}
+                      onChange={(e) => update({ author: e.target.value })}
+                    />
+                  </label>
+                  <label className="grid gap-1.5 text-sm font-medium">
+                    Thời gian đọc (phút)
+                    <Input
+                      type="number"
+                      min={1}
+                      max={120}
+                      value={draft.read_time_minutes ?? 5}
+                      onChange={(e) =>
+                        update({
+                          read_time_minutes: e.target.value
+                            ? Number(e.target.value)
+                            : undefined,
+                        })
+                      }
+                    />
+                  </label>
+                  <label className="grid gap-1.5 text-sm font-medium">
+                    Ngày hiển thị
+                    <Input
+                      maxLength={80}
+                      placeholder="28/12/2026"
+                      value={draft.published_label ?? ''}
+                      onChange={(e) =>
+                        update({ published_label: e.target.value })
+                      }
+                    />
+                  </label>
+                </div>
+                <label className="grid gap-1.5 text-sm font-medium">
+                  Từ khóa / Tags (phân cách bằng dấu phẩy)
+                  <Input
+                    maxLength={400}
+                    placeholder="Eco-Enzyme, Sống xanh, FUWA3E"
+                    value={tagsText}
+                    onChange={(e) => {
+                      setTagsText(e.target.value);
+                      update({
+                        tags: e.target.value
+                          .split(',')
+                          .map((t) => t.trim())
+                          .filter(Boolean),
+                      });
+                    }}
+                  />
+                </label>
+              </>
+            )}
             {(kind === 'menu' || kind === 'page') && (
               <>
                 {input('parent', 'Trang cha', 180)}
@@ -281,15 +450,41 @@ export function Editor({
                     <Heading2 size={16} />
                     Tiêu đề
                   </Button>
+                  <Button
+                    variant="soft"
+                    onClick={() => setShowInlineImages(!showInlineImages)}
+                  >
+                    <ImageIcon size={16} />
+                    Chèn ảnh vào bài
+                  </Button>
                   <Button onClick={() => setShowImages(!showImages)}>
                     <ImageIcon size={16} />
-                    Chèn ảnh bìa
+                    Ảnh bìa
                   </Button>
                   <Button onClick={() => insert('[Liên kết](/san-pham)')}>
                     <Link2 size={16} />
                     Liên kết
                   </Button>
                 </div>
+                {showInlineImages && (
+                  <div className="space-y-2 rounded-md border border-border bg-background p-3">
+                    <p className="text-xs font-medium text-[var(--color-text-body)]">
+                      Chọn ảnh từ thư viện để chèn vào vị trí con trỏ trong nội
+                      dung:
+                    </p>
+                    <Gallery
+                      assets={assets}
+                      selected=""
+                      select={(name) => {
+                        if (!name) return;
+                        insert(
+                          `\n![Minh họa bài viết](/cms-image/${kind}/${name})\n`,
+                        );
+                        setShowInlineImages(false);
+                      }}
+                    />
+                  </div>
+                )}
                 <label className="grid gap-2 text-sm font-medium">
                   Nội dung
                   <textarea
@@ -394,18 +589,14 @@ export function Editor({
         </p>
       )}
       <div className="flex flex-wrap gap-3">
-        <Button
-          disabled={pending}
-          variant="outline"
-          onClick={() => save(false)}
-        >
+        <Button disabled={pending} onClick={() => save(false)}>
           <Save size={16} />
           Lưu nháp
         </Button>
         {!view && (
           <Button
             disabled={pending}
-            variant="outline"
+            variant="soft"
             onClick={() => setView(true)}
           >
             <Eye size={16} />

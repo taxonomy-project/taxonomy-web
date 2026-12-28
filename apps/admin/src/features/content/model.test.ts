@@ -72,3 +72,18 @@ it('keeps blog category routes available', () => {
     ).toBe(false);
   }
 });
+
+it('chấp nhận metadata 001300 của bài viết', () => {
+  const rich = {
+    ...draft,
+    category: 'Sản phẩm tẩy rửa',
+    tags: ['Eco-Enzyme', 'FUWA3E'],
+    read_time_minutes: 6,
+    author: 'FUWA3E',
+    published_label: '28/12/2026',
+  };
+  expect(contentSchema.safeParse(rich).success).toBe(true);
+  expect(
+    contentSchema.safeParse({ ...rich, read_time_minutes: 0 }).success,
+  ).toBe(false);
+});
