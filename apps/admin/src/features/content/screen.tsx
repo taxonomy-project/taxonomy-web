@@ -1,5 +1,6 @@
 import { loadContent } from './repository';
 import type { Kind } from './model';
+import { SeoStudio } from './seo-studio';
 import { Workspace } from './workspace';
 
 export async function ContentScreen({ kind }: { kind: Kind }) {
@@ -14,5 +15,7 @@ export async function ContentScreen({ kind }: { kind: Kind }) {
         năng này.
       </p>
     );
+  if (kind === 'seo')
+    return <SeoStudio entries={data.entries} assets={data.assets} />;
   return <Workspace kind={kind} entries={data.entries} assets={data.assets} />;
 }
