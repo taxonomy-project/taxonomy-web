@@ -57,6 +57,7 @@ const COLOR_SWATCHES = [
   { token: '--color-brand-green-light', hex: '#A9CB87', label: 'Color' },
   { token: '--color-bg-surface', hex: '#FFFFFF', label: 'Color 2' },
   { token: '--color-bg-subtle', hex: '#F5F5F5', label: 'Trắng bổ trợ' },
+  { token: '--color-sale', hex: '#FF383C', label: 'Đỏ giá ưu đãi' },
 ];
 
 const DEMO_REVIEWS: CustomerReviewItem[] = [
