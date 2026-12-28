@@ -100,7 +100,7 @@ export function NeedPosterCard({
       )}
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-[var(--color-brand-brown)]/25 transition duration-300 group-hover:bg-[var(--color-brand-green)]/65"
+        className="absolute inset-0 bg-gradient-to-t from-[var(--color-brand-brown)]/80 via-[var(--color-brand-brown)]/25 to-transparent transition duration-300 group-hover:from-[var(--color-brand-green)]/85 group-hover:via-[var(--color-brand-green)]/65 group-hover:to-[var(--color-brand-green)]/55"
       />
       <div className="relative z-10 flex w-full flex-col items-center justify-end text-center transition duration-300 group-hover:justify-center">
         <span className="text-xl font-extrabold tracking-wide uppercase drop-shadow sm:text-2xl">
