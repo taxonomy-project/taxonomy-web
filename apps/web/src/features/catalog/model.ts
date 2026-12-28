@@ -1,8 +1,12 @@
-import type { Product, ProductVariant } from '@/data/types';
+import type { Product, ProductVariant } from '../../data/types';
+import { PRODUCT_CATEGORY_SLUGS } from '../../lib/routes';
 import type { Database } from '@taxonomy/shared/database';
 
 export type CatalogVariant = Omit<ProductVariant, 'price'> & {
   price: number | null;
+  originalPrice?: number;
+  volume?: string;
+  scent?: string;
 };
 export type CatalogProduct = Omit<
   Product,
@@ -12,6 +16,9 @@ export type CatalogProduct = Omit<
   category: string;
   rating?: number;
   reviewCount?: number;
+  soldLabel?: string;
+  highlights?: string[];
+  gallery?: string[];
 };
 export type CatalogCategory = {
   key: string;
@@ -38,6 +45,9 @@ export function mapCatalog(
       label: v.name,
       inStock: true,
       price: v.price ?? null,
+      originalPrice: v.original_price ?? undefined,
+      volume: v.volume || undefined,
+      scent: v.scent || undefined,
     });
     options.set(v.product_id, group);
   }
@@ -45,6 +55,16 @@ export function mapCatalog(
     .filter((p) => p.published && (!live || !p.is_sample))
     .map((p) => {
       const category = p.category_id ? byId.get(p.category_id) : undefined;
+      const primaryUrl = p.image_path ? imageUrl(p.image_path) : '';
+      const galleryPaths = Array.isArray(p.gallery_paths)
+        ? p.gallery_paths
+        : [];
+      const galleryUrls = [
+        ...(primaryUrl ? [primaryUrl] : []),
+        ...galleryPaths
+          .filter((gp) => gp && gp !== p.image_path)
+          .map((gp) => (gp.startsWith('/') ? gp : imageUrl(gp))),
+      ];
       return {
         id: p.id,
         slug: p.slug,
@@ -53,13 +73,20 @@ export function mapCatalog(
         categoryLabel: category?.name ?? 'Chưa phân loại',
         shortDescription: p.description,
         description: p.description,
-        imageUrl: p.image_path ? imageUrl(p.image_path) : '',
-        functionCodes: [],
+        imageUrl: primaryUrl,
+        gallery: galleryUrls.length ? galleryUrls : undefined,
+        functionCodes: (p.function_codes ?? []) as Product['functionCodes'],
+        rating: p.rating ?? undefined,
+        reviewCount: p.review_count ?? undefined,
+        soldLabel: p.sold_label || undefined,
+        highlights: p.highlights?.length ? p.highlights : undefined,
+        isBestSeller: Boolean(p.is_best_seller),
         variants: options.get(p.id) ?? [],
         tabs: {
           info: p.description,
           ingredients: p.ingredients ?? '',
           usage: p.instructions ?? '',
+          faq: Array.isArray(p.faqs) ? p.faqs : undefined,
         },
       };
     });
@@ -79,5 +106,13 @@ export function mapCatalog(
           : '/san-pham/' + key,
     });
   }
+  const categoryOrder = new Map<string, number>(
+    PRODUCT_CATEGORY_SLUGS.map((slug, idx) => [slug, idx]),
+  );
+  visible.sort(
+    (a, b) =>
+      (categoryOrder.get(a.key) ?? 99) - (categoryOrder.get(b.key) ?? 99) ||
+      a.label.localeCompare(b.label, 'vi'),
+  );
   return { products, categories: visible };
 }
