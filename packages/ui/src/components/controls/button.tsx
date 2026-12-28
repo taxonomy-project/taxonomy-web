@@ -42,6 +42,26 @@ const SIZE_CLASSES: Record<FuwaButtonSize, string> = {
   xl: 'h-16 px-10 text-lg sm:text-xl',
 };
 
+export function fuwaButtonClasses({
+  variant = 'primary',
+  size = 'md',
+  fullWidth = false,
+  className,
+}: {
+  variant?: FuwaButtonVariant;
+  size?: FuwaButtonSize;
+  fullWidth?: boolean;
+  className?: string;
+} = {}) {
+  return cn(
+    'inline-flex cursor-pointer items-center justify-center gap-2 transition-all duration-200 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-45',
+    VARIANT_CLASSES[variant],
+    SIZE_CLASSES[size],
+    fullWidth && 'w-full',
+    className,
+  );
+}
+
 export function FuwaButton({
   variant = 'primary',
   size = 'md',
@@ -54,13 +74,7 @@ export function FuwaButton({
   return (
     <button
       type={type}
-      className={cn(
-        'inline-flex cursor-pointer items-center justify-center gap-2 transition-all duration-200 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-45',
-        VARIANT_CLASSES[variant],
-        SIZE_CLASSES[size],
-        fullWidth && 'w-full',
-        className,
-      )}
+      className={fuwaButtonClasses({ variant, size, fullWidth, className })}
       style={
         variant === 'gradient-lg'
           ? { backgroundImage: 'var(--gradient-cta-promo)', ...style }
