@@ -47,7 +47,7 @@ export function AdminNavigation({
     );
     return (
       <form
-        className="relative w-full max-w-lg"
+        className="relative w-full max-w-2xl"
         onSubmit={(e) => {
           e.preventDefault();
           if (query.trim() && results[0]) {
@@ -68,13 +68,13 @@ export function AdminNavigation({
           type="search"
           aria-label="Tìm mục quản trị"
           placeholder="Tìm mục quản trị"
-          className="w-full rounded-xl bg-accent py-3 pr-11 pl-5 text-sm"
+          className="h-12 w-full rounded-[20px] bg-accent py-3 pr-12 pl-5 text-sm text-foreground placeholder:text-[var(--color-text-body)]/55 lg:text-base"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
         />
         <Search
-          size={19}
-          className="pointer-events-none absolute top-3 right-4 opacity-60"
+          size={20}
+          className="pointer-events-none absolute top-3.5 right-4 text-[var(--color-text-body)]/55"
           aria-hidden
         />
         {query.trim() && (
@@ -99,7 +99,7 @@ export function AdminNavigation({
     );
   }
   return (
-    <nav aria-label="Quản trị" className="flex flex-col gap-1 lg:gap-2">
+    <nav aria-label="Quản trị" className="flex flex-col gap-1 lg:gap-1.5">
       {available.map(([href, label, Icon]) => (
         <Link
           key={href}
@@ -107,9 +107,9 @@ export function AdminNavigation({
           aria-current={
             path === href || path.startsWith(href + '/') ? 'page' : undefined
           }
-          className="flex items-center gap-2 px-3 py-3 text-sm font-semibold hover:bg-white/10 aria-[current=page]:bg-white aria-[current=page]:text-foreground lg:gap-3 lg:px-6 lg:text-base"
+          className="flex items-center gap-3.5 px-4 py-3.5 text-base font-bold transition-colors hover:bg-white/10 aria-[current=page]:bg-white aria-[current=page]:text-foreground lg:gap-4 lg:px-7 lg:py-4 lg:text-lg"
         >
-          <Icon size={20} aria-hidden />
+          <Icon size={22} aria-hidden className="shrink-0" />
           {label}
         </Link>
       ))}
