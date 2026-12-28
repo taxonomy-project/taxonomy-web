@@ -1,9 +1,10 @@
-import { cmsMetadata } from '@/lib/cms';
 import type { Metadata } from 'next';
-import Link from 'next/link';
-import { FuwaButton, SectionHeading, SubNavBar } from '@taxonomy/ui';
+import { Breadcrumb, SubNavBar } from '@taxonomy/ui';
+import { cmsMetadata } from '@/lib/cms';
 import { BRAND_SUB_NAV_ITEMS } from '@/data/about';
 import { getAboutContent } from '@/data/repositories/content';
+import { PageTracking } from '@/features/analytics/tracking';
+import { analyticsEnabled } from '@/lib/supabase';
 import { ROUTES } from '@/lib/routes';
 
 export function generateMetadata(): Promise<Metadata> {
@@ -18,131 +19,143 @@ export default async function AboutStoryPage() {
   const { story } = await getAboutContent();
 
   return (
-    <div className="w-full">
+    <div className="w-full bg-[var(--color-bg-surface)]">
+      {analyticsEnabled() && <PageTracking page="content" />}
       <SubNavBar
         items={BRAND_SUB_NAV_ITEMS}
         activeKey="cau-chuyen"
         tone="subtle"
       />
 
-      {/* Hero */}
-      <section className="bg-[var(--color-brand-yellow-soft)] py-14 lg:py-20">
-        <div className="mx-auto max-w-[var(--container-max)] space-y-8 px-4 sm:px-8">
-          <div className="mx-auto max-w-3xl space-y-4 text-center">
-            <p className="text-xs font-extrabold tracking-widest text-[var(--color-brand-green)] uppercase">
-              {story.eyebrow}
-            </p>
-            <h1 className="text-[clamp(32px,4.5vw,56px)] leading-tight font-extrabold text-[var(--color-brand-brown)]">
-              {story.title}
-            </h1>
-            <p className="text-base leading-relaxed text-[var(--color-text-body)] sm:text-lg">
-              {story.subtitle}
-            </p>
-          </div>
-
-          <div className="overflow-hidden rounded-[var(--radius-xl)] bg-white p-3 shadow-sm">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={story.heroImageUrl}
-              alt={story.title}
-              className="aspect-[16/7] w-full rounded-[var(--radius-lg)] object-cover"
-            />
-          </div>
+      {/* 1. Full-bleed FUWA Bamboo Letter Banner + Breadcrumb */}
+      <section className="relative w-full overflow-hidden bg-[var(--color-bg-subtle)]">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={story.heroImageUrl}
+          alt="FUWA3E — Câu chuyện thương hiệu"
+          className="h-[260px] w-full object-cover sm:h-[360px] lg:h-[420px]"
+        />
+        <div className="absolute top-4 left-0 right-0 mx-auto max-w-[var(--container-max)] px-[var(--container-pad)]">
+          <Breadcrumb
+            tone="light"
+            items={[
+              { label: 'Trang chủ', href: ROUTES.HOME },
+              { label: 'Về Fuwa3e', href: ROUTES.ABOUT_STORY },
+              { label: 'Thương hiệu' },
+              { label: 'Câu chuyện thương hiệu' },
+            ]}
+          />
         </div>
       </section>
 
-      {/* CEO / Founder Message */}
-      <section className="mx-auto max-w-[var(--container-max)] px-4 py-16 sm:px-8 lg:py-20">
-        <div className="grid items-center gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-14">
-          <div className="overflow-hidden rounded-[var(--radius-xl)] bg-[var(--color-bg-subtle)] p-3">
+      {/* 2. Centered Enzyme - Ecosystem - Earth + Giant Yellow FUWA3E */}
+      <section className="py-10 text-center sm:py-12">
+        <div className="mx-auto max-w-4xl px-4">
+          <p className="text-base font-extrabold text-[var(--color-brand-green)] sm:text-xl">
+            {story.eyebrow}
+          </p>
+          <h1 className="mt-1 text-[clamp(52px,8vw,96px)] leading-none font-black tracking-tight text-[var(--color-brand-yellow)]">
+            {story.title}
+          </h1>
+        </div>
+      </section>
+
+      {/* 3. Full-bleed 50/50 Split: Solid Green (Chiến binh / CEO Portrait / trái cây) + Soft-Yellow Letter */}
+      <section className="grid w-full lg:grid-cols-[0.42fr_0.58fr]">
+        {/* Left Solid Green Column */}
+        <div className="flex flex-col items-center justify-center gap-6 bg-[var(--color-brand-green)] px-8 py-14 text-center text-white lg:py-20">
+          <p className="text-4xl font-extrabold tracking-tight sm:text-5xl">
+            Chiến binh
+          </p>
+          <div className="h-60 w-60 overflow-hidden rounded-full border-4 border-white/25 bg-[var(--color-brand-yellow-soft)] shadow-md sm:h-72 sm:w-72">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={story.ceoMessage.portraitUrl}
               alt={story.ceoMessage.heading}
-              className="aspect-[4/5] w-full rounded-[var(--radius-lg)] object-cover"
+              className="h-full w-full object-cover object-top"
             />
           </div>
+          <p className="text-4xl font-extrabold tracking-tight sm:text-5xl">
+            trái cây
+          </p>
+        </div>
 
-          <div className="space-y-5">
-            <p className="text-xs font-extrabold tracking-widest text-[var(--color-brand-green)] uppercase">
-              {story.ceoMessage.eyebrow}
+        {/* Right Soft-Yellow CEO Letter */}
+        <div className="bg-[var(--color-brand-yellow-soft)] px-6 py-12 sm:px-12 lg:px-16 lg:py-16">
+          <div className="max-w-2xl space-y-5">
+            <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[var(--color-brand-brown)]/20 pb-4">
+              <div>
+                <h2 className="text-2xl leading-tight font-extrabold text-[var(--color-brand-green)] sm:text-3xl">
+                  {story.ceoMessage.eyebrow}
+                </h2>
+                <p className="mt-2 text-sm font-extrabold tracking-wide text-[var(--color-brand-brown)] uppercase">
+                  {story.ceoMessage.heading}
+                </p>
+              </div>
+              <p className="text-right text-xs font-medium text-[var(--color-text-secondary)]">
+                Tổng giám đốc Công ty
+                <br />
+                Fuwa Biotech
+              </p>
+            </div>
+
+            <p className="text-sm leading-relaxed font-bold text-[var(--color-brand-brown)] sm:text-base">
+              {story.ceoMessage.quote}
             </p>
-            <h2 className="text-2xl leading-tight font-bold text-[var(--color-brand-brown)] sm:text-4xl">
-              {story.ceoMessage.heading}
-            </h2>
-            <blockquote className="rounded-[var(--radius-lg)] border-l-4 border-[var(--color-brand-yellow)] bg-[var(--color-brand-yellow-soft)]/70 p-5 text-base leading-relaxed font-semibold text-[var(--color-brand-brown)] italic sm:text-lg">
-              “{story.ceoMessage.quote}”
-            </blockquote>
-            {story.ceoMessage.paragraphs.map((paragraph) => (
+
+            {story.ceoMessage.paragraphs.map((paragraph, idx) => (
               <p
-                key={paragraph}
-                className="text-base leading-relaxed text-[var(--color-text-body)]"
+                key={idx}
+                className="text-sm leading-relaxed text-[var(--color-text-body)] sm:text-[15px]"
               >
                 {paragraph}
               </p>
             ))}
-            <div className="pt-2">
-              <p className="font-bold text-[var(--color-brand-brown)]">
-                {story.ceoMessage.author}
-              </p>
-              <p className="text-sm text-[var(--color-text-secondary)]">
-                {story.ceoMessage.role}
-              </p>
-            </div>
+
+            <p className="pt-1 text-sm font-bold text-[var(--color-brand-brown)]">
+              {story.ceoMessage.closing}
+            </p>
           </div>
         </div>
       </section>
 
-      {/* Pineapple Peel Journey */}
-      <section className="bg-[var(--color-bg-subtle)] py-16 lg:py-20">
-        <div className="mx-auto max-w-[var(--container-max)] space-y-12 px-4 sm:px-8">
-          <SectionHeading
-            title="Hành trình tái sinh từ vỏ dứa"
-            subtitle="Ba chặng chuyển hóa giúp phụ phẩm nông nghiệp trở thành chế phẩm làm sạch an lành."
-          />
-
-          <div className="grid gap-8 lg:grid-cols-3">
-            {story.journeyStages.map((stage) => (
-              <article
-                key={stage.step}
-                className="flex flex-col overflow-hidden rounded-[var(--radius-xl)] border border-[var(--color-border-subtle)] bg-[var(--color-bg-surface)] shadow-xs"
-              >
-                <div className="aspect-[16/10] w-full overflow-hidden bg-[var(--color-brand-yellow-soft)]">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={stage.imageUrl}
-                    alt={stage.title}
-                    className="h-full w-full object-cover"
-                  />
-                </div>
-                <div className="flex flex-1 flex-col gap-3 p-6">
-                  <span className="text-xs font-extrabold tracking-widest text-[var(--color-brand-green)] uppercase">
-                    CHẶNG {stage.step}
-                  </span>
-                  <h3 className="text-xl font-bold text-[var(--color-brand-brown)]">
-                    {stage.title}
-                  </h3>
-                  <p className="text-sm leading-relaxed text-[var(--color-text-body)] sm:text-base">
-                    {stage.description}
-                  </p>
-                </div>
-              </article>
-            ))}
-          </div>
-
-          <div className="flex flex-wrap justify-center gap-4 pt-2">
-            <Link href={ROUTES.ABOUT_MISSION}>
-              <FuwaButton variant="solid-green" size="md">
-                TẦM NHÌN &amp; SỨ MỆNH
-              </FuwaButton>
-            </Link>
-            <Link href={ROUTES.ECO_ENZYME_PROCESS}>
-              <FuwaButton variant="outline-green" size="md">
-                XEM QUY TRÌNH LÊN MEN 90 NGÀY
-              </FuwaButton>
-            </Link>
-          </div>
+      {/* 4. Đãi "Rác" Tìm Vàng — Editorial + Aerial Factory Photo */}
+      <section className="mx-auto max-w-4xl space-y-8 px-4 py-16 sm:px-8 lg:py-20">
+        <div className="space-y-2 text-center">
+          <p className="text-xs font-extrabold tracking-widest text-[var(--color-brand-brown)] uppercase sm:text-sm">
+            {story.editorialEyebrow}
+          </p>
+          <h2 className="text-3xl leading-tight font-extrabold text-[var(--color-brand-green)] sm:text-5xl">
+            Hành trình tái sinh
+            <br />
+            từ vỏ dứa
+          </h2>
         </div>
+
+        <div className="space-y-4 text-sm leading-relaxed text-[var(--color-text-body)] sm:text-base">
+          {story.editorialTopParagraphs.map((paragraph, idx) => (
+            <p key={idx}>{paragraph}</p>
+          ))}
+        </div>
+
+        <div className="overflow-hidden rounded-[var(--radius-md)] bg-[var(--color-bg-subtle)]">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={story.editorialFactoryImage}
+            alt="Nhà máy lên men vỏ dứa FUWA Biotech tại Thanh Hóa"
+            className="w-full object-cover"
+          />
+        </div>
+
+        <div className="space-y-4 text-sm leading-relaxed text-[var(--color-text-body)] sm:text-base">
+          {story.editorialBottomParagraphs.map((paragraph, idx) => (
+            <p key={idx}>{paragraph}</p>
+          ))}
+        </div>
+
+        <p className="pt-2 text-right text-sm font-bold text-[var(--color-brand-brown)] italic sm:text-base">
+          {story.editorialSignature}
+        </p>
       </section>
     </div>
   );

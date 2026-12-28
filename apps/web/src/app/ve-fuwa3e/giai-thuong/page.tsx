@@ -1,7 +1,6 @@
-import { cmsMetadata } from '@/lib/cms';
 import type { Metadata } from 'next';
-import Link from 'next/link';
-import { FuwaButton, SubNavBar } from '@taxonomy/ui';
+import { Breadcrumb, SubNavBar } from '@taxonomy/ui';
+import { cmsMetadata } from '@/lib/cms';
 import { CERT_AWARD_TOP_NAV_ITEMS } from '@/data/about';
 import { getAboutContent } from '@/data/repositories/content';
 import { AnchorSubNav } from '@/features/about/anchor-sub-nav';
@@ -9,7 +8,7 @@ import { ROUTES } from '@/lib/routes';
 
 export function generateMetadata(): Promise<Metadata> {
   return cmsMetadata('/ve-fuwa3e/giai-thuong', {
-    title: 'Giải thưởng & Dấu ấn 2020 – 2024',
+    title: 'Chứng nhận và Giải thưởng — Giải thưởng',
     description:
       '9 giải thưởng và vinh danh tiêu biểu của FUWA3E từ 2020 đến 2024 về khởi nghiệp xanh, kinh tế tuần hoàn và hành động vì cộng đồng.',
   });
@@ -23,88 +22,110 @@ export default async function AboutAwardsPage() {
   }));
 
   return (
-    <div className="w-full">
+    <div className="w-full bg-[var(--color-bg-surface)]">
       <SubNavBar
         items={CERT_AWARD_TOP_NAV_ITEMS}
         activeKey="giai-thuong"
         tone="subtle"
       />
 
-      {/* Hero */}
-      <section className="bg-[var(--color-bg-page)] py-12 lg:py-16">
-        <div className="mx-auto max-w-3xl space-y-4 px-4 text-center sm:px-8">
-          <p className="text-xs font-extrabold tracking-widest text-[var(--color-brand-green)] uppercase">
-            {awards.eyebrow}
-          </p>
-          <h1 className="text-[clamp(30px,4vw,52px)] leading-tight font-extrabold text-[var(--color-brand-brown)]">
+      {/* 1. Banner Header matching awards.webp */}
+      <section className="relative flex min-h-[190px] items-center justify-center overflow-hidden bg-[var(--color-bg-subtle)]">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={awards.heroImageUrl}
+          alt="Chứng nhận và Giải thưởng FUWA3E"
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-white/75 via-white/55 to-white/25" />
+        <div className="absolute top-3 left-0 right-0 mx-auto max-w-[var(--container-max)] px-[var(--container-pad)]">
+          <Breadcrumb
+            items={[
+              { label: 'Trang chủ', href: ROUTES.HOME },
+              { label: 'Về Fuwa3e', href: ROUTES.ABOUT_STORY },
+              { label: 'Chứng nhận & Giải thưởng' },
+              { label: 'Giải thưởng' },
+            ]}
+          />
+        </div>
+        <h1 className="relative z-10 px-4 pt-6 text-center text-3xl font-extrabold text-[var(--color-brand-green)] sm:text-4xl">
+          Chứng nhận và Giải thưởng
+        </h1>
+      </section>
+
+      {/* 2. Intro + 9 Award Logos (5 top + 4 bottom) */}
+      <section className="mx-auto max-w-[var(--container-max)] space-y-8 px-[var(--container-pad)] py-10 text-center">
+        <div className="mx-auto max-w-3xl space-y-2">
+          <h2 className="text-2xl font-extrabold text-[var(--color-brand-brown)] sm:text-3xl">
             {awards.title}
-          </h1>
-          <p className="text-base leading-relaxed text-[var(--color-text-body)] sm:text-lg">
+          </h2>
+          <p className="text-xs leading-relaxed text-[var(--color-text-body)] sm:text-sm">
             {awards.subtitle}
           </p>
         </div>
-      </section>
 
-      {/* Scrollable Yellow-Soft Anchor Bar */}
-      <AnchorSubNav items={anchorItems} tone="yellow-soft" />
-
-      {/* 9 Award Sections */}
-      <div className="mx-auto max-w-[var(--container-max)] space-y-10 px-4 py-14 sm:px-8 lg:py-20">
-        {awards.items.map((award, idx) => (
-          <section
-            key={award.id}
-            id={award.id}
-            className="scroll-mt-36 grid items-center gap-8 rounded-[var(--radius-xl)] border border-[var(--color-border-subtle)] bg-[var(--color-bg-surface)] p-6 shadow-xs sm:p-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-10"
-          >
-            <div className={idx % 2 === 1 ? 'lg:order-2' : undefined}>
-              <div className="overflow-hidden rounded-[var(--radius-lg)] bg-[var(--color-bg-subtle)] p-2.5">
+        <div className="flex flex-wrap items-start justify-center gap-x-8 gap-y-6">
+          {awards.items.map((award) => (
+            <a
+              key={award.id}
+              href={`#${award.id}`}
+              className="group flex w-36 flex-col items-center gap-2 text-center transition hover:-translate-y-1 sm:w-44"
+            >
+              <div className="flex h-16 w-full items-center justify-center">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={award.imageUrl}
                   alt={award.title}
-                  className="aspect-[16/10] w-full rounded-[var(--radius-md)] object-cover"
+                  className="max-h-full w-auto object-contain"
                 />
               </div>
-            </div>
+              <span className="text-[10px] font-bold tracking-wide text-[var(--color-brand-green)] uppercase">
+                {award.shortLabel}
+              </span>
+            </a>
+          ))}
+        </div>
+      </section>
 
-            <div className="space-y-3.5">
-              <div className="flex flex-wrap items-center gap-2.5">
-                <span className="rounded-full bg-[var(--color-brand-yellow)] px-3.5 py-1 text-xs font-extrabold text-[var(--color-brand-brown)] tabular-nums">
-                  NĂM {award.year}
-                </span>
-                <span className="text-xs font-bold text-[var(--color-brand-green)] uppercase">
-                  GIẢI THƯỞNG 0{idx + 1} / 09
-                </span>
-              </div>
+      {/* 3. Scrollable Yellow-Soft Anchor Bar */}
+      <AnchorSubNav items={anchorItems} tone="yellow-soft" />
 
-              <h2 className="text-xl leading-snug font-bold text-[var(--color-brand-brown)] sm:text-2xl">
+      {/* 4. 9 Award Detail Sections (Left Copy + Right Soft-Yellow Logo Card) */}
+      <div className="mx-auto max-w-[var(--container-max)] divide-y divide-[var(--color-border-subtle)] px-[var(--container-pad)] py-6 lg:py-10">
+        {awards.items.map((award) => (
+          <section
+            key={award.id}
+            id={award.id}
+            className="grid scroll-mt-36 items-center gap-8 py-10 lg:grid-cols-[1fr_0.95fr] lg:gap-14"
+          >
+            <div className="space-y-3">
+              <h2 className="text-2xl leading-snug font-extrabold text-[var(--color-brand-green)] sm:text-3xl">
                 {award.title}
               </h2>
-              <p className="text-sm font-semibold text-[var(--color-text-secondary)]">
-                Đơn vị trao giải: {award.organization}
+              <p className="text-xs font-extrabold tracking-wide text-[var(--color-brand-brown)] uppercase">
+                {award.subtitle}
               </p>
-              <p className="text-sm leading-relaxed text-[var(--color-text-body)] sm:text-base">
+              <p className="text-sm leading-relaxed text-[var(--color-text-body)] sm:text-[15px]">
                 {award.description}
               </p>
-              <div className="rounded-[var(--radius-md)] bg-[var(--color-brand-green-tint)] px-4 py-3 text-sm font-semibold text-[var(--color-brand-green)]">
-                Tác động nổi bật: {award.impact}
-              </div>
+              <a
+                href={`#${award.id}`}
+                className="inline-flex items-center gap-1.5 pt-1 text-xs font-extrabold tracking-wide text-[var(--color-brand-brown)] underline underline-offset-4 hover:text-[var(--color-brand-green)]"
+              >
+                XEM GIẤY CHỨNG NHẬN →
+              </a>
+            </div>
+
+            <div className="flex aspect-[16/10] items-center justify-center rounded-[var(--radius-xl)] bg-[var(--color-brand-yellow-soft)]/70 p-10">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={award.imageUrl}
+                alt={award.title}
+                className="max-h-40 w-auto object-contain"
+              />
             </div>
           </section>
         ))}
-
-        <div className="flex flex-wrap justify-center gap-4 pt-4">
-          <Link href={ROUTES.ABOUT_CERTIFICATIONS}>
-            <FuwaButton variant="outline-green" size="md">
-              XEM 5 CHỨNG NHẬN CHẤT LƯỢNG
-            </FuwaButton>
-          </Link>
-          <Link href={ROUTES.ABOUT_STORY}>
-            <FuwaButton variant="solid-green" size="md">
-              QUAY LẠI CÂU CHUYỆN THƯƠNG HIỆU
-            </FuwaButton>
-          </Link>
-        </div>
       </div>
     </div>
   );
