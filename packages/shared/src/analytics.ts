@@ -9,6 +9,39 @@ export const trafficSource = z.enum([
   'other',
 ]);
 export type TrafficSource = z.infer<typeof trafficSource>;
+
+export const trackedPage = z.enum([
+  'home',
+  'products',
+  'product',
+  'cart',
+  'checkout',
+  'content',
+]);
+export type TrackedPage = z.infer<typeof trackedPage>;
+
+export const ctaReportGroup = z.enum([
+  'buy-now',
+  'learn-more',
+  'add-to-cart',
+  'quantity-change',
+  'explore',
+  'place-order',
+]);
+export type CtaReportGroup = z.infer<typeof ctaReportGroup>;
+
+export const ctaId = z.enum(['home-products', ...ctaReportGroup.options]);
+export type CtaId = z.infer<typeof ctaId>;
+
+export const ctaLabels: Record<CtaReportGroup, string> = {
+  'buy-now': 'Mua ngay',
+  'learn-more': 'Tìm hiểu',
+  'add-to-cart': 'Thêm vào giỏ hàng',
+  'quantity-change': 'Tăng / giảm số lượng (+ / -)',
+  explore: 'Khám phá',
+  'place-order': 'Đặt ngay',
+};
+
 export const analyticsIdentity = z.strictObject({
   visitorId: z.uuid(),
   sessionId: z.uuid(),
@@ -22,12 +55,12 @@ export const analyticsEvent = z
   .discriminatedUnion('name', [
     common.extend({
       name: z.literal('page_viewed'),
-      page: z.enum(['home', 'products', 'product']),
+      page: trackedPage,
     }),
     product.extend({ name: z.literal('product_viewed') }),
     common.extend({
       name: z.literal('cta_clicked'),
-      ctaId: z.literal('home-products'),
+      ctaId,
     }),
     attempt.extend({
       name: z.literal('order_form_opened'),
