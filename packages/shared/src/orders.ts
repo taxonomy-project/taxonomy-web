@@ -3,7 +3,7 @@ import { z } from 'zod';
 export const orderStatus = z.enum(['pending', 'contacted', 'completed']);
 export type OrderStatus = z.infer<typeof orderStatus>;
 export const orderStatusLabels: Record<OrderStatus, string> = {
-  pending: 'Chờ liên hệ',
+  pending: 'Mới tiếp nhận',
   contacted: 'Đã liên hệ',
   completed: 'Hoàn tất',
 };

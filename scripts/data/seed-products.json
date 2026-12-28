@@ -1,0 +1,890 @@
+{
+  "categories": [
+    { "slug": "ve-sinh-nha-cua", "name": "Vệ sinh nhà cửa" },
+    { "slug": "ve-sinh-nha-bep", "name": "Vệ sinh nhà bếp" },
+    { "slug": "ve-sinh-hang-ngay", "name": "Vệ sinh hàng ngày" }
+  ],
+  "products": [
+    {
+      "slug": "nuoc-lau-san",
+      "name": "Nước lau sàn FUWA3E",
+      "categorySlug": "ve-sinh-nha-cua",
+      "functionCodes": ["FNC-01"],
+      "soldLabel": "Đã bán 12k+",
+      "rating": 5.0,
+      "reviewCount": 247,
+      "isBestSeller": false,
+      "shortDescription": "Làm sạch và khử mùi hiệu quả trên nhiều bề mặt sàn, hỗ trợ xua đuổi muỗi và côn trùng.",
+      "infoText": "Nước lau sàn Fuwa3e là sản phẩm tẩy rửa sinh học được phát triển trên nền tảng công nghệ Eco-Enzyme lên men tự nhiên từ vỏ dứa. Sản phẩm chuyên dùng để làm sạch và khử mùi trên các chất liệu sàn phổ biến như gạch men, đá và gỗ.",
+      "highlights": ["Làm sạch", "Lành tính", "An toàn cho trẻ em"],
+      "ingredients": "Nước, Dịch chiết lên men từ vỏ dứa, Cocamidopropyl Betaine, Decyl Glucoside, Glycerin, Xanthan Gum, Sodium Bicarbonate, Sodium Chloride, Sodium Benzoate, Potassium Sorbate, Phenoxyethanol, Tinh dầu sả chanh/ Tinh dầu quế",
+      "instructions": "Pha 20-30 ml (hoặc 3 nắp) Nước Lau Sàn Fuwa3e với 5 lít nước sạch, dùng để lau sàn như thông thường.\nLưu ý: Sản phẩm ít bọt hơn các sản phẩm thông thường.",
+      "localGallery": [
+        "products/nuoc-lau-san.webp",
+        "products/nuoc-lau-san-2.webp",
+        "products/nuoc-lau-san-3.webp",
+        "products/nuoc-lau-san-4.webp"
+      ],
+      "variants": [
+        {
+          "volume": "100ml",
+          "scent": "Hương quế",
+          "name": "100ml · Hương quế",
+          "price": 20000,
+          "originalPrice": 24000
+        },
+        {
+          "volume": "100ml",
+          "scent": "Sả chanh",
+          "name": "100ml · Sả chanh",
+          "price": 21000,
+          "originalPrice": 25000
+        },
+        {
+          "volume": "500ml",
+          "scent": "Hương quế",
+          "name": "500ml · Hương quế",
+          "price": 69000,
+          "originalPrice": 82000
+        },
+        {
+          "volume": "500ml",
+          "scent": "Sả chanh",
+          "name": "500ml · Sả chanh",
+          "price": 75000,
+          "originalPrice": 89000
+        },
+        {
+          "volume": "2L",
+          "scent": "Hương quế",
+          "name": "2L · Hương quế",
+          "price": 175000,
+          "originalPrice": 210000
+        },
+        {
+          "volume": "2L",
+          "scent": "Sả chanh",
+          "name": "2L · Sả chanh",
+          "price": 185000,
+          "originalPrice": 220000
+        },
+        {
+          "volume": "10L",
+          "scent": "Hương quế",
+          "name": "10L · Hương quế",
+          "price": 650000,
+          "originalPrice": 780000
+        },
+        {
+          "volume": "10L",
+          "scent": "Sả chanh",
+          "name": "10L · Sả chanh",
+          "price": 680000,
+          "originalPrice": 810000
+        }
+      ],
+      "reviews": [
+        {
+          "reviewerName": "Thu Hà",
+          "rating": 5,
+          "body": "Nhà mình có bé đang tập bò nên đổi sang loại này cho yên tâm. Lau xong sàn khô ráo, đi chân trần không bị rít mà mùi sả chanh thoang thoảng rất dễ chịu."
+        },
+        {
+          "reviewerName": "Lan Anh",
+          "rating": 5,
+          "body": "Mới đầu dùng chưa quen vì ít bọt hơn loại cũ, nhưng lau quen rồi lại thích vì chỉ cần lau qua 1 lượt là sạch, không cần lau lại bằng nước trắng."
+        }
+      ],
+      "questions": [
+        {
+          "askerName": "Thanh Thảo Lê",
+          "question": "Sản phẩm có giúp đuổi kiến hay muỗi trong nhà không, và mùi hương giữ được khoảng bao lâu?",
+          "answer": "Tinh dầu sả chanh và tinh dầu quế tự nhiên hỗ trợ xua đuổi muỗi, kiến an toàn, hương thoang thoảng dịu nhẹ khoảng 1–2 giờ sau khi lau."
+        },
+        {
+          "askerName": "User654321",
+          "question": "Sản phẩm để được lâu không shop?",
+          "answer": "Hạn sử dụng 24 tháng kể từ ngày sản xuất, bảo quản nơi khô ráo thoáng mát tránh nắng trực tiếp."
+        }
+      ]
+    },
+    {
+      "slug": "lau-da-nang",
+      "name": "Lau đa năng FUWA3E",
+      "categorySlug": "ve-sinh-nha-cua",
+      "functionCodes": ["FNC-01"],
+      "soldLabel": "Đã bán 15k+",
+      "rating": 5.0,
+      "reviewCount": 362,
+      "isBestSeller": false,
+      "shortDescription": "Làm sạch vết bẩn, dầu mỡ, giúp bề mặt sạch và sáng bóng sau khi lau. Sử dụng trên nhiều bề mặt như bếp, bàn ăn, lò vi sóng...",
+      "infoText": "Lau đa năng Fuwa3e là dung dịch làm sạch sinh học được phát triển để đáp ứng nhiều nhu cầu vệ sinh bề mặt và vật dụng trong gia đình. Sản phẩm có công thức chứa dịch chiết lên men từ vỏ dứa, kết hợp cồn, các chất hoạt động bề mặt và Baking Soda, phù hợp để xử lý những vết bẩn, dầu mỡ thường gặp trong sinh hoạt.",
+      "highlights": ["Làm sạch", "Lành tính", "An toàn cho trẻ em"],
+      "ingredients": "Nước, Dịch chiết lên men từ vỏ dứa, cồn (Ethanol), Cocamidopropyl Betaine, Polysorbate 20, Decyl Glucoside, Sodium Bicarbonate (Baking Soda), Sodium Chloride, Sodium Benzoate, Phenoxyethanol, Potassium Sorbate, Tinh dầu hương nhu, Tinh dầu bạc hà",
+      "instructions": "1. Lắc đều chai trước khi sử dụng.\n2. Xịt trực tiếp một lượng sản phẩm vừa đủ lên vị trí có vết bẩn hoặc dầu mỡ cần làm sạch.\n3. Sử dụng vải mềm hoặc miếng cọ rửa phù hợp với chất liệu bề mặt để lau sạch.\nLưu ý: Nếu gặp tình trạng tắc cò xịt, vệ sinh cò xịt bằng nước ấm trong khoảng 5 phút, để khô các chi tiết trước khi lắp lại và tiếp tục sử dụng.",
+      "localGallery": [
+        "products/lau-da-nang.webp",
+        "products/lau-da-nang-2.webp",
+        "products/lau-da-nang-3.webp"
+      ],
+      "variants": [
+        {
+          "volume": "500ml",
+          "scent": "Hương nhu",
+          "name": "500ml · Hương nhu",
+          "price": 105000,
+          "originalPrice": 125000
+        },
+        {
+          "volume": "2L",
+          "scent": "Hương nhu",
+          "name": "2L · Hương nhu",
+          "price": 325000,
+          "originalPrice": 380000
+        }
+      ],
+      "reviews": [
+        {
+          "reviewerName": "Phan Gia Huy",
+          "rating": 5,
+          "body": "Xịt lau kính với mặt bàn làm việc rất ổn, khô nhanh mà không để lại vệt ố. Mùi cam quýt nhẹ nhàng, xịt trong phòng kín không bị ngộp."
+        },
+        {
+          "reviewerName": "Hồng Nhung Đặng",
+          "rating": 5,
+          "body": "Dùng lau bên trong tủ lạnh và lò vi sóng khử mùi thức ăn tốt lắm. Tay mình cơ địa dễ bị bong tróc mà xịt lau không cần đeo găng vẫn thấy bình thường."
+        }
+      ],
+      "questions": [
+        {
+          "askerName": "Khánh Linh",
+          "question": "Dùng loại này để lau bề mặt da ghế sofa hoặc đồ gỗ nội thất có làm bạc màu không shop?",
+          "answer": "Sản phẩm có độ pH trung tính dịu nhẹ, phù hợp đồ gỗ phủ sơn và hầu hết bề mặt nội thất; với da thật nên thử trước ở góc khuất."
+        },
+        {
+          "askerName": "Thùy Trang",
+          "question": "Với các vết dầu mỡ lâu ngày bám trên máy hút mùi thì sản phẩm này có tẩy sạch được ko ạ?",
+          "answer": "Bạn xịt đẫm lên vết dầu mỡ, đợi 3–5 phút để enzyme phân giải liên kết dầu mỡ rồi lau sạch bằng khăn ấm."
+        }
+      ]
+    },
+    {
+      "slug": "nuoc-lau-ban-tho",
+      "name": "Nước lau bàn thờ FUWA3E",
+      "categorySlug": "ve-sinh-nha-cua",
+      "functionCodes": ["FNC-01"],
+      "soldLabel": "Đã bán 11k+",
+      "rating": 5.0,
+      "reviewCount": 293,
+      "isBestSeller": false,
+      "shortDescription": "Làm sạch bụi bẩn, vết ố, vết hoen gỉ, giúp bề mặt kim loại, thủy tinh, gốm sứ sáng bóng. Tinh dầu quế tự nhiên mang hương thơm ấm áp, góp phần giữ gìn sự trang nghiêm, thanh tịnh của bàn thờ.",
+      "infoText": "Nước lau bàn thờ Fuwa3e là dung dịch vệ sinh chuyên dụng tập trung vào việc xử lý bụi bẩn, vết ố, vết hoen gỉ và mùi khó chịu thường gặp trên đồ thờ và tại khu vực thờ cúng. Sản phẩm được phát triển trên nền tảng công nghệ Eco-Enzyme lên men từ vỏ dứa, kết hợp cồn, các thành phần hỗ trợ làm sạch và tinh dầu quế.",
+      "highlights": ["Làm sạch", "Lành tính", "An toàn cho trẻ em"],
+      "ingredients": "Nước, Dịch chiết lên men từ vỏ dứa, Cocamidopropyl Betaine, Decyl Glucoside, Glycerin, Xanthan Gum, Sodium Bicarbonate, Sodium Chloride, Sodium Benzoate, Potassium Sorbate, Phenoxyethanol, Tinh dầu quế tự nhiên",
+      "instructions": "1. Xịt trực tiếp một lượng sản phẩm vừa đủ lên vị trí có bụi bẩn hoặc vật dụng thờ cúng cần làm sạch.\n2. Sử dụng khăn mềm lau nhẹ nhàng tại những vị trí cần vệ sinh.\nLưu ý: Sản phẩm ít bọt hơn các sản phẩm thông thường.",
+      "localGallery": [
+        "products/nuoc-lau-ban-tho.webp",
+        "products/nuoc-lau-ban-tho-2.webp",
+        "products/nuoc-lau-ban-tho-3.webp"
+      ],
+      "variants": [
+        {
+          "volume": "500ml",
+          "scent": "Hương quế",
+          "name": "500ml · Hương quế",
+          "price": 155000,
+          "originalPrice": 186000
+        }
+      ],
+      "reviews": [
+        {
+          "reviewerName": "Nguyễn Văn Hùng",
+          "rating": 5,
+          "body": "Bàn thờ nhà mình làm bằng gỗ gụ, lau bằng chai này thấy bề mặt gỗ sáng sạch bụi nhang mà không bị khô hay bay màu vecni"
+        },
+        {
+          "reviewerName": "Thanh Tâm",
+          "rating": 5,
+          "body": "Mùi hương dịu nhẹ, tự nhiên đúng kiểu thảo mộc chứ không bị hắc mùi cồn hay hương liệu rẻ tiền"
+        }
+      ],
+      "questions": [
+        {
+          "askerName": "Kim Oanh",
+          "question": "Thành phần tạo mùi của nước lau bàn thờ là tinh dầu tự nhiên hay hương liệu tổng hợp vậy shop?",
+          "answer": "100% sử dụng tinh dầu quế tự nhiên, không hương liệu tổng hợp."
+        },
+        {
+          "askerName": "Minh Đức",
+          "question": "Sản phẩm này dùng để lau lư đồng, bát hương sứ và đồ thờ sơn son thếp vàng có bị xỉn màu ko?",
+          "answer": "Công thức sinh học dịu nhẹ an toàn trên đồng, sứ và gỗ sơn; với đồ thếp vàng mỏng bạn chỉ cần xịt vào khăn mềm rồi lau nhẹ."
+        }
+      ]
+    },
+    {
+      "slug": "ve-sinh-nha-tam-toilet",
+      "name": "Vệ sinh nhà tắm và toilet FUWA3E",
+      "categorySlug": "ve-sinh-nha-cua",
+      "functionCodes": ["FNC-02"],
+      "soldLabel": "Đã bán 9k+",
+      "rating": 5.0,
+      "reviewCount": 300,
+      "isBestSeller": false,
+      "shortDescription": "Làm sạch mảng bám, vết ố vàng trên bồn cầu, sàn nhà tắm và vách kính mà không gây mùi tẩy hóa chất nồng gắt.",
+      "infoText": "Dung dịch vệ sinh nhà tắm và toilet Fuwa3e là sản phẩm làm sạch sinh học được phát triển chuyên biệt cho nhu cầu vệ sinh bồn cầu, bệ toilet và sàn nhà tắm. Công thức chứa dịch chiết lên men từ vỏ dứa (Eco-Enzyme), kết hợp các chất hoạt động bề mặt, Glycerin, Baking Soda và tinh dầu khuynh diệp thiên nhiên.",
+      "highlights": ["Làm sạch", "Lành tính", "An toàn cho trẻ em"],
+      "ingredients": "Nước, Dịch chiết lên men từ vỏ dứa, Cocamidopropyl Betaine, Glycerin, Xanthan Gum, Sodium Bicarbonate (Baking Soda), Sodium Gluconate, Phenoxyethanol, Sodium Chloride, Sodium Benzoate, Potassium Sorbate, Tinh dầu khuynh diệp",
+      "instructions": "1. Cho 3-5 mL dung dịch trực tiếp lên bề mặt sàn hoặc bệ toilet cần làm sạch.\n2. Dùng bàn chải chà rửa trong 1 phút, tập trung vào những vị trí có vết bẩn.\n3. Xả lại bề mặt vừa vệ sinh bằng nước sạch.\nLưu ý: Sản phẩm ít bọt hơn các sản phẩm thông thường.",
+      "localGallery": [
+        "products/ve-sinh-nha-tam-va-toilet.webp",
+        "products/ve-sinh-nha-tam-va-toilet-2.webp",
+        "products/ve-sinh-nha-tam-va-toilet-3.webp",
+        "products/ve-sinh-nha-tam-va-toilet-4.webp"
+      ],
+      "variants": [
+        {
+          "volume": "100ml",
+          "scent": "Khuynh diệp",
+          "name": "100ml · Khuynh diệp",
+          "price": 20000,
+          "originalPrice": 24000
+        },
+        {
+          "volume": "500ml",
+          "scent": "Khuynh diệp",
+          "name": "500ml · Khuynh diệp",
+          "price": 95000,
+          "originalPrice": 115000
+        },
+        {
+          "volume": "2L",
+          "scent": "Khuynh diệp",
+          "name": "2L · Khuynh diệp",
+          "price": 285000,
+          "originalPrice": 340000
+        }
+      ],
+      "reviews": [
+        {
+          "reviewerName": "Thảo Vy",
+          "rating": 5,
+          "body": "Điểm cộng lớn nhất là ko có mùi thuốc tẩy hắc xì gây cay mắt, khó thở như mấy chai tẩy bồn cầu thông thường. Cọ rửa nhà tắm xong rất dễ chịu"
+        },
+        {
+          "reviewerName": "Ngọc Mai",
+          "rating": 5,
+          "body": "Xịn ghê luôn, mấy vết cặn xà phòng trên vách kính nhà tắm và vòi inox thì chỉ cần xịt để tầm 5-10 phút xong chà là sạch rồi"
+        }
+      ],
+      "questions": [
+        {
+          "askerName": "Trọng Nghĩa",
+          "question": "Nước vệ sinh nhà tắm Fuwa3e có làm ảnh hưởng đến hệ vi sinh của bể phốt tự hoại ko ạ?",
+          "answer": "Không những không diệt vi sinh bể phốt mà Eco-Enzyme còn hỗ trợ phân hủy cặn hữu cơ trong đường ống thoát nước."
+        },
+        {
+          "askerName": "Hà My",
+          "question": "Khi sử dụng có bắt buộc phải đeo găng tay cao su và khẩu trang như nước tẩy thông thường không?",
+          "answer": "Sản phẩm không chứa clo hay axit ăn mòn mạnh nên không gây cay mắt và dịu nhẹ hơn nhiều so với hóa chất tẩy rửa công nghiệp."
+        }
+      ]
+    },
+    {
+      "slug": "nuoc-rua-chen",
+      "name": "Nước rửa chén FUWA3E",
+      "categorySlug": "ve-sinh-nha-bep",
+      "functionCodes": ["FNC-03"],
+      "soldLabel": "Đã bán 15k+",
+      "rating": 5.0,
+      "reviewCount": 362,
+      "isBestSeller": true,
+      "shortDescription": "Làm sạch chén đĩa và vật dụng nhà bếp, bảo vệ da tay và không để lại cảm giác nhớt.",
+      "infoText": "Nước rửa chén Fuwa3e là sản phẩm tẩy rửa gia dụng thuộc dòng Home Care của FUWA3E, được phát triển với nền tảng Eco-Enzyme từ vỏ dứa lên men. Thay vì chỉ tập trung vào khả năng làm sạch, sản phẩm hướng đến việc kết hợp hiệu quả vệ sinh với lựa chọn nguyên liệu có nguồn gốc thực vật.",
+      "highlights": ["Làm sạch", "Lành tính", "An toàn cho trẻ em"],
+      "ingredients": "Nước, dịch chiết lên men từ vỏ dứa, Sodium Coco Sulfate, Cocamidopropyl Betaine, Glycerin, Decyl Glucoside, Xanthan Gum, Sodium Bicarbonate, Sodium Chloride, hương dứa thực phẩm, Sodium Benzoate, Potassium Sorbate và Phenoxyethanol.",
+      "instructions": "Cách 1: Sử dụng trực tiếp\n1. Làm ướt miếng rửa chén bằng nước sạch.\n2. Cho một lượng nước rửa chén Fuwa3e vừa đủ lên miếng rửa chén.\n3. Dùng miếng rửa chén vệ sinh chén đĩa và vật dụng nhà bếp.\n4. Tráng lại bằng nước sạch.\nCách 2: Pha loãng với nước\n1. Pha nước rửa chén Fuwa3e với nước.\n2. Sử dụng dung dịch đã pha để vệ sinh chén đĩa và vật dụng nhà bếp.\n3. Tráng lại bằng nước sạch sau khi làm sạch.",
+      "localGallery": [
+        "products/nuoc-rua-chen.webp",
+        "home/categories/nrc-500ml.webp"
+      ],
+      "variants": [
+        {
+          "volume": "100ml",
+          "scent": "Hương dứa",
+          "name": "100ml · Hương dứa",
+          "price": 19000,
+          "originalPrice": 23000
+        },
+        {
+          "volume": "500ml",
+          "scent": "Hương dứa",
+          "name": "500ml · Hương dứa",
+          "price": 65000,
+          "originalPrice": 79000
+        },
+        {
+          "volume": "3.8L",
+          "scent": "Hương dứa",
+          "name": "3.8L · Hương dứa",
+          "price": 440000,
+          "originalPrice": 495000
+        }
+      ],
+      "reviews": [
+        {
+          "reviewerName": "Nguyễn Chí Thanh",
+          "rating": 5,
+          "body": "Sản phẩm nước rửa chén của Fuwa3e rất tuyệt với tôi dùng một thời gian làn da tay rất mềm mại không khô rát ."
+        },
+        {
+          "reviewerName": "Ngọc Anh",
+          "rating": 5,
+          "body": "Ban đầu mình cũng sợ rửa không sạch, nhưng nước rửa bát lên bọt khá tốt, sạch ngang với các loại nước rửa bát mình vẫn dùng. Mùi dứa cũng authentic, thơm dễ chịu nữa. Ủng hộ Fuwa3e nhaa ^^"
+        }
+      ],
+      "questions": [
+        {
+          "askerName": "Uyên Nhi",
+          "question": "Tại sao lúc xài lại không có bọt?",
+          "answer": "Sản phẩm không thêm chất tạo bọt tổng hợp nồng độ cao mà làm sạch bằng enzyme sinh học + gốc dừa nên ít bọt, giúp tiết kiệm nước tráng và không gây nhớt."
+        },
+        {
+          "askerName": "Nguyễn Ngọc Tâm Nhi",
+          "question": "Sản phẩm có thời hạn sử dụng không shop?",
+          "answer": "Hạn sử dụng 24 tháng kể từ ngày sản xuất in trên thân chai."
+        }
+      ]
+    },
+    {
+      "slug": "gel-rua-chen-cho-may",
+      "name": "Gel rửa chén cho máy",
+      "categorySlug": "ve-sinh-nha-bep",
+      "functionCodes": ["FNC-04"],
+      "soldLabel": "Đã bán 8k+",
+      "rating": 5.0,
+      "reviewCount": 362,
+      "isBestSeller": false,
+      "shortDescription": "Loại bỏ dầu mỡ, vết bẩn trên chén đĩa, góp phần giảm mùi khó chịu bên trong máy và hạn chế tình trạng đóng cặn.",
+      "infoText": "Gel rửa chén cho máy Fuwa3e là sản phẩm giúp loại bỏ dầu mỡ, vết bẩn trên chén đĩa, góp phần giảm mùi khó chịu bên trong máy và hạn chế tình trạng đóng cặn, vệt trắng sau khi rửa. Với công thức dạng gel và hương cam tự nhiên, Gel rửa chén Fuwa3e mang đến giải pháp vệ sinh chén đĩa tiện lợi cho các gia đình sử dụng máy rửa chén.",
+      "highlights": ["Làm sạch", "Lành tính", "An toàn cho trẻ em"],
+      "ingredients": "Nước, dịch chiết lên men từ vỏ dứa, Glycerin, Baking Soda, Non-ionic Surfactant, Sodium Carbonate, Sodium Gluconate, Sodium Citrate, Acid Citric, Xanthan Gum, Phenoxyethanol, Potassium Sorbate và tinh dầu vỏ cam.",
+      "instructions": "Để sử dụng Gel rửa chén Fuwa3e hiệu quả, bạn thực hiện theo các bước sau:\n1. Mở ngăn chứa chất tẩy rửa chuyên dụng của máy rửa chén.\n2. Đổ khoảng 15-25ml Gel rửa chén Fuwa3e vào ngăn chứa, tùy thuộc vào lượng chén đĩa cần làm sạch.\n3. Đóng ngăn chứa và lựa chọn chương trình rửa phù hợp.\n4. Khởi động máy và để máy thực hiện chu trình rửa tự động.\nLưu ý:\n• Chỉ sử dụng sản phẩm cho máy rửa chén tự động, không dùng để rửa chén bằng tay.\n• Có thể sử dụng kết hợp với muối rửa chén chuyên dụng để hỗ trợ xử lý nước cứng và hạn chế đóng cặn.",
+      "localGallery": [
+        "products/gel-rua-chen.webp",
+        "home/categories/grccm-500ml.webp"
+      ],
+      "variants": [
+        {
+          "volume": "100ml",
+          "scent": "Tinh dầu vỏ cam",
+          "name": "100ml · Tinh dầu vỏ cam",
+          "price": 35000,
+          "originalPrice": 42000
+        },
+        {
+          "volume": "500ml",
+          "scent": "Tinh dầu vỏ cam",
+          "name": "500ml · Tinh dầu vỏ cam",
+          "price": 175000,
+          "originalPrice": 195000
+        },
+        {
+          "volume": "2L",
+          "scent": "Tinh dầu vỏ cam",
+          "name": "2L · Tinh dầu vỏ cam",
+          "price": 440000,
+          "originalPrice": 495000
+        }
+      ],
+      "reviews": [
+        {
+          "reviewerName": "maikhanhlinh1404",
+          "rating": 5,
+          "body": "Gel dùng tiện lợi và hiệu quả ạ. Dùng cho máy rửa rất sạch ạ!!"
+        },
+        {
+          "reviewerName": "Phạm Thị Phương",
+          "rating": 5,
+          "body": "Sản phẩm tiện lợi, dễ sử dụng"
+        },
+        {
+          "reviewerName": "Mai Thanh",
+          "rating": 5,
+          "body": "Sản phẩm giúp giảm mùi trong máy rửa chén"
+        }
+      ],
+      "questions": [
+        {
+          "askerName": "Đỗ Thị Thu Dung",
+          "question": "Nhà mình ko có máy rửa bát thì có dùng đc loại này cho cách rửa bát bằng tay ko ạ?",
+          "answer": "Gel rửa chén cho máy được thiết kế riêng cho chu trình nước nóng của máy rửa chén; nếu rửa tay bạn nên dùng Nước rửa chén FUWA3E hương dứa sẽ dịu da tay hơn."
+        }
+      ]
+    },
+    {
+      "slug": "muoi-rua-chen-cho-may",
+      "name": "Muối rửa chén cho máy",
+      "categorySlug": "ve-sinh-nha-bep",
+      "functionCodes": ["FNC-04"],
+      "soldLabel": "Đã bán 6k+",
+      "rating": 5.0,
+      "reviewCount": 293,
+      "isBestSeller": false,
+      "shortDescription": "Sản phẩm hỗ trợ hệ thống làm mềm nước của máy, hạn chế tình trạng tích tụ cặn vôi, vệt trắng và đốm mờ trên chén đĩa sau khi rửa.",
+      "infoText": "Muối rửa chén Fuwa3e là sản phẩm chuyên dụng cho máy rửa chén tự động, có thành phần chính là Sodium Chloride (NaCl) với độ tinh khiết 99,9%, nhập khẩu từ Israel. Sản phẩm được sử dụng trong ngăn chứa muối riêng của máy, hỗ trợ làm mềm nước xử lý các khoáng chất gây ra tình trạng nước cứng. Nhờ đó, muối giúp hạn chế tích tụ cặn vôi trong đường ống và các bộ phận bên trong máy, đồng thời giảm sự xuất hiện của vệt trắng, đốm mờ trên chén đĩa và đồ thủy tinh.",
+      "highlights": ["Làm sạch", "Lành tính", "An toàn cho trẻ em"],
+      "ingredients": "Sodium Chloride (NaCl) - muối tinh khiết 99,9%, nhập khẩu từ Israel.",
+      "instructions": "Để sử dụng sản phẩm đúng cách, bạn thực hiện theo các bước sau:\n1. Xác định vị trí ngăn chứa muối chuyên dụng theo hướng dẫn của nhà sản xuất máy rửa chén.\n2. Mở nắp ngăn chứa và bổ sung muối rửa chén Fuwa3e theo hướng dẫn của máy.\n3. Đóng kín nắp ngăn chứa sau khi hoàn tất.\n4. Kiểm tra mức muối định kỳ và bổ sung khi cần thiết để duy trì lượng muối phù hợp.\nLưu ý:\n• Chỉ sử dụng muối chuyên dụng cho máy rửa chén, không thay thế bằng muối ăn hoặc các loại muối thông thường.\n• Không đổ muối vào ngăn chứa gel rửa chén.",
+      "localGallery": [
+        "products/muoi-rua-chen.webp",
+        "home/categories/muoi-rua-chen.webp"
+      ],
+      "variants": [
+        {
+          "volume": "2KG",
+          "scent": "",
+          "name": "2KG",
+          "price": 165000,
+          "originalPrice": 186000
+        }
+      ],
+      "reviews": [
+        {
+          "reviewerName": "Nguyễn Thu Hà",
+          "rating": 5,
+          "body": "Nhà mình dùng máy rửa chén gần như mỗi ngày. Trước đây ly thủy tinh hay bị những vệt trắng mờ, từ khi chú ý bổ sung muối chuyên dụng thì tình trạng này đỡ hơn. Gói 2kg cũng khá tiện để dùng lâu dài.!"
+        },
+        {
+          "reviewerName": "Trần Minh Anh",
+          "rating": 5,
+          "body": "Muối được đổ vào ngăn riêng nên cũng không khó sử dụng, chỉ cần kiểm tra và bổ sung khi máy báo thiếu."
+        }
+      ],
+      "questions": [
+        {
+          "askerName": "Đỗ Thị Thiên Anh",
+          "question": "Có thể dùng muối ăn thay cho muối rửa chén chuyên dụng không?",
+          "answer": "Không nên dùng muối ăn vì muối ăn chứa tạp chất và i-ốt có thể làm hỏng bộ phận làm mềm nước của máy."
+        },
+        {
+          "askerName": "Hà Anh",
+          "question": "Một túi muối 2KG có thể được sử dụng bao lâu?",
+          "answer": "Trung bình 1 túi 2kg dùng được 2–4 tháng tùy độ cứng nguồn nước và tần suất rửa máy."
+        }
+      ]
+    },
+    {
+      "slug": "nuoc-ho-tro-xa-lam-bong",
+      "name": "Nước hỗ trợ xả và làm bóng",
+      "categorySlug": "ve-sinh-nha-bep",
+      "functionCodes": ["FNC-04"],
+      "soldLabel": "Đã bán 5k+",
+      "rating": 5.0,
+      "reviewCount": 142,
+      "isBestSeller": false,
+      "shortDescription": "Giúp chén đĩa nhanh khô, hạn chế đốm nước và cặn trắng sau mỗi chu trình rửa.",
+      "infoText": "Nước hỗ trợ xả và làm bóng Fuwa3e là sản phẩm chuyên dụng dành cho máy rửa chén tự động, giúp chén đĩa nhanh khô, hạn chế đốm nước và cặn trắng sau mỗi chu trình rửa. Với công thức chứa Acid Citric, Alcohol và Alkyl Polyglucoside, sản phẩm hỗ trợ quá trình tráng, giảm tình trạng đọng nước trên bề mặt và mang lại vẻ sáng bóng cho đồ thủy tinh, sành sứ.",
+      "highlights": ["Làm sạch", "Lành tính", "An toàn cho trẻ em"],
+      "ingredients": "Nước, Acid Citric, Alcohol, Alkyl Polyglucoside, Sodium Benzoate.",
+      "instructions": "Để sử dụng sản phẩm, bạn thực hiện theo các bước sau:\n1. Mở ngăn chứa dung dịch làm bóng chuyên dụng trên máy rửa chén.\n2. Đổ Nước hỗ trợ xả và làm bóng Fuwa3e vào ngăn chứa đến mức quy định.\n3. Đóng kín nắp ngăn chứa.\n4. Điều chỉnh mức sử dụng dung dịch làm bóng theo hướng dẫn của nhà sản xuất máy.\n5. Khởi động máy và để các chu trình rửa diễn ra bình thường.",
+      "localGallery": [
+        "products/nuoc-ho-tro-xa-va-lam-bong.webp",
+        "home/categories/lam-bong.webp"
+      ],
+      "variants": [
+        {
+          "volume": "500ml",
+          "scent": "",
+          "name": "500ml",
+          "price": 140000,
+          "originalPrice": 155000
+        }
+      ],
+      "reviews": [
+        {
+          "reviewerName": "Minh Châu",
+          "rating": 5,
+          "body": "Mình thích nhất là sản phẩm không có mùi hương, không làm ảnh hưởng đến mùi của chén đĩa sau khi rửa."
+        },
+        {
+          "reviewerName": "Đỗ Khánh Linh",
+          "rating": 5,
+          "body": "Mình mua vì chén đĩa sau khi rửa thường còn vài giọt nước, nhất là đồ thủy tinh. Sẽ tiếp tục sử dụng để theo dõi hiệu quả lâu dài."
+        }
+      ],
+      "questions": [
+        {
+          "askerName": "Hoàng Mai",
+          "question": "Nước làm bóng có mùi hương không? Có để lại mùi trên chén đĩa không?",
+          "answer": "Sản phẩm không bổ sung hương liệu nên hoàn toàn không để lại mùi trên bát đĩa."
+        },
+        {
+          "askerName": "Thu Trang",
+          "question": "Nước làm bóng có phải là nước rửa chén không?",
+          "answer": "Không, nước làm bóng được cho vào ngăn riêng để hỗ trợ bước xả cuối giúp chén đĩa nhanh khô và sáng bóng."
+        }
+      ]
+    },
+    {
+      "slug": "nuoc-ngam-rua-thuc-pham",
+      "name": "Nước ngâm rửa thực phẩm",
+      "categorySlug": "ve-sinh-nha-bep",
+      "functionCodes": ["FNC-05"],
+      "soldLabel": "Đã bán 7k+",
+      "rating": 5.0,
+      "reviewCount": 196,
+      "isBestSeller": false,
+      "shortDescription": "Sản phẩm hỗ trợ làm sạch rau, củ, quả và thực phẩm tươi sống trước khi chế biến.",
+      "infoText": "Nước ngâm rửa thực phẩm Fuwa3e là sản phẩm hỗ trợ làm sạch rau, củ, quả và thực phẩm tươi sống trước khi chế biến, với thành phần 100% dịch chiết lên men từ vỏ dứa (Eco-Enzyme). Sản phẩm giúp làm sạch bụi bẩn, tạp chất bám trên bề mặt thực phẩm, hỗ trợ loại bỏ vi khuẩn E. coli và Salmonella, đồng thời giảm mùi tanh của các loại thịt, cá và gia cầm.",
+      "highlights": ["Làm sạch", "Lành tính", "An toàn cho trẻ em"],
+      "ingredients": "100% dịch chiết lên men từ vỏ dứa (Eco-Enzyme).",
+      "instructions": "Để sử dụng sản phẩm đúng cách, bạn thực hiện theo các bước sau:\n1. Bước 1: Pha dung dịch — Pha 50ml Nước ngâm rửa thực phẩm Fuwa3e với 2 lít nước sạch theo tỷ lệ hướng dẫn.\n2. Bước 2: Ngâm thực phẩm — Cho rau, củ, quả, thực phẩm tươi sống vào dung dịch đã pha và ngâm trong 30 phút.\n3. Bước 3: Rửa lại bằng nước sạch trước khi chế biến hoặc sử dụng.\nLưu ý:\n• Tuân thủ đúng tỷ lệ pha và thời gian ngâm được hướng dẫn.\n• Rửa lại thực phẩm bằng nước sạch sau khi ngâm.",
+      "localGallery": [
+        "products/nuoc-ngam-rua-thuc-pham.webp",
+        "home/categories/nrtp-1l.webp"
+      ],
+      "variants": [
+        {
+          "volume": "500ml",
+          "scent": "",
+          "name": "500ml",
+          "price": 79000,
+          "originalPrice": 92000
+        },
+        {
+          "volume": "1L",
+          "scent": "",
+          "name": "1L",
+          "price": 135000,
+          "originalPrice": 155000
+        },
+        {
+          "volume": "3.8L",
+          "scent": "",
+          "name": "3.8L",
+          "price": 280000,
+          "originalPrice": 320000
+        },
+        {
+          "volume": "10L",
+          "scent": "",
+          "name": "10L",
+          "price": 590000,
+          "originalPrice": 680000
+        }
+      ],
+      "reviews": [
+        {
+          "reviewerName": "Minh Thư",
+          "rating": 5,
+          "body": "Nhà mình thường mua rau củ về dùng cho cả tuần nên khâu sơ chế khá quan trọng. Mình thích sản phẩm có hướng dẫn pha cụ thể, dùng được cho nhiều loại rau củ và thực phẩm tươi sống."
+        },
+        {
+          "reviewerName": "Ngọc Mai",
+          "rating": 5,
+          "body": "Sản phẩm có nhiều dung tích để lựa chọn. Mình mua chai nhỏ dùng thử trước, nếu phù hợp với nhu cầu gia đình thì sẽ cân nhắc mua chai lớn hơn."
+        }
+      ],
+      "questions": [
+        {
+          "askerName": "Hạnh Lê",
+          "question": "Một lần sử dụng thì pha với bao nhiêu lít nước?",
+          "answer": "Tỷ lệ tiêu chuẩn là 50ml dung dịch pha với 2 lít nước sạch, ngâm thực phẩm 30 phút rồi rửa lại bằng nước sạch."
+        },
+        {
+          "askerName": "Lan Phạm",
+          "question": "Sản phẩm có dùng cho đồ tươi sống thịt cá được không?",
+          "answer": "Có, sản phẩm giúp làm sạch bề mặt và giảm mùi tanh của thịt, cá, hải sản rất hiệu quả."
+        }
+      ]
+    },
+    {
+      "slug": "nuoc-giat-huong-cam",
+      "name": "Nước giặt FUWA3E Hương cam",
+      "categorySlug": "ve-sinh-hang-ngay",
+      "functionCodes": ["FNC-06"],
+      "soldLabel": "Đã bán 11k+",
+      "rating": 5.0,
+      "reviewCount": 293,
+      "isBestSeller": true,
+      "shortDescription": "Sản phẩm giúp làm sạch quần áo, hỗ trợ làm mềm vải. Đồng thời có thể dùng cho giặt tay và giặt máy.",
+      "infoText": "Nước giặt Fuwa3e (Hương cam) là sản phẩm giặt giũ với công thức chứa eco-enzyme lên men từ vỏ dứa, kết hợp các chất hoạt động bề mặt và tinh dầu cam tự nhiên. Sản phẩm giúp làm sạch quần áo, làm mềm vải, đồng thời có đặc tính ít bọt, không nhớt và dễ xả sạch. Hương cam tự nhiên không lưu hương trên đồ vải sau khi giặt, phù hợp với nhu cầu giặt giũ hằng ngày của gia đình.",
+      "highlights": ["Làm sạch", "Lành tính", "An toàn cho trẻ em"],
+      "ingredients": "Nước, Dịch chiết lên men từ vỏ dứa, Sodium Laureth Sulfate, Cocamidopropyl Betaine, Glycerin, Decyl Glucoside, Sodium Bicarbonate, Sodium Chloride, Sodium Benzoate, Potassium Sorbate, Phenoxyethanol, Tinh dầu cam.",
+      "instructions": "1. Bước 1: Chuẩn bị quần áo — Phân loại quần áo theo màu sắc, chất liệu và hướng dẫn chăm sóc trên nhãn đồ vải.\n2. Bước 2: Lấy lượng nước giặt phù hợp — Sử dụng 60 mL nước giặt cho 20–25 chiếc quần áo.\n3. Bước 3: Tiến hành giặt tay hoặc cho vào ngăn chứa nước giặt của máy giặt.\n4. Bước 4: Xả sạch và phơi khô theo hướng dẫn chăm sóc của từng chất liệu vải.",
+      "localGallery": [
+        "products/nuoc-giat-huu-co.webp",
+        "home/categories/nghc-500ml.webp",
+        "home/categories/nghc-3-5l.webp"
+      ],
+      "variants": [
+        {
+          "volume": "100ml",
+          "scent": "Tinh dầu cam",
+          "name": "100ml · Tinh dầu cam",
+          "price": 20000,
+          "originalPrice": 24000
+        },
+        {
+          "volume": "500ml",
+          "scent": "Tinh dầu cam",
+          "name": "500ml · Tinh dầu cam",
+          "price": 86000,
+          "originalPrice": 105000
+        },
+        {
+          "volume": "3.5L",
+          "scent": "Tinh dầu cam",
+          "name": "3.5L · Tinh dầu cam",
+          "price": 415000,
+          "originalPrice": 465000
+        },
+        {
+          "volume": "10L",
+          "scent": "Tinh dầu cam",
+          "name": "10L · Tinh dầu cam",
+          "price": 980000,
+          "originalPrice": 1150000
+        }
+      ],
+      "reviews": [
+        {
+          "reviewerName": "Hải Yến",
+          "rating": 5,
+          "body": "Quần áo sạch, có lưu hương nhẹ. Da tay mình vẫn mềm mại sau khi giặt."
+        },
+        {
+          "reviewerName": "Minh Phương",
+          "rating": 5,
+          "body": "Ít bọt nên xả cực nhanh, dùng cho máy giặt cửa trước rất yên tâm không bị đóng cặn."
+        }
+      ],
+      "questions": [
+        {
+          "askerName": "Thanh Vân",
+          "question": "Nước giặt hương cam có dùng được cho quần áo trẻ sơ sinh không?",
+          "answer": "Công thức enzyme tự nhiên không chứa hương liệu tổng hợp và chất tẩy trắng quang học, dịu nhẹ phù hợp cho cả đồ trẻ em."
+        }
+      ]
+    },
+    {
+      "slug": "nuoc-giat-huong-bac-ha",
+      "name": "Nước giặt FUWA3E Hương bạc hà",
+      "categorySlug": "ve-sinh-hang-ngay",
+      "functionCodes": ["FNC-06"],
+      "soldLabel": "Đã bán 8k+",
+      "rating": 5.0,
+      "reviewCount": 227,
+      "isBestSeller": false,
+      "shortDescription": "Sản phẩm giúp làm sạch quần áo, hỗ trợ làm mềm vải. Đồng thời có thể dùng cho giặt tay và giặt máy.",
+      "infoText": "Nước giặt Fuwa3e (Hương bạc hà) là sản phẩm làm sạch và chăm sóc đồ vải với công thức chứa eco-enzyme lên men từ vỏ dứa, kết hợp các chất hoạt động bề mặt và tinh dầu bạc hà tự nhiên. Sản phẩm giúp làm sạch quần áo, làm mềm vải, ít bọt, không nhớt và hỗ trợ tiết kiệm nước khi giặt. Hương bạc hà thanh mát mang đến cảm giác dễ chịu trong quá trình sử dụng mà không lưu hương trên quần áo sau khi giặt.",
+      "highlights": ["Làm sạch", "Lành tính", "An toàn cho trẻ em"],
+      "ingredients": "Nước, Dịch chiết lên men từ vỏ dứa, Sodium Laureth Sulfate, Cocamidopropyl Betaine, Glycerin, Decyl Glucoside, Sodium Bicarbonate, Sodium Chloride, Sodium Benzoate, Potassium Sorbate, Phenoxyethanol, Tinh dầu bạc hà.",
+      "instructions": "1. Bước 1: Chuẩn bị quần áo — Phân loại quần áo theo màu sắc, chất liệu.\n2. Bước 2: Lấy lượng nước giặt phù hợp — Sử dụng 60 mL nước giặt cho 20–25 chiếc quần áo.\n3. Bước 3: Tiến hành giặt tay hoặc giặt máy.\n4. Bước 4: Xả sạch và phơi khô.",
+      "localGallery": [
+        "products/nuoc-giat-bo-hon.webp",
+        "home/categories/ngbh-3-5l.webp"
+      ],
+      "variants": [
+        {
+          "volume": "100ml",
+          "scent": "Tinh dầu bạc hà",
+          "name": "100ml · Tinh dầu bạc hà",
+          "price": 21000,
+          "originalPrice": 25000
+        },
+        {
+          "volume": "500ml",
+          "scent": "Tinh dầu bạc hà",
+          "name": "500ml · Tinh dầu bạc hà",
+          "price": 89000,
+          "originalPrice": 108000
+        },
+        {
+          "volume": "3.5L",
+          "scent": "Tinh dầu bạc hà",
+          "name": "3.5L · Tinh dầu bạc hà",
+          "price": 430000,
+          "originalPrice": 480000
+        },
+        {
+          "volume": "10L",
+          "scent": "Tinh dầu bạc hà",
+          "name": "10L · Tinh dầu bạc hà",
+          "price": 1020000,
+          "originalPrice": 1190000
+        }
+      ],
+      "reviews": [
+        {
+          "reviewerName": "Quang Huy",
+          "rating": 5,
+          "body": "Mùi bạc hà thanh mát tự nhiên, giặt đồ thể thao khử mùi mồ hôi rất tốt."
+        }
+      ],
+      "questions": [
+        {
+          "askerName": "Thảo Nguyên",
+          "question": "Nước giặt hương bạc hà có phù hợp cho máy giặt cửa ngang không?",
+          "answer": "Rất phù hợp vì công thức ít bọt sinh học giúp bảo vệ máy cửa ngang và tiết kiệm nước xả."
+        }
+      ]
+    },
+    {
+      "slug": "nuoc-giat-do-lot",
+      "name": "Nước giặt đồ lót FUWA3E",
+      "categorySlug": "ve-sinh-hang-ngay",
+      "functionCodes": ["FNC-06"],
+      "soldLabel": "Đã bán 7k+",
+      "rating": 5.0,
+      "reviewCount": 227,
+      "isBestSeller": false,
+      "shortDescription": "Sản phẩm giúp làm sạch vết bẩn sinh học một cách nhẹ nhàng, hiệu quả. Đồng thời giúp khử mùi và hỗ trợ ngăn ngừa nấm khuẩn đến 98-99%.",
+      "infoText": "Nước giặt đồ lót Fuwa3e là sản phẩm giặt chuyên biệt với công thức chứa eco-enzyme lên men từ vỏ dứa, kết hợp các chất hoạt động bề mặt, trong đó có thành phần nguồn gốc từ dừa, Glycerin và Baking Soda. Sản phẩm giúp làm sạch các vết bẩn sinh học, khử mùi và hỗ trợ ức chế nấm, khuẩn trên đồ lót. Với hương chanh vàng từ tinh dầu vỏ cam và vỏ chanh tự nhiên, sản phẩm mang đến trải nghiệm giặt giũ tươi mát mà không lưu hương trên đồ lót sau khi giặt và phơi khô.",
+      "highlights": ["Làm sạch", "Lành tính", "An toàn cho trẻ em"],
+      "ingredients": "Nước, Dịch chiết lên men từ vỏ dứa, Cocamidopropyl Betaine, Coconut-derived Anionic Surfactant, Glycerin, Sodium Lauroyl Sarcosinate, Sodium Bicarbonate, Sodium Chloride, Phenoxyethanol, Sodium Benzoate, Potassium Sorbate, Tinh dầu vỏ cam, Tinh dầu vỏ chanh.",
+      "instructions": "1. Bước 1: Làm ướt đồ lót bằng nước sạch trước khi giặt.\n2. Bước 2: Cho một lượng sản phẩm vừa đủ trực tiếp lên vị trí có vết bẩn.\n3. Bước 3: Dùng tay chà nhẹ vị trí cần làm sạch.\n4. Bước 4: Xả lại đồ lót bằng nước sạch, sau đó phơi khô.\nLưu ý:\n• Sản phẩm tạo ít bọt hơn so với các loại nước giặt thông thường.\n• Có thể giặt ngâm với nước ấm để tăng hiệu quả làm sạch.",
+      "localGallery": [
+        "products/nuoc-giat-do-lot.webp",
+        "home/categories/ngdl-500ml.webp"
+      ],
+      "variants": [
+        {
+          "volume": "500ml",
+          "scent": "Tinh dầu chanh vàng",
+          "name": "500ml · Tinh dầu chanh vàng",
+          "price": 110000,
+          "originalPrice": 132000
+        }
+      ],
+      "reviews": [
+        {
+          "reviewerName": "Khánh Vy",
+          "rating": 5,
+          "body": "Làm sạch vết bẩn sinh học rất nhẹ nhàng, xả nhanh không bị nhớt và không để lại mùi hương liệu hắc."
+        }
+      ],
+      "questions": [
+        {
+          "askerName": "Mai Chi",
+          "question": "Sản phẩm có an toàn cho phụ nữ mang thai và da vùng nhạy cảm không?",
+          "answer": "Công thức pH dịu nhẹ từ enzyme vỏ dứa và gốc dừa, không chất tẩy mạnh và không lưu hương hóa học nên rất an toàn cho da nhạy cảm."
+        }
+      ]
+    },
+    {
+      "slug": "nuoc-rua-tay",
+      "name": "Nước rửa tay FUWA3E",
+      "categorySlug": "ve-sinh-hang-ngay",
+      "functionCodes": ["FNC-07"],
+      "soldLabel": "Đã bán 8k+",
+      "rating": 5.0,
+      "reviewCount": 227,
+      "isBestSeller": false,
+      "shortDescription": "Làm sạch bụi bẩn, dầu nhờn và hỗ trợ loại bỏ mùi khó chịu trên da tay. Bổ sung Glycerin giúp dưỡng ẩm, làm mềm da tay và hạn chế cảm giác khô ráp sau khi rửa.",
+      "infoText": "Nước rửa tay Fuwa3e (Handwashing Liquid) là sản phẩm vệ sinh cá nhân dạng gel, được phát triển nhằm đáp ứng nhu cầu làm sạch và chăm sóc da tay hằng ngày. Ứng dụng dịch chiết lên men từ vỏ dứa trong công thức, sản phẩm kết hợp các chất hoạt động bề mặt, thành phần dưỡng ẩm và tinh dầu thiên nhiên để thực hiện đồng thời ba công dụng: làm sạch, dưỡng ẩm và làm mềm da tay.",
+      "highlights": ["Làm sạch", "Lành tính", "An toàn cho trẻ em"],
+      "ingredients": "Aqua, Saccharomyces/Pineapple Fruit/Sucrose Ferment Filtrate, Glycerin, Sodium C14-16 Olefin Sulfonate, Cocamidopropyl Betaine, Sodium Lauroyl Sarcosinate, Xanthan Gum, Decyl Glucoside, Polysorbate 20, Phenoxyethanol, Sodium Chloride, Citrus Aurantium Dulcis Oil, Citrus Limon Peel Oil, Citrus Reticulata Peel Oil, Potassium Sorbate, Sodium Bicarbonate, Sodium Benzoate",
+      "instructions": "1. Bước 1: Làm ướt hai bàn tay bằng nước sạch.\n2. Bước 2: Lấy một lượng nước rửa tay vừa đủ vào lòng bàn tay.\n3. Bước 3: Xoa đều lòng bàn tay, mu bàn tay và các kẽ ngón tay trong khoảng 30 giây.\n4. Bước 4: Rửa sạch lại với nước và lau khô tay.",
+      "localGallery": [
+        "products/nuoc-rua-tay.webp",
+        "products/nuoc-rua-tay-2.webp",
+        "products/nuoc-rua-tay-3.webp"
+      ],
+      "variants": [
+        {
+          "volume": "500ml",
+          "scent": "Tinh dầu chanh vàng",
+          "name": "500ml · Tinh dầu chanh vàng",
+          "price": 110000,
+          "originalPrice": 128000
+        }
+      ],
+      "reviews": [
+        {
+          "reviewerName": "Anh Phạm",
+          "rating": 5,
+          "body": "Sau khi rửa tay mình thấy da không bị cảm giác khô căng như một số loại từng dùng."
+        }
+      ],
+      "questions": [
+        {
+          "askerName": "Hoàng Yến",
+          "question": "Nước rửa tay dạng gel có giúp khử mùi tanh đồ ăn trên tay không?",
+          "answer": "Eco-Enzyme từ vỏ dứa kết hợp tinh dầu cam chanh giúp khử mùi thực phẩm, cá, tỏi hành trên tay rất sạch."
+        }
+      ]
+    },
+    {
+      "slug": "nuoc-rua-tay-dang-bot",
+      "name": "Nước rửa tay dạng bọt FUWA3E",
+      "categorySlug": "ve-sinh-hang-ngay",
+      "functionCodes": ["FNC-07"],
+      "soldLabel": "Đã bán 9k+",
+      "rating": 5.0,
+      "reviewCount": 300,
+      "isBestSeller": true,
+      "shortDescription": "Sản phẩm giúp loại bỏ bụi bẩn trên da tay, đồng thời hỗ trợ dưỡng ẩm và làm mềm da sau khi rửa.",
+      "infoText": "Nước rửa tay dạng bọt Fuwa3e là sản phẩm giúp loại bỏ bụi bẩn trên da tay, đồng thời hỗ trợ dưỡng ẩm và làm mềm da sau khi rửa. Với kết cấu bọt mịn tiện lợi cùng hương quýt dịu nhẹ từ tinh dầu thực vật, Nước rửa tay dạng bọt Fuwa3e mang đến trải nghiệm vệ sinh tay dễ chịu, phù hợp với nhu cầu sử dụng hằng ngày của gia đình.",
+      "highlights": ["Làm sạch", "Lành tính", "An toàn cho trẻ em"],
+      "ingredients": "Aqua, Saccharomyces/Pineapple Fruit/Sucrose Ferment Filtrate, Glycerin, Sodium C14-16 Olefin Sulfonate, Cocamidopropyl Betaine, Sodium Lauroyl Sarcosinate, Decyl Glucoside, Polysorbate 20, Phenoxyethanol, Sodium Chloride, Citrus Aurantium Dulcis Oil, Citrus Limon Peel Oil, Citrus Reticulata Peel Oil, Potassium Sorbate, Sodium Bicarbonate, Sodium Benzoate.",
+      "instructions": "1. Bước 1: Làm ướt tay — Làm ướt hai bàn tay bằng nước sạch.\n2. Bước 2: Lấy bọt rửa tay — Nhấn vòi bơm để lấy một lượng bọt vừa đủ vào lòng bàn tay.\n3. Bước 3: Xoa đều hai bàn tay — Xoa đều bọt trên lòng bàn tay, mu bàn tay và các kẽ ngón tay trong khoảng 30 giây.\n4. Bước 4: Rửa sạch — Rửa lại tay bằng nước sạch và lau khô.",
+      "localGallery": [
+        "products/nuoc-rua-tay-dang-bot.webp",
+        "home/categories/nrtdb-500ml.webp"
+      ],
+      "variants": [
+        {
+          "volume": "300ml",
+          "scent": "Hương quýt",
+          "name": "300ml · Hương quýt",
+          "price": 98000,
+          "originalPrice": 118000
+        },
+        {
+          "volume": "2L",
+          "scent": "Hương quýt",
+          "name": "2L · Hương quýt",
+          "price": 245000,
+          "originalPrice": 285000
+        },
+        {
+          "volume": "10L",
+          "scent": "Hương quýt",
+          "name": "10L · Hương quýt",
+          "price": 395000,
+          "originalPrice": 460000
+        }
+      ],
+      "reviews": [
+        {
+          "reviewerName": "Hoài Phương",
+          "rating": 5,
+          "body": "Mình thích dạng bọt vì chỉ cần nhấn vòi là có thể dùng ngay, không phải tạo bọt thêm. Hương quýt cũng khá dễ chịu, không quá nồng."
+        },
+        {
+          "reviewerName": "Anh Phạm",
+          "rating": 5,
+          "body": "Sau khi rửa tay mình thấy da không bị cảm giác khô căng như một số loại từng dùng."
+        },
+        {
+          "reviewerName": "Hải Đường Nguyễn",
+          "rating": 5,
+          "body": "Mùi quýt nhẹ, dùng khá dễ chịu."
+        }
+      ],
+      "questions": [
+        {
+          "askerName": "Thịnh Đạt",
+          "question": "Nước rửa tay dạng bọt Fuwa3e có gì khác so với nước rửa tay thông thường?",
+          "answer": "Vòi tạo bọt mịn sẵn giúp tiết kiệm lượng dung dịch mỗi lần rửa, kết hợp Eco-Enzyme và Glycerin giúp da tay mềm mịn."
+        },
+        {
+          "askerName": "Huyền Nguyễn",
+          "question": "Trẻ nhỏ có thể sử dụng Nước rửa tay dạng bọt Fuwa3e không?",
+          "answer": "Rất phù hợp cho trẻ nhỏ nhờ bọt mịn dễ xả sạch, tinh dầu quýt tự nhiên dịu nhẹ và không làm khô da bé."
+        }
+      ]
+    }
+  ]
+}

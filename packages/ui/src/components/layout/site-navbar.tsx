@@ -1,12 +1,13 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { cn } from '../../utils';
+import { cn, formatVnd } from '../../utils';
 
 export interface NavSubItem {
   label: string;
   href: string;
   description?: string;
+  heading?: boolean;
 }
 
 export interface NavColumn {
@@ -22,6 +23,7 @@ export interface NavItem {
   children?: NavSubItem[];
   columns?: NavColumn[];
   footerLink?: NavSubItem;
+  highlights?: (NavSubItem & { imageUrl: string; price?: number })[];
 }
 
 export interface SiteNavbarProps {
@@ -31,7 +33,7 @@ export interface SiteNavbarProps {
   leftItems?: NavItem[];
   /** Legacy symmetric right items (supported for backwards compatibility) */
   rightItems?: NavItem[];
-  /** Header layout variant: 'left-logo' matches Figma 300:439; 'centered-logo' splits left/right */
+  /** Header layout variant: centered logo in FRONT-END WEBSITE, left logo for custom menus */
   layout?: 'left-logo' | 'centered-logo';
   homeHref?: string;
   activeKey?: string;
@@ -57,14 +59,14 @@ export const DEFAULT_NAV_ITEMS: NavItem[] = [
         title: 'VỆ SINH NHÀ CỬA',
         href: '/san-pham/ve-sinh-nha-cua',
         items: [
-          { label: 'Nước lau sàn Fuwa3e', href: '/san-pham/nuoc-lau-san' },
-          { label: 'Lau đa năng Fuwa3e', href: '/san-pham/lau-da-nang' },
+          { label: 'Nước lau sàn FUWA3E', href: '/san-pham/nuoc-lau-san' },
+          { label: 'Lau đa năng FUWA3E', href: '/san-pham/lau-da-nang' },
           {
-            label: 'Nước lau bàn thờ Fuwa3e',
+            label: 'Nước lau bàn thờ FUWA3E',
             href: '/san-pham/nuoc-lau-ban-tho',
           },
           {
-            label: 'Vệ sinh nhà tắm và toilet Fuwa3e',
+            label: 'Vệ sinh nhà tắm và toilet FUWA3E',
             href: '/san-pham/ve-sinh-nha-tam-toilet',
           },
         ],
@@ -73,21 +75,21 @@ export const DEFAULT_NAV_ITEMS: NavItem[] = [
         title: 'VỆ SINH NHÀ BẾP',
         href: '/san-pham/ve-sinh-nha-bep',
         items: [
-          { label: 'Nước rửa chén Fuwa3e', href: '/san-pham/nuoc-rua-chen' },
+          { label: 'Nước rửa chén FUWA3E', href: '/san-pham/nuoc-rua-chen' },
           {
-            label: 'Gel rửa chén cho máy Fuwa3e',
+            label: 'Gel rửa chén cho máy FUWA3E',
             href: '/san-pham/gel-rua-chen-cho-may',
           },
           {
-            label: 'Muối rửa chén cho máy Fuwa3e',
+            label: 'Muối rửa chén cho máy FUWA3E',
             href: '/san-pham/muoi-rua-chen-cho-may',
           },
           {
-            label: 'Nước hỗ trợ xả & làm bóng Fuwa3e',
+            label: 'Nước hỗ trợ xả & làm bóng FUWA3E',
             href: '/san-pham/nuoc-ho-tro-xa-lam-bong',
           },
           {
-            label: 'Nước ngâm rửa thực phẩm Fuwa3e',
+            label: 'Nước ngâm rửa thực phẩm FUWA3E',
             href: '/san-pham/nuoc-ngam-rua-thuc-pham',
           },
         ],
@@ -96,30 +98,35 @@ export const DEFAULT_NAV_ITEMS: NavItem[] = [
         title: 'VỆ SINH HÀNG NGÀY',
         href: '/san-pham/ve-sinh-hang-ngay',
         items: [
-          { label: 'Nước rửa tay Fuwa3e', href: '/san-pham/nuoc-rua-tay' },
+          { label: 'Nước rửa tay FUWA3E', href: '/san-pham/nuoc-rua-tay' },
           {
-            label: 'Nước rửa tay Fuwa3e dạng bọt',
+            label: 'Nước rửa tay FUWA3E dạng bọt',
             href: '/san-pham/nuoc-rua-tay-dang-bot',
           },
           {
-            label: 'Nước giặt đồ lót Fuwa3e',
+            label: 'Nước giặt đồ lót FUWA3E',
             href: '/san-pham/nuoc-giat-do-lot',
           },
           {
-            label: 'Nước giặt Fuwa3e hương cam',
+            label: 'Nước giặt FUWA3E hương cam',
             href: '/san-pham/nuoc-giat-huong-cam',
           },
           {
-            label: 'Nước giặt Fuwa3e hương bạc hà',
+            label: 'Nước giặt FUWA3E hương bạc hà',
             href: '/san-pham/nuoc-giat-huong-bac-ha',
           },
         ],
       },
     ],
     footerLink: {
-      label: 'Xem tất cả 14 sản phẩm',
+      label: 'Tất cả sản phẩm',
       href: '/san-pham/tat-ca',
     },
+  },
+  {
+    key: 'offers',
+    label: 'Special Offers',
+    href: '/special-offers',
   },
   {
     key: 'about',
@@ -136,6 +143,19 @@ export const DEFAULT_NAV_ITEMS: NavItem[] = [
             href: '/ve-fuwa3e/tam-nhin',
           },
           { label: 'Lịch sử phát triển', href: '/ve-fuwa3e/lich-su' },
+          {
+            label: 'CAM KẾT PHÁT TRIỂN BỀN VỮNG',
+            href: '/ve-fuwa3e/trach-nhiem',
+            heading: true,
+          },
+        ],
+      },
+      {
+        title: 'CHỨNG NHẬN & GIẢI THƯỞNG',
+        href: '/ve-fuwa3e/chung-nhan',
+        items: [
+          { label: 'Chứng nhận', href: '/ve-fuwa3e/chung-nhan' },
+          { label: 'Giải thưởng', href: '/ve-fuwa3e/giai-thuong' },
         ],
       },
       {
@@ -147,28 +167,30 @@ export const DEFAULT_NAV_ITEMS: NavItem[] = [
             href: '/eco-enzyme/khoi-nguon',
           },
           { label: 'Quy trình lên men', href: '/eco-enzyme/quy-trinh' },
-        ],
-      },
-      {
-        title: 'CHỨNG NHẬN VÀ GIẢI THƯỞNG',
-        href: '/ve-fuwa3e/chung-nhan',
-        items: [
-          { label: 'Chứng nhận', href: '/ve-fuwa3e/chung-nhan' },
-          { label: 'Giải thưởng', href: '/ve-fuwa3e/giai-thuong' },
+          {
+            label: 'Phân hủy sinh học',
+            href: '/eco-enzyme/phan-huy',
+          },
         ],
       },
     ],
-  },
-  {
-    key: 'offers',
-    label: 'Special Offers',
-    href: '/special-offers',
   },
   {
     key: 'articles',
     label: 'Bài viết',
     href: '/bai-viet',
     columns: [
+      {
+        title: 'TẤT CẢ BÀI VIẾT',
+        href: '/bai-viet/tat-ca',
+        items: [
+          {
+            label: 'TIN TỨC - SỰ KIỆN',
+            href: '/bai-viet/tin-tuc',
+            heading: true,
+          },
+        ],
+      },
       {
         title: 'Cẩm nang sản phẩm tẩy rửa',
         href: '/bai-viet/cam-nang',
@@ -201,14 +223,6 @@ export const DEFAULT_NAV_ITEMS: NavItem[] = [
           },
         ],
       },
-      {
-        title: 'TIN TỨC - SỰ KIỆN',
-        href: '/bai-viet/tin-tuc',
-        items: [
-          { label: 'Tin tức - Sự kiện', href: '/bai-viet/tin-tuc' },
-          { label: 'Tất cả bài viết', href: '/bai-viet/tat-ca' },
-        ],
-      },
     ],
   },
   {
@@ -218,20 +232,20 @@ export const DEFAULT_NAV_ITEMS: NavItem[] = [
     columns: [
       {
         items: [
+          { label: 'Liên hệ chúng tôi', href: '/lien-he' },
           { label: 'Hỏi đáp', href: '/chinh-sach/hoi-dap' },
           {
             label: 'Hướng dẫn mua hàng',
             href: '/chinh-sach/huong-dan-mua-hang',
           },
           {
-            label: 'Chính sách bán hàng',
+            label: 'Chính sách mua hàng',
             href: '/chinh-sach/chinh-sach-ban-hang',
           },
           {
             label: 'Chính sách giải quyết khiếu nại',
             href: '/chinh-sach/giai-quyet-khieu-nai',
           },
-          { label: 'Liên hệ chúng tôi', href: '/lien-he' },
         ],
       },
     ],
@@ -248,7 +262,7 @@ export function SiteNavbar({
   items,
   leftItems,
   rightItems,
-  layout = 'left-logo',
+  layout = 'centered-logo',
   homeHref = '/',
   activeKey,
   cartCount = 0,
@@ -365,17 +379,11 @@ export function SiteNavbar({
       className="group inline-flex shrink-0 items-center gap-2 rounded-[var(--radius-sm)] px-1.5 py-1 transition-transform duration-200 active:scale-[0.98]"
       aria-label="FUWA3E Trang chủ"
     >
-      <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[var(--color-brand-yellow)] text-lg font-extrabold text-[var(--color-brand-brown)] transition-transform duration-200 group-hover:scale-105">
-        3E
-      </span>
-      <span className="hidden flex-col leading-none @min-[19rem]/site:flex">
-        <span className="text-xl font-extrabold tracking-tight text-[var(--color-brand-green)]">
-          FUWA<span className="text-[var(--color-brand-yellow)]">3E</span>
-        </span>
-        <span className="text-[10px] font-semibold tracking-wider text-[var(--color-brand-brown)] uppercase">
-          Eco-Enzyme
-        </span>
-      </span>
+      <span
+        aria-hidden="true"
+        className="aspect-[178/53] w-[clamp(5rem,calc(100cqw-14rem),10rem)] bg-contain bg-center bg-no-repeat @min-[70rem]/site:w-[clamp(10rem,11.7cqw,14rem)]"
+        style={{ backgroundImage: 'url(/logo.png)' }}
+      />
     </a>
   );
 
@@ -407,43 +415,35 @@ export function SiteNavbar({
           }}
           aria-expanded={hasMenu ? isHoveredOpen : undefined}
           className={cn(
-            'inline-flex items-center gap-1.5 rounded-[var(--radius-sm)] px-3.5 py-2 text-sm font-extrabold whitespace-nowrap transition-all duration-200 ease-[var(--ease-standard)] xl:px-4 xl:text-base',
-            isActive
-              ? 'bg-[var(--color-brand-yellow)] text-[var(--color-bg-page)] shadow-xs'
-              : isHoveredOpen
-                ? 'bg-[var(--color-brand-yellow-soft)] text-[var(--color-brand-green)]'
-                : 'text-[var(--color-brand-brown)] hover:bg-[var(--color-brand-yellow-soft)]/70 hover:text-[var(--color-brand-green)]',
+            'inline-flex items-center px-2.5 py-2 text-[clamp(0.875rem,1.16cqw,1.375rem)] font-extrabold whitespace-nowrap transition-colors',
+            item.href === '/special-offers'
+              ? isActive
+                ? 'bg-white text-[var(--color-brand-yellow)] ring-2 ring-[var(--color-brand-yellow)]'
+                : 'bg-[var(--color-brand-yellow)] text-white hover:bg-white hover:text-[var(--color-brand-yellow)] hover:ring-2 hover:ring-[var(--color-brand-yellow)]'
+              : isActive
+                ? 'text-[var(--color-brand-green)] underline decoration-[var(--color-brand-green)] decoration-2 underline-offset-8'
+                : isHoveredOpen
+                  ? 'bg-[var(--color-brand-yellow-soft)] text-[var(--color-brand-green)]'
+                  : 'text-[var(--color-brand-brown)] hover:bg-[var(--color-brand-yellow-soft)]/70 hover:text-[var(--color-brand-green)]',
           )}
         >
           <span>{item.label}</span>
-          {hasMenu && (
-            <svg
-              width="14"
-              height="14"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.5"
-              className={cn(
-                'transition-transform duration-200 ease-[var(--ease-standard)]',
-                isHoveredOpen && 'rotate-180',
-              )}
-              aria-hidden="true"
-            >
-              <path d="m6 9 6 6 6-6" />
-            </svg>
-          )}
         </a>
       </div>
     );
   };
 
   const renderUtilityIcons = () => (
-    <div className="flex items-center gap-1.5 pl-1">
+    <div className="flex items-center @min-[70rem]/site:gap-2 @min-[70rem]/site:[&_svg]:size-[clamp(1.5rem,2cqw,2.5rem)]">
       {showSearch && (
         <button
           type="button"
-          onClick={onSearchClick}
+          onClick={() => {
+            setMobileOpen(false);
+            setAccountMenuOpen(false);
+            setOpenMenuKey(null);
+            onSearchClick?.();
+          }}
           aria-label="Tìm kiếm"
           className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full text-[var(--color-brand-brown)] transition-all duration-200 hover:bg-[var(--color-brand-yellow-soft)] hover:text-[var(--color-brand-green)] active:scale-95"
         >
@@ -483,7 +483,7 @@ export function SiteNavbar({
             userLabel && onLogoutClick ? accountMenuOpen : undefined
           }
           className={cn(
-            'inline-flex h-10 cursor-pointer items-center justify-center gap-1.5 rounded-full px-2.5 text-[var(--color-brand-brown)] transition-all duration-200 hover:bg-[var(--color-brand-yellow-soft)] hover:text-[var(--color-brand-green)] active:scale-95',
+            'inline-flex h-10 cursor-pointer items-center justify-center gap-1.5 rounded-full px-2 @min-[70rem]/site:px-1 text-[var(--color-brand-brown)] transition-all duration-200 hover:bg-[var(--color-brand-yellow-soft)] hover:text-[var(--color-brand-green)] active:scale-95',
             !userLabel && 'w-10 px-0',
             accountMenuOpen &&
               'bg-[var(--color-brand-yellow-soft)] text-[var(--color-brand-green)]',
@@ -500,11 +500,11 @@ export function SiteNavbar({
             strokeLinejoin="round"
             aria-hidden="true"
           >
-            <circle cx="12" cy="8" r="4" />
-            <path d="M20 21a8 8 0 0 0-16 0" />
+            <circle fill="currentColor" cx="12" cy="7" r="4" />
+            <path fill="currentColor" d="M20 21a8 8 0 0 0-16 0Z" />
           </svg>
           {userLabel && (
-            <span className="hidden max-w-[110px] truncate text-xs font-bold sm:inline">
+            <span className="hidden max-w-24 truncate text-xs font-bold @min-[38rem]/site:inline">
               {userLabel}
             </span>
           )}
@@ -543,7 +543,7 @@ export function SiteNavbar({
                   setAccountMenuOpen(false);
                   onLogoutClick();
                 }}
-                className="block w-full cursor-pointer rounded-[var(--radius-sm)] px-3 py-2 text-left text-sm font-semibold text-[var(--color-sale)] transition-colors hover:bg-red-50"
+                className="block w-full cursor-pointer rounded-[var(--radius-sm)] px-3 py-2 text-left text-sm font-semibold text-[var(--color-sale)] transition-colors hover:bg-[var(--color-brand-yellow-soft)]"
               >
                 Đăng xuất
               </button>
@@ -570,9 +570,8 @@ export function SiteNavbar({
           strokeLinejoin="round"
           aria-hidden="true"
         >
-          <circle cx="8" cy="21" r="1" />
-          <circle cx="19" cy="21" r="1" />
-          <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12" />
+          <path fill="currentColor" d="M4 8h16l1 13H3Z" />
+          <path d="M8 9V6a4 4 0 0 1 8 0v3" />
         </svg>
         {cartCount > 0 && (
           <span className="absolute top-0.5 right-0.5 inline-flex min-w-[18px] items-center justify-center rounded-full bg-[var(--color-brand-green)] px-1 text-[11px] font-bold text-white tabular-nums transition-transform duration-200">
@@ -587,7 +586,7 @@ export function SiteNavbar({
     <header
       ref={headerRef}
       className={cn(
-        '@container/site relative z-30 w-full bg-[var(--color-bg-page)]/95 backdrop-blur-md transition-shadow duration-200',
+        '@container/site relative z-30 w-full bg-[var(--color-bg-page)] transition-shadow duration-200',
         sticky && 'sticky top-0',
         className,
       )}
@@ -597,7 +596,7 @@ export function SiteNavbar({
       }}
       onMouseLeave={scheduleCloseMenu}
     >
-      <div className="mx-auto flex h-[76px] max-w-[var(--container-max)] items-center justify-between gap-1 px-2 @min-[22rem]/site:gap-4 @min-[22rem]/site:px-4 sm:px-8">
+      <div className="mx-auto flex h-[76px] max-w-[1920px] items-center justify-between gap-1 px-2 @min-[70rem]/site:h-[var(--header-navbar-h)] @min-[70rem]/site:px-[4.5%] @min-[28rem]/site:px-4">
         {/* Mobile Hamburger */}
         <button
           type="button"
@@ -646,17 +645,17 @@ export function SiteNavbar({
           <>
             <nav
               aria-label="Điều hướng chính trái"
-              className="hidden flex-1 items-center gap-2 @min-[70rem]/site:flex"
+              className="hidden min-w-0 flex-1 items-center gap-[clamp(1rem,3.15cqw,4rem)] @min-[70rem]/site:flex"
             >
               {resolvedLeftItems.map(renderNavLink)}
             </nav>
 
             {renderBrandLogo()}
 
-            <div className="flex flex-1 items-center justify-end gap-2">
+            <div className="flex items-center justify-end @min-[70rem]/site:min-w-0 @min-[70rem]/site:flex-1 @min-[70rem]/site:gap-[4%]">
               <nav
                 aria-label="Điều hướng chính phải"
-                className="hidden items-center gap-2 @min-[70rem]/site:flex"
+                className="hidden flex-1 items-center justify-evenly @min-[70rem]/site:flex"
               >
                 {resolvedRightItems.map(renderNavLink)}
               </nav>
@@ -674,7 +673,7 @@ export function SiteNavbar({
           onMouseEnter={scheduleCloseMenu}
           onClick={closeAllMenus}
           className={cn(
-            'absolute top-full right-0 left-0 z-30 hidden h-dvh bg-black/15 backdrop-blur-[1px] transition-opacity duration-200 ease-[var(--ease-standard)] @min-[70rem]/site:block',
+            'absolute top-full right-0 left-0 z-30 hidden h-dvh bg-[var(--color-brand-brown)]/15 backdrop-blur-[1px] transition-opacity duration-200 ease-[var(--ease-standard)] @min-[70rem]/site:block',
             isMenuOpen
               ? 'pointer-events-auto opacity-100'
               : 'pointer-events-none opacity-0',
@@ -688,7 +687,9 @@ export function SiteNavbar({
         onMouseLeave={scheduleCloseMenu}
         aria-hidden={!isMenuOpen}
         className={cn(
-          'absolute top-full right-0 left-0 z-40 hidden max-h-[calc(100dvh-8rem)] overflow-y-auto overscroll-contain origin-top border-t border-[var(--color-border-subtle)] bg-[var(--color-bg-surface)] transition-[opacity,transform] duration-200 ease-[var(--ease-standard)] @min-[70rem]/site:block',
+          'absolute top-full right-0 left-0 z-40 hidden max-h-[calc(100dvh-9rem)] overflow-y-auto overscroll-contain origin-top border-t-2 border-[var(--color-brand-yellow)] bg-[var(--color-bg-surface)] transition-[opacity,transform] duration-200 ease-[var(--ease-standard)] @min-[70rem]/site:block',
+          renderedDropdown?.key === 'contact' &&
+            'left-auto! right-[13%]! w-[18rem] text-center',
           isMenuOpen && renderedDropdown
             ? 'pointer-events-auto translate-y-0 opacity-100'
             : 'pointer-events-none -translate-y-2 opacity-0',
@@ -696,19 +697,39 @@ export function SiteNavbar({
         style={{ boxShadow: 'var(--shadow-popover)' }}
       >
         {renderedDropdown && (
-          <div className="mx-auto max-w-[var(--container-max)] px-8 py-6">
+          <div
+            className={cn(
+              'mx-auto max-w-[1920px] py-6',
+              renderedDropdown.key === 'contact' ? 'px-3' : 'px-[6%]',
+            )}
+          >
             {renderedDropdown.columns?.length ? (
               <div
                 className={cn(
-                  'grid gap-8',
+                  'grid gap-6',
                   renderedDropdown.columns.length === 1 &&
                     'max-w-sm grid-cols-1',
                   renderedDropdown.columns.length === 2 && 'grid-cols-2',
                   renderedDropdown.columns.length >= 3 && 'grid-cols-3',
+                  !!renderedDropdown.highlights?.length &&
+                    (renderedDropdown.columns.length === 3
+                      ? 'grid-cols-[repeat(3,minmax(0,1fr))_17%]!'
+                      : 'grid-cols-4!'),
                 )}
               >
                 {renderedDropdown.columns.map((col, idx) => (
                   <div key={col.title ?? `col-${idx}`} className="space-y-3">
+                    {idx === 0 &&
+                      renderedDropdown.key === 'products' &&
+                      renderedDropdown.footerLink && (
+                        <a
+                          href={renderedDropdown.footerLink.href}
+                          tabIndex={isMenuOpen ? 0 : -1}
+                          className="block text-[clamp(0.95rem,1.2cqw,1.5rem)] font-bold uppercase text-[var(--color-brand-green)] hover:underline"
+                        >
+                          {renderedDropdown.footerLink.label}
+                        </a>
+                      )}
                     {col.title &&
                       (col.href ? (
                         <a
@@ -717,12 +738,12 @@ export function SiteNavbar({
                           onClick={(e) =>
                             handleLinkClick(e, col.href!, renderedDropdown.key)
                           }
-                          className="inline-block border-b-2 border-[var(--color-brand-yellow)] pb-1 text-xs font-extrabold tracking-wider text-[var(--color-brand-brown)] uppercase transition-colors duration-150 hover:text-[var(--color-brand-green)]"
+                          className="inline-block pb-1 text-[clamp(0.95rem,1.2cqw,1.5rem)] font-bold text-[var(--color-brand-brown)] uppercase transition-colors duration-150 hover:text-[var(--color-brand-green)]"
                         >
                           {col.title}
                         </a>
                       ) : (
-                        <p className="inline-block border-b-2 border-[var(--color-brand-yellow)] pb-1 text-xs font-extrabold tracking-wider text-[var(--color-brand-brown)] uppercase">
+                        <p className="inline-block pb-1 text-[clamp(0.95rem,1.2cqw,1.5rem)] font-bold text-[var(--color-brand-brown)] uppercase">
                           {col.title}
                         </p>
                       ))}
@@ -736,7 +757,12 @@ export function SiteNavbar({
                             onClick={(e) =>
                               handleLinkClick(e, sub.href, renderedDropdown.key)
                             }
-                            className="block rounded-[var(--radius-sm)] px-2.5 py-1.5 text-sm font-medium text-[var(--color-text-strong)] transition-all duration-150 hover:translate-x-1 hover:bg-[var(--color-brand-green-tint)] hover:text-[var(--color-brand-green)]"
+                            className={cn(
+                              'block py-1.5 transition-colors hover:text-[var(--color-brand-green)]',
+                              sub.heading
+                                ? 'mt-5 text-[clamp(0.95rem,1.2cqw,1.5rem)] font-bold text-[var(--color-brand-brown)]'
+                                : 'text-[clamp(0.875rem,1.04cqw,1.25rem)] text-[var(--color-text-body)]',
+                            )}
                           >
                             {sub.label}
                           </a>
@@ -744,6 +770,32 @@ export function SiteNavbar({
                       ))}
                     </ul>
                   </div>
+                ))}
+                {renderedDropdown.highlights?.map((card) => (
+                  <a
+                    key={card.href}
+                    href={card.href}
+                    tabIndex={isMenuOpen ? 0 : -1}
+                    onClick={(e) =>
+                      handleLinkClick(e, card.href, renderedDropdown.key)
+                    }
+                    className="self-start overflow-hidden rounded-[var(--radius-lg)] bg-[var(--color-brand-yellow-soft)] text-[var(--color-brand-brown)] hover:underline"
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={card.imageUrl}
+                      alt=""
+                      className="aspect-[3/2] w-full bg-[var(--color-bg-subtle)] object-contain"
+                    />
+                    <span className="block px-4 py-3 text-sm font-bold uppercase xl:text-base">
+                      {card.label}
+                      {card.price !== undefined && (
+                        <span className="mt-1 block text-[var(--color-sale)] normal-case">
+                          {formatVnd(card.price)}
+                        </span>
+                      )}
+                    </span>
+                  </a>
                 ))}
               </div>
             ) : (
@@ -771,30 +823,32 @@ export function SiteNavbar({
               </div>
             )}
 
-            {renderedDropdown.footerLink && (
-              <div className="mt-5 flex justify-end border-t border-[var(--color-border-subtle)] pt-3.5">
-                <a
-                  href={renderedDropdown.footerLink.href}
-                  tabIndex={isMenuOpen ? 0 : -1}
-                  onClick={(e) =>
-                    handleLinkClick(
-                      e,
-                      renderedDropdown.footerLink!.href,
-                      renderedDropdown.key,
-                    )
-                  }
-                  className="group inline-flex items-center gap-1.5 text-sm font-bold text-[var(--color-brand-green)] transition-colors hover:text-[var(--color-brand-green-hover)]"
-                >
-                  <span>{renderedDropdown.footerLink.label}</span>
-                  <span
-                    aria-hidden="true"
-                    className="transition-transform duration-150 group-hover:translate-x-1"
+            {renderedDropdown.footerLink &&
+              (renderedDropdown.key !== 'products' ||
+                !renderedDropdown.columns?.length) && (
+                <div className="mt-5 flex justify-end border-t border-[var(--color-border-subtle)] pt-3.5">
+                  <a
+                    href={renderedDropdown.footerLink.href}
+                    tabIndex={isMenuOpen ? 0 : -1}
+                    onClick={(e) =>
+                      handleLinkClick(
+                        e,
+                        renderedDropdown.footerLink!.href,
+                        renderedDropdown.key,
+                      )
+                    }
+                    className="group inline-flex items-center gap-1.5 text-sm font-bold text-[var(--color-brand-green)] transition-colors hover:text-[var(--color-brand-green-hover)]"
                   >
-                    &rarr;
-                  </span>
-                </a>
-              </div>
-            )}
+                    <span>{renderedDropdown.footerLink.label}</span>
+                    <span
+                      aria-hidden="true"
+                      className="transition-transform duration-150 group-hover:translate-x-1"
+                    >
+                      &rarr;
+                    </span>
+                  </a>
+                </div>
+              )}
           </div>
         )}
       </div>
@@ -811,7 +865,7 @@ export function SiteNavbar({
         style={{ boxShadow: mobileOpen ? 'var(--shadow-popover)' : undefined }}
       >
         <div className="overflow-hidden">
-          <div className="max-h-[calc(100dvh-118px)] space-y-2 overflow-y-auto overscroll-contain px-4 py-4">
+          <div className="max-h-[calc(100dvh-10rem)] space-y-2 overflow-y-auto overscroll-contain px-4 py-4">
             {resolvedAllItems.map((item) => {
               const hasMenu = hasDropdownMenu(item);
               const isExpanded = mobileExpandedKey === item.key;
@@ -829,8 +883,12 @@ export function SiteNavbar({
                       className={cn(
                         'block flex-1 rounded-[var(--radius-sm)] px-3 py-2 text-sm font-extrabold transition-colors duration-150',
                         activeKey === item.key
-                          ? 'bg-[var(--color-brand-yellow)] text-white'
-                          : 'text-[var(--color-brand-brown)] hover:bg-[var(--color-brand-yellow-soft)]',
+                          ? item.href === '/special-offers'
+                            ? 'bg-white text-[var(--color-brand-yellow)] ring-2 ring-[var(--color-brand-yellow)]'
+                            : 'bg-[var(--color-brand-green)] text-white'
+                          : item.href === '/special-offers'
+                            ? 'bg-[var(--color-brand-yellow)] text-white hover:bg-white hover:text-[var(--color-brand-yellow)] hover:ring-2 hover:ring-[var(--color-brand-yellow)]'
+                            : 'text-[var(--color-brand-brown)] hover:bg-[var(--color-brand-yellow-soft)]',
                       )}
                     >
                       {item.label}
@@ -869,6 +927,7 @@ export function SiteNavbar({
 
                   {hasMenu && (
                     <div
+                      aria-hidden={!isExpanded}
                       className={cn(
                         'grid transition-[grid-template-rows,opacity] duration-200 ease-[var(--ease-standard)]',
                         isExpanded
@@ -885,9 +944,21 @@ export function SiteNavbar({
                                   className="space-y-1"
                                 >
                                   {col.title && (
-                                    <p className="pt-1 text-[11px] font-extrabold tracking-wider text-[var(--color-brand-green)] uppercase">
+                                    <a
+                                      href={col.href}
+                                      tabIndex={
+                                        mobileOpen && isExpanded && col.href
+                                          ? 0
+                                          : -1
+                                      }
+                                      onClick={(e) =>
+                                        col.href &&
+                                        handleLinkClick(e, col.href, item.key)
+                                      }
+                                      className="block pt-1 text-xs font-bold text-[var(--color-brand-green)] uppercase"
+                                    >
                                       {col.title}
-                                    </p>
+                                    </a>
                                   )}
                                   {col.items.map((sub) => (
                                     <a

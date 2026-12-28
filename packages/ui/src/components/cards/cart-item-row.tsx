@@ -7,6 +7,7 @@ import { FuwaCheckbox } from '../controls/form-controls';
 export interface CartItemRowProps {
   mode?: 'cart' | 'checkout';
   name: string;
+  href?: string;
   variantLabel?: string;
   unitPrice: number;
   originalUnitPrice?: number;
@@ -22,6 +23,7 @@ export interface CartItemRowProps {
 export function CartItemRow({
   mode = 'cart',
   name,
+  href,
   variantLabel,
   unitPrice,
   originalUnitPrice,
@@ -35,6 +37,23 @@ export function CartItemRow({
 }: CartItemRowProps) {
   const lineTotal = unitPrice * quantity;
   const isCart = mode === 'cart';
+
+  const thumb = (
+    <div className="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-[var(--radius-sm)] bg-[var(--color-bg-subtle)] p-2">
+      {imageUrl ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={imageUrl}
+          alt={name}
+          className="h-full w-full object-contain"
+        />
+      ) : (
+        <span className="text-sm font-extrabold text-[var(--color-brand-green)]">
+          3E
+        </span>
+      )}
+    </div>
+  );
 
   return (
     <div
@@ -52,25 +71,27 @@ export function CartItemRow({
       )}
 
       {/* Thumbnail */}
-      <div className="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-[var(--radius-sm)] bg-[var(--color-bg-subtle)] p-2">
-        {imageUrl ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            src={imageUrl}
-            alt={name}
-            className="h-full w-full object-contain"
-          />
-        ) : (
-          <span className="text-sm font-extrabold text-[var(--color-brand-green)]">
-            3E
-          </span>
-        )}
-      </div>
+      {href ? (
+        <a href={href} className="shrink-0 transition hover:opacity-85">
+          {thumb}
+        </a>
+      ) : (
+        thumb
+      )}
 
       {/* Info */}
       <div className="min-w-0 flex-1 space-y-1">
         <h4 className="truncate text-sm font-bold text-[var(--color-brand-brown)] uppercase sm:text-base">
-          {name}
+          {href ? (
+            <a
+              href={href}
+              className="transition hover:text-[var(--color-brand-green)] hover:underline"
+            >
+              {name}
+            </a>
+          ) : (
+            name
+          )}
         </h4>
         {variantLabel && (
           <p className="text-xs font-medium text-[var(--color-text-secondary)]">
@@ -101,7 +122,7 @@ export function CartItemRow({
       {/* Subtotal + Remove (Cart mode) */}
       {isCart && (
         <div className="flex items-center gap-3 sm:ml-2">
-          <span className="min-w-[96px] text-right text-base font-extrabold text-[var(--color-brand-yellow)] tabular-nums sm:text-lg">
+          <span className="min-w-[96px] text-right text-base font-extrabold text-[var(--color-sale)] tabular-nums sm:text-lg">
             {formatVnd(lineTotal)}
           </span>
           {onRemove && (

@@ -25,16 +25,16 @@ export default async function ProductsPage() {
           {products.map((product) => (
             <li
               key={product.id}
-              className="rounded-2xl border border-emerald-950/15 bg-white p-6"
+              className="rounded-2xl border border-[var(--color-brand-green)]/15 bg-white p-6"
             >
               {product.is_sample && (
-                <p className="mb-3 text-sm text-emerald-800">
+                <p className="mb-3 text-sm text-[var(--color-brand-green)]">
                   Dữ liệu minh họa
                 </p>
               )}
               <h2 className="text-xl font-semibold">
                 <Link
-                  className="underline decoration-emerald-700/40 underline-offset-4"
+                  className="underline decoration-[var(--color-brand-green)]/40 underline-offset-4"
                   href={'/products/' + product.slug}
                 >
                   {product.name}

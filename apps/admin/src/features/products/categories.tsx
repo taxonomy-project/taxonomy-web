@@ -21,7 +21,7 @@ export function RemoveButton({
         type="button"
         variant="outline"
         disabled={pending}
-        className="text-red-700"
+        className="text-[var(--color-error)]"
         onClick={() => {
           if (
             window.confirm(

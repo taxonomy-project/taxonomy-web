@@ -51,7 +51,7 @@ export function Gallery({
           aria-label="Chọn ảnh"
           name="image"
           accept="image/jpeg,image/webp,image/png"
-          className="max-w-sm"
+          className="h-auto max-w-sm cursor-pointer py-2 file:mr-3 file:cursor-pointer file:rounded-full file:border-0 file:bg-primary file:px-4 file:py-1.5 file:text-xs file:font-bold file:text-white hover:file:bg-primary/90"
           disabled={pending}
           required
         />

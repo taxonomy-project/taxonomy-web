@@ -34,7 +34,7 @@ export function QuantityStepper({
         onClick={() => onChange(Math.max(min, value - 1))}
         disabled={value <= min}
         aria-label="Giảm số lượng"
-        className="inline-flex h-8 w-8 items-center justify-center rounded text-lg font-bold transition hover:bg-black/10 disabled:cursor-not-allowed disabled:opacity-35"
+        className="inline-flex h-8 w-8 items-center justify-center rounded text-lg font-bold transition hover:bg-[var(--color-brand-brown)]/10 disabled:cursor-not-allowed disabled:opacity-35"
       >
         −
       </button>
@@ -49,7 +49,7 @@ export function QuantityStepper({
         onClick={() => onChange(Math.min(max, value + 1))}
         disabled={value >= max}
         aria-label="Tăng số lượng"
-        className="inline-flex h-8 w-8 items-center justify-center rounded text-lg font-bold transition hover:bg-black/10 disabled:cursor-not-allowed disabled:opacity-35"
+        className="inline-flex h-8 w-8 items-center justify-center rounded text-lg font-bold transition hover:bg-[var(--color-brand-brown)]/10 disabled:cursor-not-allowed disabled:opacity-35"
       >
         +
       </button>

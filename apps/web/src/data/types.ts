@@ -105,7 +105,8 @@ export interface ArticleHeading {
 export type ArticleContentBlock =
   | { type: 'heading'; id: string; level: 2 | 3; text: string }
   | { type: 'paragraph'; text: string }
-  | { type: 'list'; items: string[] }
+  | { type: 'list'; items: string[]; ordered?: boolean }
+  | { type: 'table'; headers: string[]; rows: string[][] }
   | { type: 'image'; src: string; alt: string; caption?: string }
   | { type: 'callout'; title?: string; text: string };
 
@@ -123,6 +124,7 @@ export interface Article {
   readTimeMinutes: number;
   imageUrl: string;
   isFeatured?: boolean;
+  tags?: string[];
   headings: ArticleHeading[];
   blocks: ArticleContentBlock[];
   relatedSlugs?: string[];

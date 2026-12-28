@@ -1,6 +1,8 @@
-import { cmsMetadata } from '@/lib/cms';
 import type { Metadata } from 'next';
 import { SectionHeading, SubNavBar } from '@taxonomy/ui';
+import { PageTracking } from '@/features/analytics/tracking';
+import { analyticsEnabled } from '@/lib/supabase';
+import { cmsMetadata } from '@/lib/cms';
 import { getContactInfo } from '@/data/repositories/content';
 import { SUPPORT_SUB_NAV_ITEMS } from '@/data/support';
 import {
@@ -20,86 +22,86 @@ export default function ContactPage() {
   const contact = getContactInfo();
 
   return (
-    <div className="w-full">
+    <div className="w-full bg-[var(--color-bg-surface)]">
+      {analyticsEnabled() && <PageTracking page="content" />}
       <SubNavBar
         items={SUPPORT_SUB_NAV_ITEMS}
         activeKey="lien-he"
         tone="muted"
       />
 
-      <section className="mx-auto max-w-[var(--container-max)] px-4 py-12 sm:px-8 lg:py-16">
-        <div className="grid gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-14">
-          {/* Left: Form */}
-          <div className="space-y-8">
+      <section className="mx-auto max-w-[var(--container-max)] px-[var(--container-pad)] py-12 lg:py-16">
+        <div className="grid items-start gap-12 lg:grid-cols-2 lg:gap-16">
+          {/* Left: Form matching contact.webp */}
+          <div className="space-y-7">
             <SectionHeading
+              as="h1"
               variant="accent-bar"
               title="LIÊN HỆ VỚI CHÚNG TÔI"
-              subtitle="Điền thông tin bên dưới để nhận tư vấn nhanh về sản phẩm sinh học FUWA3E, đơn hàng hoặc hệ thống trạm Refill."
             />
             <ContactFormClient />
           </div>
 
-          {/* Right: Company Info & Offices */}
-          <aside className="space-y-6 rounded-[var(--radius-xl)] border border-[var(--color-border-subtle)] bg-[var(--color-bg-subtle)] p-6 sm:p-8">
-            <div className="space-y-2 border-b border-[var(--color-border-subtle)] pb-5">
-              <p className="text-xs font-extrabold tracking-widest text-[var(--color-brand-green)] uppercase">
-                THÔNG TIN CHÍNH THỨC
-              </p>
-              <h2 className="text-xl font-extrabold text-[var(--color-brand-brown)]">
-                {contact.companyName}
+          {/* Right: Company Info & Offices matching contact.webp */}
+          <aside className="space-y-8 pt-2">
+            <div className="space-y-5">
+              <h2 className="text-3xl leading-tight font-extrabold text-[var(--color-brand-green)] uppercase sm:text-4xl">
+                CÔNG TY TNHH
+                <br />
+                FUWA BIOTECH
               </h2>
-              <p className="text-xs leading-relaxed text-[var(--color-text-secondary)]">
-                {contact.businessLicense}
-              </p>
-            </div>
-
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
-              <div className="rounded-[var(--radius-md)] bg-white p-4">
-                <p className="text-xs font-bold text-[var(--color-text-secondary)] uppercase">
-                  Hotline CSKH
-                </p>
-                <a
-                  href={contact.hotlineHref}
-                  className="mt-1 inline-block text-2xl font-extrabold text-[var(--color-brand-green)] hover:underline"
-                >
-                  {contact.hotline}
-                </a>
-                <p className="mt-1 text-xs text-[var(--color-text-body)]">
-                  {contact.workingHours}
-                </p>
-              </div>
-
-              <div className="rounded-[var(--radius-md)] bg-white p-4">
-                <p className="text-xs font-bold text-[var(--color-text-secondary)] uppercase">
-                  Email hỗ trợ
-                </p>
-                <a
-                  href={`mailto:${contact.email}`}
-                  className="mt-1 inline-block text-base font-bold text-[var(--color-brand-brown)] hover:text-[var(--color-brand-green)] hover:underline"
-                >
-                  {contact.email}
-                </a>
-              </div>
-            </div>
-
-            <div className="space-y-3 pt-1">
-              <h3 className="text-sm font-extrabold tracking-wider text-[var(--color-brand-brown)] uppercase">
-                Hệ thống Nhà máy &amp; Văn phòng
-              </h3>
-              <ul className="space-y-3 text-sm">
+              <ul className="list-disc space-y-2.5 pl-5 text-sm leading-relaxed text-[var(--color-text-body)] sm:text-[15px]">
                 {contact.offices.map((office) => (
-                  <li
-                    key={office.label}
-                    className="rounded-[var(--radius-md)] bg-white px-4 py-3"
-                  >
-                    <p className="font-bold text-[var(--color-brand-green)]">
-                      {office.label}
-                    </p>
-                    <p className="mt-0.5 text-[var(--color-text-body)]">
-                      {office.address}
-                    </p>
+                  <li key={office.label}>
+                    <strong className="font-bold text-[var(--color-brand-brown)]">
+                      {office.label}:
+                    </strong>{' '}
+                    {office.address}
                   </li>
                 ))}
+              </ul>
+            </div>
+
+            <div className="space-y-3 border-t border-[var(--color-border-subtle)] pt-6">
+              <h3 className="text-sm font-extrabold tracking-wide text-[var(--color-brand-green)] uppercase">
+                TƯ VẤN, HỖ TRỢ KHÁCH HÀNG:
+              </h3>
+              <ul className="list-disc space-y-2 pl-5 text-sm text-[var(--color-text-body)] sm:text-[15px]">
+                <li>
+                  <strong className="font-semibold text-[var(--color-brand-brown)]">
+                    Điện thoại:
+                  </strong>{' '}
+                  <a
+                    href={contact.hotlineHref}
+                    className="font-semibold text-[var(--color-brand-green)] hover:underline"
+                  >
+                    {contact.hotline} (Hotline)
+                  </a>
+                </li>
+                <li>
+                  <strong className="font-semibold text-[var(--color-brand-brown)]">
+                    Fanpage:
+                  </strong>{' '}
+                  <a
+                    href={contact.fanpage}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="text-[var(--color-brand-green)] underline"
+                  >
+                    {contact.fanpage}
+                  </a>
+                </li>
+                <li>
+                  <strong className="font-semibold text-[var(--color-brand-brown)]">
+                    Email:
+                  </strong>{' '}
+                  <a
+                    href={`mailto:${contact.email}`}
+                    className="font-semibold text-[var(--color-brand-brown)] hover:text-[var(--color-brand-green)] hover:underline"
+                  >
+                    {contact.email}
+                  </a>
+                </li>
               </ul>
             </div>
           </aside>

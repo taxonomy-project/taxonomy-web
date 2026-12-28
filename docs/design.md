@@ -33,48 +33,21 @@ Toàn bộ thiết kế Figma được dựng trên artboard Desktop **`1920px`*
 
 ## 2. Design Tokens
 
-### 2.1. Color Tokens (Đã chuẩn hóa từ Figma `Color pallete` & toàn bộ 3 trang)
+### 2.1. Bảng màu đã duyệt
 
-#### Brand & Accent Colors
+Chỉ khai báo màu gốc ở [tokens.css](../packages/ui/src/tokens.css). Giá giảm, lỗi, hover, đường viền và bóng dùng biến kế thừa. Ảnh SVG dạng data URI không kế thừa CSS nên được kiểm tra cùng bảng Blueprint trong Vitest.
 
-| Token CSS                    | Hex       | Tên gốc Figma     | Vai trò sử dụng                                                                                                      |
-| :--------------------------- | :-------- | :---------------- | :------------------------------------------------------------------------------------------------------------------- |
-| `--color-brand-yellow`       | `#F9CC26` | `Vàng chính`      | Primary CTA (`MUA NGAY`), Announcement Bar, tab active trên Navbar, sao đánh giá, giá nổi bật (PDP/Cart), Footer     |
-| `--color-brand-yellow-hover` | `#E5B81A` | _(Đề xuất)_       | Trạng thái hover/active cho nút hoặc nền vàng đậm                                                                    |
-| `--color-brand-yellow-soft`  | `#FFF8DB` | `Vàng nhạt chính` | Nền section xen kẽ (Cam kết, Eco-Enzymes, Báo chí), nền thẻ Combo, thẻ Câu chuyện, nút mềm `Thêm vào giỏ hàng`       |
-| `--color-brand-green`        | `#4E7A33` | `Xanh chính`      | Secondary CTA (`[CTA] NÚT XANH`), Submit button (Form/Filter), Active tab/filter, Countdown box, tiêu đề Eco/Success |
-| `--color-brand-green-hover`  | `#3F6528` | _(Đề xuất)_       | Hover cho nút nền xanh `#4E7A33`                                                                                     |
-| `--color-brand-green-light`  | `#A9CB87` | `Color`           | Viền 4 ô USP trên PDP (`2px`), nút phụ trên modal Thành công                                                         |
-| `--color-brand-green-tint`   | `#F5FAF0` | _(Filter UI)_     | Nền nút đóng (`×`) bộ lọc, nền hover nhẹ của item chọn                                                               |
-| `--color-brand-brown`        | `#552C2D` | `Nâu chính`       | Màu tiêu đề chính (H1–H3), text menu Navbar, viền input form                                                         |
-
-#### Neutral, Surface & Border Colors
-
-| Token CSS                | Hex       | Vai trò sử dụng                                                                                    |
-| :----------------------- | :-------- | :------------------------------------------------------------------------------------------------- |
-| `--color-bg-page`        | `#FDFEFD` | Nền chính toàn trang (`Trắng chính`), nền form, nền Header                                         |
-| `--color-bg-surface`     | `#FFFFFF` | Nền card nổi (Review card, Cart row, Filter Overlay, Success Modal)                                |
-| `--color-bg-subtle`      | `#F5F5F5` | Nền Product Card, khung ảnh sản phẩm Home, SubNav bar, PDP Tab Bar (`Bar thông tin`), Article card |
-| `--color-bg-muted`       | `#EDEDED` | Thanh sub-bar ở các trang Liên hệ / Chính sách / Tài khoản / Giỏ hàng                              |
-| `--color-text-strong`    | `#1F2E1A` | Text đậm trên UI tối/bộ lọc & nội dung bài viết (dùng thay cho `#000000` thuần)                    |
-| `--color-text-body`      | `#635E5E` | Nội dung mô tả chính (`Nội dung 1`), placeholder input, tab không active                           |
-| `--color-text-secondary` | `#5C6659` | Nhãn phụ nhóm bộ lọc, ghi chú chú thích                                                            |
-| `--color-text-muted`     | `#9D9D9D` | Giá gốc gạch ngang, số lượng đánh giá `[293]`, text mờ                                             |
-| `--color-border-subtle`  | `#D6E0D1` | Divider & viền ngoài Bộ lọc (`1px`), đường kẻ phân cách nhẹ                                        |
-| `--color-border-default` | `#D9D9D9` | Đường kẻ trung tính / placeholder nền ảnh                                                          |
-| `--color-border-strong`  | `#552C2D` | Viền input pill (`2px–3px`), viền chip chọn dung tích (`1px`)                                      |
-
-#### Semantic & Feedback Colors
-
-| Token CSS              | Giá trị                                            | Vai trò sử dụng                                          |
-| :--------------------- | :------------------------------------------------- | :------------------------------------------------------- |
-| `--color-sale`         | `#FF383C`                                          | Giá giảm nổi bật (Home Best-seller, Review card)         |
-| `--color-success`      | `#4E7A33`                                          | Icon & tiêu đề `ĐẶT HÀNG THÀNH CÔNG`, checkbox đã chọn   |
-| `--color-warning`      | `#F9CC26`                                          | Nhãn cảnh báo / ưu đãi nổi bật                           |
-| `--color-overlay`      | `rgba(99, 94, 94, 0.65)`                           | Backdrop mờ phía sau Modal / Filter Drawer               |
-| `--gradient-cta-promo` | `linear-gradient(90deg, #4E7A33 0%, #A9CB87 100%)` | Nút banner lớn `ĐẶT HÀNG`, `MUA HÀNG`, `KHÁM PHÁ ƯU ĐÃI` |
-
----
+| Token                     | Mã màu  |
+| ------------------------- | ------- |
+| --color-brand-yellow      | #F9CC26 |
+| --color-bg-page           | #FDFEFD |
+| --color-brand-brown       | #552C2D |
+| --color-text-body         | #635E5E |
+| --color-brand-green       | #4E7A33 |
+| --color-brand-yellow-soft | #FFF8DB |
+| --color-brand-green-light | #A9CB87 |
+| --color-bg-surface        | #FFFFFF |
+| --color-bg-subtle         | #F5F5F5 |
 
 ### 2.2. Typography Tokens
 
@@ -131,99 +104,11 @@ Toàn bộ thiết kế Figma được dựng trên artboard Desktop **`1920px`*
 
 #### Elevation / Shadow Scale
 
-| Token                    | Giá trị CSS                                                                  | Nguồn Figma & Ứng dụng                          |
-| :----------------------- | :--------------------------------------------------------------------------- | :---------------------------------------------- |
-| `--shadow-nav`           | `0 4px 12px rgba(0, 0, 0, 0.08)` _(Figma gốc: `0 4px 4px rgba(0,0,0,0.25)`)_ | Sticky Navbar (`Điều hướng`)                    |
-| `--shadow-card`          | `8px 8px 15px 4px rgba(0, 0, 0, 0.10)`                                       | Review Card trên nền vàng                       |
-| `--shadow-popover`       | `0 12px 32px rgba(31, 46, 26, 0.14)`                                         | `Bộ lọc sản phẩm · Overlay`, Mega-menu dropdown |
-| `--shadow-sticky-bottom` | `0 -4px 12px rgba(0, 0, 0, 0.12)`                                            | Thanh tổng tiền sticky dưới trang Giỏ hàng      |
+Dùng shadow-nav, shadow-card, shadow-popover và shadow-sticky-bottom từ token chung.
 
----
+### 2.4. CSS Custom Properties
 
-### 2.4. CSS Custom Properties (`packages/ui/src/tokens.css`)
-
-> Nguồn chuẩn trong mã nguồn nằm tại `packages/ui/src/tokens.css` (import qua `@taxonomy/ui/tokens.css`), kèm class `.fuwa-scope` cho font, `:focus-visible` và `prefers-reduced-motion`. Không tự copy lại khối `:root` này sang app khác.
-
-```css
-:root {
-  /* Brand Colors */
-  --color-brand-yellow: #f9cc26;
-  --color-brand-yellow-hover: #e5b81a;
-  --color-brand-yellow-soft: #fff8db;
-  --color-brand-green: #4e7a33;
-  --color-brand-green-hover: #3f6528;
-  --color-brand-green-light: #a9cb87;
-  --color-brand-green-tint: #f5faf0;
-  --color-brand-brown: #552c2d;
-
-  /* Neutral & Surfaces */
-  --color-bg-page: #fdfefd;
-  --color-bg-surface: #ffffff;
-  --color-bg-subtle: #f5f5f5;
-  --color-bg-muted: #ededed;
-  --color-text-strong: #1f2e1a;
-  --color-text-body: #635e5e;
-  --color-text-secondary: #5c6659;
-  --color-text-muted: #9d9d9d;
-  --color-border-subtle: #d6e0d1;
-  --color-border-default: #d9d9d9;
-  --color-border-strong: #552c2d;
-
-  /* Semantic */
-  --color-sale: #ff383c;
-  --color-success: #4e7a33;
-  --color-warning: #f9cc26;
-  --color-overlay: rgba(99, 94, 94, 0.65);
-  --gradient-cta-promo: linear-gradient(90deg, #4e7a33 0%, #a9cb87 100%);
-
-  /* Typography */
-  --font-sans:
-    var(--font-fuwa-sans, 'Montserrat'), 'Montserrat', system-ui, -apple-system,
-    sans-serif;
-  --font-nav:
-    var(--font-fuwa-nav, 'Be Vietnam Pro'), 'Be Vietnam Pro', 'Montserrat',
-    sans-serif;
-
-  /* Spacing Scale */
-  --space-1: 4px;
-  --space-2: 8px;
-  --space-3: 12px;
-  --space-4: 16px;
-  --space-6: 24px;
-  --space-8: 32px;
-  --space-12: 48px;
-  --space-16: 64px;
-  --space-20: 80px;
-
-  /* Radii */
-  --radius-xs: 4px;
-  --radius-sm: 10px;
-  --radius-md: 12px;
-  --radius-lg: 20px;
-  --radius-xl: 32px;
-  --radius-pill: 9999px;
-
-  /* Shadows */
-  --shadow-nav: 0 4px 12px rgba(0, 0, 0, 0.08);
-  --shadow-card: 8px 8px 15px 4px rgba(0, 0, 0, 0.1);
-  --shadow-popover: 0 12px 32px rgba(31, 46, 26, 0.14);
-  --shadow-sticky-bottom: 0 -4px 12px rgba(0, 0, 0, 0.12);
-
-  /* Layout */
-  --header-announcement-h: 40px;
-  --header-navbar-h: 76px;
-  --container-max: 1440px;
-  --container-pad: clamp(16px, 4.5vw, 80px);
-
-  /* Motion */
-  --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
-  --duration-fast: 150ms;
-  --duration-base: 260ms;
-  --duration-slow: 450ms;
-}
-```
-
----
+[Định nghĩa và alias hiện hành](../packages/ui/src/tokens.css).
 
 ## 3. Common Components Catalog
 
@@ -234,15 +119,9 @@ Toàn bộ thiết kế Figma được dựng trên artboard Desktop **`1920px`*
 - **Cấu trúc:** Thanh thông báo toàn chiều rộng (`h: 40–44px`, `bg: --color-brand-yellow`), text căn giữa (`Be Vietnam Pro ExtraBold 14–18px`, `#FFFFFF`), hai nút mũi tên `<` `>` ở hai bên để chuyển thông điệp ưu đãi (vd: _"Miễn phí vận chuyển với đơn hàng 1,500,000đ"_).
 - **Props:** `messages: string[]`, `autoPlayMs?: number`.
 
-#### 2. `SiteNavbar` (từ Component Set `Điều hướng` `300:439` — 10 variants)
+#### 2. SiteNavbar
 
-- **Cấu trúc:** Sticky top (`h: 76–88px`, `bg: --color-bg-page`, `shadow: --shadow-nav`), mặc định `layout="left-logo"` khớp Figma `300:439` (hỗ trợ tùy chọn `layout="centered-logo"`):
-  - **Trái:** Logo FUWA3E
-  - **Giữa:** 5 mục điều hướng đúng thứ tự Figma: `Sản phẩm` · `Về FUWA3E` · `Special Offers` · `Bài viết` · `Liên hệ`
-  - **Phải:** Icon tiện ích `Tài khoản` (hỗ trợ `userLabel` + menu Thông tin / Đăng xuất khi đã đăng nhập), `Giỏ hàng` (badge số lượng), và tùy chọn `showSearch`.
-- **Active State:** Mục đang chọn có nền hộp vàng `--color-brand-yellow`, chữ trắng `#FDFEFD` (`Danh mục đang chọn`).
-- **Mega-Menu Dropdown nhiều cột (`columns: NavColumn[]`):** Mở khi hover vào `Sản phẩm` (3 cột × 14 sản phẩm + link chân menu), `Về FUWA3E` (3 cột × 7 trang khớp 100% Figma), `Bài viết` (3 cột chuyên mục) hoặc `Liên hệ` (1 cột × 5 trang hỗ trợ).
-- **Mobile:** Nút Hamburger trái (mở drawer có accordion từng nhóm + lối tắt Tài khoản), Logo, icon Tài khoản + Giỏ hàng phải.
+Bản FRONT-END WEBSITE dùng thanh thông báo cao 44px và thanh menu desktop cao 88px. Bên trái lần lượt có Sản phẩm, Special Offers (nền vàng), Về FUWA3E. Logo ở giữa. Bên phải có Bài viết, Liên hệ, Tìm kiếm, Tài khoản và Giỏ hàng. Dưới 70rem chuyển sang menu thu gọn. Menu tùy chỉnh từ CMS vẫn có thể thay thế cấu hình mặc định.
 
 #### 3. `SubNavBar` (Thanh điều hướng phụ)
 
@@ -251,7 +130,7 @@ Toàn bộ thiết kế Figma được dựng trên artboard Desktop **`1920px`*
   - _Chứng nhận / Giải thưởng:_ Thanh anchor nhảy tới từng chứng nhận/giải thưởng (`bg: #FFF8DB`)
   - _Sản phẩm:_ `Tất cả sản phẩm` | `Vệ sinh nhà cửa` | `Vệ sinh nhà bếp` | `Vệ sinh hàng ngày` (`bg: transparent` + divider dưới)
   - _Bài viết:_ `Tất cả bài viết` | `Cẩm nang` | `Mẹo vặt` | `Tin tức & Sự kiện`
-  - _Liên hệ & Hỗ trợ:_ `Hỏi đáp` | `Hướng dẫn mua hàng` | `Chính sách mua hàng` | `Chính sách giải quyết khiếu nại` | `Liên hệ với chúng tôi` (`bg: #EDEDED`)
+  - _Liên hệ & Hỗ trợ:_ `Hỏi đáp` | `Hướng dẫn mua hàng` | `Chính sách mua hàng` | `Chính sách giải quyết khiếu nại` | `Liên hệ với chúng tôi` (`bg: var(--color-bg-muted)`)
 - **States:** `default` (`#635E5E` Bold), `active` (`#4E7A33` Bold + underline tùy chọn), `hover` (`#4E7A33`). Horizontal scroll trên mobile.
 
 #### 4. `SiteFooter` (từ Component `13 • Footer`)
@@ -277,8 +156,8 @@ Toàn bộ thiết kế Figma được dựng trên artboard Desktop **`1920px`*
 | `primary`       | `[CTA] MUA NGAY`                      | `bg: #F9CC26`, `text: #FDFEFD`, ExtraBold uppercase                 | `bg: #FDFEFD`, `text: #4E7A33` (có thể kèm border `#4E7A33` trên nền trắng) | `--radius-pill`                                 |
 | `outline-light` | `[CTA] TÌM HIỂU ECO_ENZYME`           | `bg: transparent`, `border: 2–3px #F9CC26`, `text: #FDFEFD`         | `bg: #F9CC26`, `text: #FDFEFD`                                              | `--radius-pill`                                 |
 | `outline-green` | `[CTA] NÚT XANH`                      | `bg: transparent/#FDFEFD`, `border: 2–3px #4E7A33`, `text: #4E7A33` | `bg: #4E7A33`, `text: #FDFEFD`                                              | `--radius-pill`                                 |
-| `solid-green`   | Submit Form / Filter `Áp dụng bộ lọc` | `bg: #4E7A33`, `text: #FDFEFD`                                      | `bg: #3F6528`, `text: #FDFEFD`                                              | `--radius-pill` (Form) / `--radius-md` (Filter) |
-| `soft-yellow`   | PDP `Thêm vào giỏ hàng`               | `bg: #FFF8DB`, `text: #1F2E1A`                                      | `bg: #F9CC26`, `text: #1F2E1A`                                              | `--radius-sm`                                   |
+| `solid-green`   | Submit Form / Filter `Áp dụng bộ lọc` | `bg: #4E7A33`, `text: #FDFEFD`                                      | `bg: var(--color-brand-green-hover)`, `text: #FDFEFD`                       | `--radius-pill` (Form) / `--radius-md` (Filter) |
+| `soft-yellow`   | PDP `Thêm vào giỏ hàng`               | `bg: #FFF8DB`, `text: var(--color-text-strong)`                     | `bg: #F9CC26`, `text: var(--color-text-strong)`                             | `--radius-sm`                                   |
 | `subtle-dark`   | Card `Xem thông tin`                  | `bg: #635E5E`, `text: #FFFFFF`                                      | `bg: #4E7A33`, `text: #FFFFFF`                                              | `--radius-sm`                                   |
 | `gradient-lg`   | Banner CTA `ĐẶT HÀNG` / `MUA HÀNG`    | `bg: --gradient-cta-promo`, `text: #FFFFFF`, ExtraBold              | `filter: brightness(1.06)` + lift `-2px`                                    | `--radius-pill`                                 |
 
@@ -301,10 +180,10 @@ Toàn bộ thiết kế Figma được dựng trên artboard Desktop **`1920px`*
 
 #### 9. E-commerce Controls (`QuantityStepper`, `VariantChip`, `PriceDisplay`, `RatingStars`)
 
-- **`QuantityStepper`:** Hộp `h: 44–48px`, `w: 116–136px`, `radius: --radius-sm`, nền `--color-brand-yellow` (PDP) hoặc viền nhẹ `#D6E0D1` (Cart), gồm nút `-` | số lượng SemiBold | `+`.
+- **`QuantityStepper`:** Hộp `h: 44–48px`, `w: 116–136px`, `radius: --radius-sm`, nền `--color-brand-yellow` (PDP) hoặc viền nhẹ `var(--color-border-subtle)` (Cart), gồm nút `-` | số lượng SemiBold | `+`.
 - **`VariantChip`:** Chọn `Dung tích` (`100ml`, `500ml`, `2L`, `3,5L`, `2KG`) hoặc `Mùi hương` (`Tinh dầu cam`, `Bạc hà`). `min-w: 56px`, `h: 36px`, `px: 12px`, `radius: --radius-sm`, `border: 1px solid #552C2D`, text `14–15px #552C2D`. **Selected:** `bg: #4E7A33`, `border-color: #4E7A33`, `text: #FFFFFF`.
 - **`PriceDisplay`:**
-  - _Sale mode:_ Giá hiện tại đậm (`#FF383C` trên Home/Card hoặc `#F9CC26` trên PDP/Cart) + giá gốc gạch ngang (`#9D9D9D`, nhỏ hơn `~15%`).
+  - _Sale mode:_ Giá hiện tại đậm (`var(--color-sale)` trên Home/Card hoặc `#F9CC26` trên PDP/Cart) + giá gốc gạch ngang (`var(--color-text-muted)`, nhỏ hơn `~15%`).
   - _Range mode (PDP):_ `19.000đ - 440.000đ` (`Montserrat ExtraBold`, `--color-brand-yellow`).
 - **`RatingStars`:** 5 sao màu `--color-brand-yellow` kèm số lượng đánh giá `[293]` màu `--color-text-muted` và text `Đã bán 15k+` màu `--color-brand-brown`.
 
@@ -318,7 +197,7 @@ Toàn bộ thiết kế Figma được dựng trên artboard Desktop **`1920px`*
   - Khung ảnh vuông (`bg: #F5F5F5`, `radius: --radius-lg`), ảnh sản phẩm `object-contain` căn giữa.
   - Hàng meta: `Đã bán 15k+` (trái) · `[362] ★★★★★` (phải).
   - Tên sản phẩm uppercase (`h3`, `--color-brand-brown`).
-  - `PriceDisplay` (giá gốc gạch ngang + giá sale đỏ).
+  - `PriceDisplay` (giá gốc gạch ngang + giá sale dùng token sale).
 - **`variant="horizontal"`** _(Trang `Tất cả sản phẩm` & Kết quả lọc — grid 2 cột, Figma `848×345px`)_:
   - Container nền `--color-bg-subtle` (`#F5F5F5`), `radius: --radius-sm`.
   - **Trái (~38%):** Ảnh sản phẩm.
@@ -376,21 +255,21 @@ Toàn bộ thiết kế Figma được dựng trên artboard Desktop **`1920px`*
 
 #### 17. `ProductFilterOverlay` (từ `Bộ lọc sản phẩm · Overlay` — `490×666px`)
 
-- **Container:** `width: min(490px, 100vw - 32px)`, `bg: #FFFFFF`, `border: 1px solid #D6E0D1`, `radius: --radius-lg`, `padding: 24px`, `shadow: --shadow-popover`, flex column `gap: 12px`.
-- **01 Header:** Tiêu đề `Bộ lọc sản phẩm` (`22–25px Bold #1F2E1A`) + Nút đóng `44×44px` (`bg: #F5FAF0`, `radius: 10px`, icon `×` `#1F2E1A`).
-- **Divider:** `1px solid #D6E0D1`.
+- **Container:** `width: min(490px, 100vw - 32px)`, `bg: #FFFFFF`, `border: 1px solid var(--color-border-subtle)`, `radius: --radius-lg`, `padding: 24px`, `shadow: --shadow-popover`, flex column `gap: 12px`.
+- **01 Header:** Tiêu đề `Bộ lọc sản phẩm` (`22–25px Bold var(--color-text-strong)`) + Nút đóng `44×44px` (`bg: var(--color-brand-green-tint)`, `radius: 10px`, icon `×` `var(--color-text-strong)`).
+- **Divider:** `1px solid var(--color-border-subtle)`.
 - **02 Filter Groups:**
-  - **Nhóm `Công dụng`** (`18px Bold #4E7A33`) chia 3 nhóm con (`13px Bold #5C6659`):
+  - **Nhóm `Công dụng`** (`18px Bold #4E7A33`) chia 3 nhóm con (`13px Bold var(--color-text-secondary)`):
     - _Vệ sinh nhà cửa:_ `Lau sàn & bề mặt` (`FNC-01`), `Vệ sinh nhà tắm` (`FNC-02`)
     - _Vệ sinh nhà bếp:_ `Rửa chén thủ công` (`FNC-03`), `Dùng cho máy rửa chén` (`FNC-04`), `Rửa thực phẩm` (`FNC-05`)
     - _Vệ sinh hàng ngày:_ `Giặt giũ` (`FNC-06`), `Vệ sinh cá nhân` (`FNC-07`)
-  - **Divider** `1px solid #D6E0D1`.
+  - **Divider** `1px solid var(--color-border-subtle)`.
   - **Nhóm `Khoảng giá`** (`18px Bold #4E7A33`):
     - `Dưới 50.000đ` (`PRC-01`)
     - `50.000đ – dưới 100.000đ` (`PRC-02`)
     - `100.000đ – dưới 150.000đ` (`PRC-03`)
     - `Từ 150.000đ trở lên` (`PRC-04`)
-  - **Ghi chú:** _"Tính theo giá thấp nhất của biến thể đang bán"_ (`12px Medium #5C6659`).
+  - **Ghi chú:** _"Tính theo giá thấp nhất của biến thể đang bán"_ (`12px Medium var(--color-text-secondary)`).
 - **03 Footer Actions (`h: 48px`, `gap: 12px`):**
   - `Xóa tất cả`: `flex: 1`, `bg: #FFFFFF`, `border: 1px solid #4E7A33`, `text: #4E7A33`, `radius: 12px`.
   - `Áp dụng bộ lọc`: `flex: 1.7`, `bg: #4E7A33`, `text: #FFFFFF`, `radius: 12px`.
@@ -443,16 +322,16 @@ Toàn bộ 160+ frames trong 3 Page Figma thực chất được cấu thành t�
 
 ### Nhóm B — Cửa hàng, Khuyến mãi & Mua hàng (Figma Page 2: `86:245` & Page 1)
 
-| #   | Route đề xuất                              | Frame tham chiếu                                                                                                 | Thành phần chính                                                                                                                                                                                                                   |
-| :-- | :----------------------------------------- | :--------------------------------------------------------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 9   | `/special-offers`                          | `SPECIAL OFFERS` (`675:333`)                                                                                     | `SiteNavbar` → `Banner khuyến mãi` slider → `03_Ưu đãi nổi bật` (`CountdownTimer` + 2 `ComboDealCard`) → `04_Chương trình khuyến mãi` (3 `PromoCouponBanner` + `MUA NGAY`) → `SiteFooter`                                          |
-| 10  | `/san-pham` _(Landing)_                    | `SẢN PHẨM` (`103:1772`)                                                                                          | `SiteNavbar` → Banner Hero → `Ưu đãi nổi bật` → `Nhu cầu của bạn` (3 `NeedPosterCard`) → `Sản phẩm bán chạy` → `Eco-enzymes` → `SiteFooter`                                                                                        |
-| 11  | `/san-pham/tat-ca` & `/san-pham/:category` | `TẤT CẢ SẢN PHẨM` (`112:1851`) + 11 trạng thái lọc (`983:*`) + 3 trang danh mục                                  | `SiteNavbar` → `SubNavBar` (4 tab danh mục) → Thanh toolbar (`14 sản phẩm` + nút mở `ProductFilterOverlay`) → Grid 2 cột `ProductCard` (horizontal) → `SiteFooter`                                                                 |
-| 12  | `/san-pham/:slug` _(PDP)_                  | 14 frames chi tiết SP (vd: `611:1485`, `674:1053`)                                                               | `SiteNavbar` → `SubNavBar` → Split 3 vùng: Gallery ảnh trái                                                                                                                                                                        | Thông tin SP giữa (Tag, Tên, Rating, Mô tả ngắn, `VariantChip` Dung tích & Mùi hương, `PriceDisplay`, `Thêm vào giỏ hàng` + `QuantityStepper`)                                                  | 4 `UspBadgeCard` phải → `ProductInfoTabBar` (5 tab) + Nội dung chi tiết/Đánh giá → `Bạn có thể thích` (3 `ProductCard` dọc) → `SiteFooter` |
-| 13  | `/gio-hang`                                | `GIỎ HÀNG` (`807:1663`)                                                                                          | `SiteNavbar` → `SectionHeading` (`GIỎ HÀNG`) → Danh sách `CartItemRow` có checkbox → Thanh sticky bottom (`TỔNG CỘNG`, `Tiết kiệm`, nút `MUA HÀNG` gradient) → `SiteFooter`                                                        |
-| 14  | `/dat-hang`                                | `ĐẶT HÀNG` (`807:1236`) & `ĐẶT HÀNG THÀNH CÔNG` (`807:1469`)                                                     | `SiteNavbar` → Layout 2 cột: Trái Form `THÔNG TIN ĐẶT HÀNG` (`PillInput`, `PillTextarea`, nút `Sử dụng mã giảm giá`)                                                                                                               | Phải Tóm tắt đơn hàng (`CartItemRow` compact + `Tổng tiền hàng / Tổng giảm giá / TỔNG THANH TOÁN`) → Nút `ĐẶT HÀNG` gradient full-width → `OrderSuccessModal` khi đặt thành công → `SiteFooter` |
-| 15  | `/tai-khoan`                               | `TÀI KHOẢN` (`807:1045`)                                                                                         | `SiteNavbar` → Layout 2 cột song song: Form `ĐĂNG NHẬP` (Username/Email, Password, Checkbox ghi nhớ, Quên mật khẩu, Submit xanh)                                                                                                   | Form `ĐĂNG KÝ` (Username, SĐT, Email, Password, Nhập lại, Captcha, Mã xác thực email, Submit xanh) → `SiteFooter`                                                                               |
-| 16  | `/lien-he` & `/chinh-sach/:slug`           | `LIÊN HỆ` (`366:839`) + 4 trang Hỏi đáp / Hướng dẫn / Chính sách (`366:953`, `366:1068`, `367:1176`, `371:1284`) | `SiteNavbar` + `SubNavBar` (`#EDEDED`) → Layout 2 cột (Trang Liên hệ: Form trái + Thông tin công ty phải) hoặc 1 cột prose dài (Hỏi đáp / Hướng dẫn / Chính sách) → Banner CTA `KHÁM PHÁ ƯU ĐÃI DÀNH RIÊNG CHO BẠN` → `SiteFooter` |
+| #   | Route đề xuất                              | Frame tham chiếu                                                                                                 | Thành phần chính                                                                                                                                                                                                                                 |
+| :-- | :----------------------------------------- | :--------------------------------------------------------------------------------------------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 9   | `/special-offers`                          | `SPECIAL OFFERS` (`675:333`)                                                                                     | `SiteNavbar` → `Banner khuyến mãi` slider → `03_Ưu đãi nổi bật` (`CountdownTimer` + 2 `ComboDealCard`) → `04_Chương trình khuyến mãi` (3 `PromoCouponBanner` + `MUA NGAY`) → `SiteFooter`                                                        |
+| 10  | `/san-pham` _(Landing)_                    | `SẢN PHẨM` (`103:1772`)                                                                                          | `SiteNavbar` → Banner Hero → `Ưu đãi nổi bật` → `Nhu cầu của bạn` (3 `NeedPosterCard`) → `Sản phẩm bán chạy` → `Eco-enzymes` → `SiteFooter`                                                                                                      |
+| 11  | `/san-pham/tat-ca` & `/san-pham/:category` | `TẤT CẢ SẢN PHẨM` (`112:1851`) + 11 trạng thái lọc (`983:*`) + 3 trang danh mục                                  | `SiteNavbar` → `SubNavBar` (4 tab danh mục) → Thanh toolbar (`14 sản phẩm` + nút mở `ProductFilterOverlay`) → Grid 2 cột `ProductCard` (horizontal) → `SiteFooter`                                                                               |
+| 12  | `/san-pham/:slug` _(PDP)_                  | 14 frames chi tiết SP (vd: `611:1485`, `674:1053`)                                                               | `SiteNavbar` → `SubNavBar` → Split 3 vùng: Gallery ảnh trái                                                                                                                                                                                      | Thông tin SP giữa (Tag, Tên, Rating, Mô tả ngắn, `VariantChip` Dung tích & Mùi hương, `PriceDisplay`, `Thêm vào giỏ hàng` + `QuantityStepper`)                                                  | 4 `UspBadgeCard` phải → `ProductInfoTabBar` (5 tab) + Nội dung chi tiết/Đánh giá → `Bạn có thể thích` (3 `ProductCard` dọc) → `SiteFooter` |
+| 13  | `/gio-hang`                                | `GIỎ HÀNG` (`807:1663`)                                                                                          | `SiteNavbar` → `SectionHeading` (`GIỎ HÀNG`) → Danh sách `CartItemRow` có checkbox → Thanh sticky bottom (`TỔNG CỘNG`, `Tiết kiệm`, nút `MUA HÀNG` gradient) → `SiteFooter`                                                                      |
+| 14  | `/dat-hang`                                | `ĐẶT HÀNG` (`807:1236`) & `ĐẶT HÀNG THÀNH CÔNG` (`807:1469`)                                                     | `SiteNavbar` → Layout 2 cột: Trái Form `THÔNG TIN ĐẶT HÀNG` (`PillInput`, `PillTextarea`, nút `Sử dụng mã giảm giá`)                                                                                                                             | Phải Tóm tắt đơn hàng (`CartItemRow` compact + `Tổng tiền hàng / Tổng giảm giá / TỔNG THANH TOÁN`) → Nút `ĐẶT HÀNG` gradient full-width → `OrderSuccessModal` khi đặt thành công → `SiteFooter` |
+| 15  | `/tai-khoan`                               | `TÀI KHOẢN` (`807:1045`)                                                                                         | `SiteNavbar` → Layout 2 cột song song: Form `ĐĂNG NHẬP` (Username/Email, Password, Checkbox ghi nhớ, Quên mật khẩu, Submit xanh)                                                                                                                 | Form `ĐĂNG KÝ` (Username, SĐT, Email, Password, Nhập lại, Captcha, Mã xác thực email, Submit xanh) → `SiteFooter`                                                                               |
+| 16  | `/lien-he` & `/chinh-sach/:slug`           | `LIÊN HỆ` (`366:839`) + 4 trang Hỏi đáp / Hướng dẫn / Chính sách (`366:953`, `366:1068`, `367:1176`, `371:1284`) | `SiteNavbar` + `SubNavBar` (`var(--color-bg-muted)`) → Layout 2 cột (Trang Liên hệ: Form trái + Thông tin công ty phải) hoặc 1 cột prose dài (Hỏi đáp / Hướng dẫn / Chính sách) → Banner CTA `KHÁM PHÁ ƯU ĐÃI DÀNH RIÊNG CHO BẠN` → `SiteFooter` |
 
 ### Nhóm C — Hệ thống Bài viết / Blog (Figma Page 3: `421:135991`)
 
@@ -492,13 +371,13 @@ Trong quá trình quét toàn bộ 3 Page Figma, phát hiện một số điểm
    - Nâu đậm: `#552C2D` (1910 lần) và `#502F30` (47 lần) → **Dùng thống nhất `--color-brand-brown` (`#552C2D`)**.
    - Vàng nhạt: `#FFF8DB` (75 lần) và `#FFF9DB` (129 lần) → **Dùng thống nhất `--color-brand-yellow-soft` (`#FFF8DB`)**.
    - Vàng đậm: `#F9CC26` (591 lần), `#FFCF33` (88 lần), `#F3C333` (5 lần) → **Dùng thống nhất `--color-brand-yellow` (`#F9CC26`)** cho cả Footer trên mọi trang.
-   - Đen thuần `#000000` (1487 lần, chủ yếu ở PDP & Blog) → **Chuyển sang `--color-text-strong` (`#1F2E1A`)** hoặc `--color-brand-brown` (`#552C2D`) để giữ cảm giác tự nhiên, dễ đọc hơn.
+   - Đen thuần `#000000` (1487 lần, chủ yếu ở PDP & Blog) → **Chuyển sang `--color-text-strong` (`var(--color-text-strong)`)** hoặc `--color-brand-brown` (`#552C2D`) để giữ cảm giác tự nhiên, dễ đọc hơn.
 2. **Thống nhất `SiteFooter`:** Trang Home dùng Footer nền `#F9CC26` (900px), trang Sản phẩm/Liên hệ dùng `#FFCF33` (900px), trang Bài viết dùng `#FFCF33` (820px, bố cục cột khác một chút) → **Dùng 1 component `SiteFooter` duy nhất** theo bản chuẩn của `13 • Footer`.
 3. **Lỗi copy/paste nội dung trong Figma cần sửa khi code:**
-   - **Review Card #1 trên Home (`292:2068`):** Giá đang bị đảo ngược (`118.000đ` màu đỏ, `98.000đ` gạch ngang) → sửa lại đúng là **`98.000đ`** (giá sale đỏ) / ~~`118.000đ`~~ (giá gốc gạch ngang).
+   - **Review Card #1 trên Home (`292:2068`):** Giá đang bị đảo ngược (`118.000đ` màu đỏ, `98.000đ` gạch ngang) → sửa lại đúng là **`98.000đ`** (giá sale dùng token sale) / ~~`118.000đ`~~ (giá gốc gạch ngang).
    - **Form `ĐĂNG KÝ` (`807:1214`):** Nút submit bị ghi nhầm là `LIÊN HỆ` → sửa thành **`ĐĂNG KÝ`**.
    - **Danh mục `Vệ sinh hàng ngày`:** Có nơi viết `hàng ngày`, có nơi `hằng ngày` → thống nhất dùng **`Vệ sinh hàng ngày`**.
-   - **Product Card ngang (`93:950`):** Tag danh mục đang bị chồng nhiều fill (`#F9CC26`, `#9D9D9D`, `#FFFFFF`) trong Figma → chuẩn hóa thành 1 fill nền `--color-brand-yellow` (hoặc `--color-brand-green-tint` chữ xanh `#4E7A33` để đảm bảo độ tương phản WCAG AA).
+   - **Product Card ngang (`93:950`):** Tag danh mục đang bị chồng nhiều fill (`#F9CC26`, `var(--color-text-muted)`, `#FFFFFF`) trong Figma → chuẩn hóa thành 1 fill nền `--color-brand-yellow` (hoặc `--color-brand-green-tint` chữ xanh `#4E7A33` để đảm bảo độ tương phản WCAG AA).
 4. **Chuẩn hóa độ tương phản (Accessibility):**
    - Chữ trắng `#FFFFFF` trên nền vàng `#F9CC26` (Announcement Bar, nút `MUA NGAY`, Footer) có contrast hơi thấp ở cỡ chữ nhỏ → trên web nên giữ font-weight `Bold/ExtraBold` và cân nhắc dùng text `--color-brand-brown` (`#552C2D`) cho các dòng link/pháp lý nhỏ ở Footer nếu cần đạt chuẩn WCAG AA.
 5. **Tách Figma Variables thiếu:** File Figma hiện chỉ có 1 collection `Color pallete` (8 màu) và chưa tạo Paint/Text/Effect Styles. Tài liệu `design.md` này đã bổ sung đầy đủ hệ thống Typography, Spacing, Radius, Shadow và Component Specs để có thể triển khai ngay vào CSS/Tailwind.

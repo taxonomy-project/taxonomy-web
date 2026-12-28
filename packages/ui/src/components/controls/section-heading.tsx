@@ -3,6 +3,7 @@ import { cn } from '../../utils';
 export interface SectionHeadingProps {
   title: string;
   subtitle?: string;
+  as?: 'h1' | 'h2';
   variant?: 'centered' | 'accent-bar';
   tone?: 'brown' | 'white' | 'green';
   className?: string;
@@ -17,10 +18,12 @@ const TITLE_TONE: Record<NonNullable<SectionHeadingProps['tone']>, string> = {
 export function SectionHeading({
   title,
   subtitle,
+  as = 'h2',
   variant = 'centered',
   tone = 'brown',
   className,
 }: SectionHeadingProps) {
+  const Heading = as;
   if (variant === 'accent-bar') {
     return (
       <div className={cn('flex items-stretch gap-3.5', className)}>
@@ -29,14 +32,14 @@ export function SectionHeading({
           className="w-1.5 shrink-0 rounded-full bg-[var(--color-brand-brown)]"
         />
         <div>
-          <h2
+          <Heading
             className={cn(
               'text-2xl font-bold tracking-tight uppercase sm:text-3xl lg:text-4xl',
               TITLE_TONE[tone],
             )}
           >
             {title}
-          </h2>
+          </Heading>
           {subtitle && (
             <p className="mt-1.5 text-sm text-[var(--color-text-body)] sm:text-base">
               {subtitle}
@@ -49,14 +52,14 @@ export function SectionHeading({
 
   return (
     <div className={cn('mx-auto max-w-3xl text-center', className)}>
-      <h2
+      <Heading
         className={cn(
           'text-2xl font-bold tracking-tight sm:text-3xl lg:text-4xl',
           TITLE_TONE[tone],
         )}
       >
         {title}
-      </h2>
+      </Heading>
       {subtitle && (
         <p
           className={cn(

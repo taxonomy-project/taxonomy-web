@@ -36,7 +36,9 @@ export default async function ProductPage({
       <article className="grid gap-8 md:grid-cols-2">
         <div>
           {product.is_sample && (
-            <p className="mb-3 text-sm text-emerald-800">Dữ liệu minh họa</p>
+            <p className="mb-3 text-sm text-[var(--color-brand-green)]">
+              Dữ liệu minh họa
+            </p>
           )}
           <h1 className="text-4xl font-semibold tracking-tight">
             {product.name}

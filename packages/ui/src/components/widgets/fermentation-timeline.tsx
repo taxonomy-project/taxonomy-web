@@ -140,9 +140,9 @@ export function FermentationTimeline({
           </div>
         </div>
         <div className="space-y-2">
-          <h3 className="text-lg font-bold text-[var(--color-brand-brown)] sm:text-xl">
+          <h2 className="text-lg font-bold text-[var(--color-brand-brown)] sm:text-xl">
             {current.title}
-          </h3>
+          </h2>
           <p className="text-sm leading-relaxed text-[var(--color-text-body)] sm:text-base">
             {current.description}
           </p>

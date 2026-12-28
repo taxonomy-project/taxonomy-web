@@ -1,9 +1,13 @@
+import type { Metadata } from 'next';
 import Image from 'next/image';
 import { connection } from 'next/server';
 import { Button } from '@/components/ui/button';
 import { signOut } from '@/features/auth/actions';
 import { LoginForm } from '@/features/auth/login-form';
 import { supabaseSettings } from '@/lib/environment';
+
+export const metadata: Metadata = { title: 'Đăng nhập quản trị' };
+
 export default async function LoginPage({
   searchParams,
 }: {
@@ -27,10 +31,10 @@ export default async function LoginPage({
         </div>
         <section className="mx-auto w-full max-w-lg space-y-6">
           <Image
-            className="mx-auto"
+            className="mx-auto mix-blend-multiply"
             src="/logo.png"
-            width={154}
-            height={46}
+            width={184}
+            height={55}
             alt="FUWA3E"
             priority
           />

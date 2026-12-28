@@ -3,6 +3,7 @@ import { useState, useTransition } from 'react';
 import Link from 'next/link';
 import { Download, Search } from 'lucide-react';
 import { orderStatus, orderStatusLabels } from '@taxonomy/shared';
+import { AdminSelect, AdminTable } from '@/components/ui/admin-table';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { exportOrders, searchOrders } from './actions';
@@ -88,26 +89,22 @@ export function OrderBrowser({
             placeholder="Mã đơn, sản phẩm, tên, SĐT, email"
           />
         </label>
-        <label className="grid gap-1">
+        <label className="grid gap-1 font-semibold text-foreground">
           Trạng thái
-          <select
-            name="status"
-            defaultValue={filters.status ?? ''}
-            className="h-9 rounded-md border border-input px-3"
-          >
+          <AdminSelect name="status" defaultValue={filters.status ?? ''}>
             <option value="">Tất cả</option>
             {orderStatus.options.map((s) => (
               <option key={s} value={s}>
                 {orderStatusLabels[s]}
               </option>
             ))}
-          </select>
+          </AdminSelect>
         </label>
-        <label className="grid min-w-0 gap-1">
+        <label className="grid min-w-0 gap-1 font-semibold text-foreground">
           Từ ngày
           <Input type="date" name="from" />
         </label>
-        <label className="grid min-w-0 gap-1">
+        <label className="grid min-w-0 gap-1 font-semibold text-foreground">
           Đến ngày
           <Input type="date" name="to" />
         </label>
@@ -117,7 +114,7 @@ export function OrderBrowser({
         </Button>
         <Button
           type="button"
-          variant="outline"
+          variant="soft"
           disabled={pending}
           onClick={(e) => {
             const form = e.currentTarget.form;
@@ -132,7 +129,7 @@ export function OrderBrowser({
         </Button>
       </form>
       {message && <p role="alert">{message}</p>}
-      <div className="space-y-3" aria-busy={pending}>
+      <div className="space-y-4" aria-busy={pending}>
         <p role="status" className="text-sm">
           {pending
             ? 'Đang xử lý…'
@@ -141,56 +138,38 @@ export function OrderBrowser({
               : 'Không tìm thấy đơn.'}
         </p>
         {result.rows.length > 0 && (
-          <div
-            className="overflow-auto"
-            role="region"
-            aria-label="Đơn hàng và đăng ký"
-            tabIndex={0}
-          >
-            <table className="admin-table">
-              <thead>
-                <tr>
-                  {columns.map((col) => (
-                    <th key={col} scope="col">
-                      {col}
-                    </th>
+          <AdminTable label="Đơn hàng và đăng ký" headers={columns}>
+            {result.rows.map((o) => (
+              <tr key={o.id}>
+                <th scope="row">
+                  <Link
+                    prefetch={false}
+                    href={'/orders/' + o.id}
+                    title={o.id}
+                    className="whitespace-nowrap"
+                  >
+                    {orderCode(o.id, o.checkout)}
+                  </Link>
+                </th>
+                {cells(o)
+                  .slice(1)
+                  .map((c, i) => (
+                    <td
+                      key={columns[i + 1]}
+                      className="min-w-24 max-w-52 wrap-break-word whitespace-pre-line"
+                    >
+                      {c || '—'}
+                    </td>
                   ))}
-                </tr>
-              </thead>
-              <tbody>
-                {result.rows.map((o) => (
-                  <tr key={o.id}>
-                    <th scope="row">
-                      <Link
-                        prefetch={false}
-                        href={'/orders/' + o.id}
-                        title={o.id}
-                        className="font-semibold whitespace-nowrap text-primary underline underline-offset-4"
-                      >
-                        {orderCode(o.id, o.checkout)}
-                      </Link>
-                    </th>
-                    {cells(o)
-                      .slice(1)
-                      .map((c, i) => (
-                        <td
-                          key={columns[i + 1]}
-                          className="min-w-24 max-w-52 wrap-break-word whitespace-pre-line"
-                        >
-                          {c || '—'}
-                        </td>
-                      ))}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+              </tr>
+            ))}
+          </AdminTable>
         )}
         {pages > 1 && (
           <div className="flex items-center justify-end gap-3 text-sm">
             <Button
               size="sm"
-              variant="outline"
+              variant="soft"
               disabled={pending || result.page <= 1}
               onClick={() => run({ ...active, page: result.page - 1 })}
             >
@@ -199,7 +178,7 @@ export function OrderBrowser({
             Trang {result.page}/{pages}
             <Button
               size="sm"
-              variant="outline"
+              variant="soft"
               disabled={pending || result.page >= pages}
               onClick={() => run({ ...active, page: result.page + 1 })}
             >
@@ -209,29 +188,31 @@ export function OrderBrowser({
         )}
       </div>
       <section className="admin-panel space-y-4">
-        <h2 className="text-lg font-semibold">Tiến độ xử lý</h2>
+        <h2 className="text-xl font-bold">Tiến độ liên hệ</h2>
         <p className="text-sm">
           Tất cả trạng thái theo từ khóa và thời gian đã lọc
         </p>
         {orderStatus.options.map((s) => (
           <div
-            className="grid grid-cols-[7rem_1fr_auto] items-center gap-3 text-sm"
+            className="grid grid-cols-[8.5rem_1fr_auto] items-center gap-4 text-sm"
             key={s}
           >
             <span>{orderStatusLabels[s]}</span>
-            <div className="h-3 overflow-hidden rounded-full bg-black/5">
+            <div className="h-3.5 overflow-hidden bg-white">
               <div
                 className={
                   s === 'contacted'
-                    ? 'h-full rounded-full bg-amber-400'
-                    : 'h-full rounded-full bg-primary'
+                    ? 'h-full bg-[var(--color-brand-yellow)]'
+                    : 'h-full bg-primary'
                 }
                 style={{
                   width: (100 * result.totals[s]) / Math.max(total, 1) + '%',
                 }}
               />
             </div>
-            <strong>{result.totals[s]}</strong>
+            <strong className="font-bold tabular-nums text-foreground">
+              {result.totals[s]}
+            </strong>
           </div>
         ))}
       </section>

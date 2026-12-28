@@ -34,6 +34,7 @@ export {
 // 6-9. Buttons, Headings, Forms & E-commerce Controls
 export {
   FuwaButton,
+  fuwaButtonClasses,
   type FuwaButtonProps,
   type FuwaButtonVariant,
   type FuwaButtonSize,

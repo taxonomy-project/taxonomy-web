@@ -35,8 +35,10 @@ export const ROUTES = {
   ABOUT_HISTORY: '/ve-fuwa3e/lich-su',
   ABOUT_CERTIFICATIONS: '/ve-fuwa3e/chung-nhan',
   ABOUT_AWARDS: '/ve-fuwa3e/giai-thuong',
+  ABOUT_RESPONSIBILITY: '/ve-fuwa3e/trach-nhiem',
   ECO_ENZYME_ORIGIN: '/eco-enzyme/khoi-nguon',
   ECO_ENZYME_PROCESS: '/eco-enzyme/quy-trinh',
+  ECO_ENZYME_BIODEGRADATION: '/eco-enzyme/phan-huy',
 
   // Commerce & Conversion (Luồng 1)
   PRODUCTS: '/san-pham',
@@ -60,6 +62,12 @@ export const ROUTES = {
   CONTACT: '/lien-he',
   POLICY: (slug: PolicyRouteSlug) => `/chinh-sach/${slug}` as const,
 } as const;
+
+export function isUuid(value: string): boolean {
+  return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(
+    value,
+  );
+}
 
 export function isProductCategorySlug(
   value: string,

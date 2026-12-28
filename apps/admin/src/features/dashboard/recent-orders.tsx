@@ -1,51 +1,20 @@
 import Link from 'next/link';
-import {
-  orderCode,
-  checkoutFields,
-  readCheckout,
-  currency,
-  orderQuantity,
-} from '@/features/orders/list';
-import {
-  ArrowRight,
-  ArrowUpRight,
-  CircleCheck,
-  Clock,
-  Inbox,
-  PhoneCall,
-} from 'lucide-react';
-import {
-  orderStatus,
-  orderStatusLabels,
-  permissions,
-  reportingTimeZone,
-} from '@taxonomy/shared';
+import { ClipboardList } from 'lucide-react';
+import { orderStatus, permissions } from '@taxonomy/shared';
+import { AdminTable } from '@/components/ui/admin-table';
 import { Button } from '@/components/ui/button';
 import { requirePermission } from '@/features/auth/authorization';
+import { cmsAccess } from '@/features/content/repository';
 import { adminScope } from '@/lib/environment';
 
-const icons = { pending: Clock, contacted: PhoneCall, completed: CircleCheck };
-const displayTime = new Intl.DateTimeFormat('vi-VN', {
-  dateStyle: 'short',
-  timeStyle: 'short',
-  timeZone: reportingTimeZone,
-});
+function countText(value: number | null) {
+  return value === null ? '—' : value.toLocaleString('vi-VN');
+}
 
 export async function RecentOrders() {
   const { client } = await requirePermission(permissions.readOrders);
   const scope = adminScope();
-  const fields =
-    'id, created_at, customer_name, product_name, variant_name, quantity, status';
-  const latest = (legacy = false) =>
-    (legacy
-      ? client.from('orders').select(fields)
-      : client.from('orders').select(`${fields},${checkoutFields}`)
-    )
-      .eq('data_scope', scope)
-      .order('created_at', { ascending: false })
-      .order('id')
-      .limit(5);
-  const [totals, result] = await Promise.all([
+  const [totals, productCounts, cmsCounts] = await Promise.all([
     Promise.all(
       orderStatus.options.map(async (status) => {
         const { count, error } = await client
@@ -58,112 +27,109 @@ export async function RecentOrders() {
         return { status, count };
       }),
     ),
-    latest(),
+    Promise.all([
+      client
+        .from('products')
+        .select('id', { count: 'exact', head: true })
+        .eq('published', true),
+      client
+        .from('products')
+        .select('id', { count: 'exact', head: true })
+        .eq('published', false),
+    ]).catch(() => [
+      { count: null, error: true },
+      { count: null, error: true },
+    ]),
+    cmsAccess()
+      .then(async (cms) => {
+        if (!cms) return null;
+        const [pub, draft] = await Promise.all([
+          cms
+            .entries()
+            .select('id', { count: 'exact', head: true })
+            .eq('data_scope', scope)
+            .eq('kind', 'article')
+            .eq('published', true),
+          cms
+            .entries()
+            .select('id', { count: 'exact', head: true })
+            .eq('data_scope', scope)
+            .eq('kind', 'article')
+            .eq('published', false),
+        ]);
+        if (pub.error || draft.error) return null;
+        return {
+          published: pub.count ?? 0,
+          draft: draft.count ?? 0,
+        };
+      })
+      .catch(() => null),
   ]);
-  const recent = result.error?.code === '42703' ? await latest(true) : result;
-  if (recent.error) throw new Error('Không thể tải đăng ký gần đây.');
+  const totalOrders = totals.reduce((sum, item) => sum + item.count, 0);
+  const publishedProducts =
+    !productCounts[0].error && productCounts[0].count !== null
+      ? productCounts[0].count
+      : null;
+  const draftProducts =
+    !productCounts[1].error && productCounts[1].count !== null
+      ? productCounts[1].count
+      : null;
+  const totalProducts =
+    publishedProducts !== null && draftProducts !== null
+      ? publishedProducts + draftProducts
+      : null;
+  const summaryRows = [
+    {
+      label: 'Sản phẩm',
+      href: '/products',
+      total: totalProducts,
+      published: publishedProducts,
+      draft: draftProducts,
+    },
+    {
+      label: 'Bài viết',
+      href: '/articles',
+      total: cmsCounts ? cmsCounts.published + cmsCounts.draft : null,
+      published: cmsCounts?.published ?? null,
+      draft: cmsCounts?.draft ?? null,
+    },
+    {
+      label: 'Lượt liên hệ qua form',
+      href: '/orders',
+      total: totalOrders,
+      published: null,
+      draft: null,
+    },
+  ];
 
   return (
-    <section className="space-y-6">
-      <header className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h2 className="text-xl font-semibold">Đơn hàng và đăng ký</h2>
-          <p className="mt-1 text-sm text-zinc-600">Tất cả thời gian</p>
+    <section className="space-y-8">
+      <div className="space-y-5">
+        <h2 className="text-xl font-bold">Nội dung và liên hệ</h2>
+        <AdminTable
+          label="Nội dung và liên hệ"
+          headers={['Hạng mục', 'Tổng số', 'Đã xuất bản', 'Bản nháp']}
+        >
+          {summaryRows.map((row) => (
+            <tr key={row.label}>
+              <td>
+                <Link href={row.href}>{row.label}</Link>
+              </td>
+              <td className="tabular-nums">{countText(row.total)}</td>
+              <td className="tabular-nums">{countText(row.published)}</td>
+              <td className="tabular-nums">{countText(row.draft)}</td>
+            </tr>
+          ))}
+        </AdminTable>
+        <div className="flex justify-center">
+          <Button asChild>
+            <Link href="/orders">
+              <ClipboardList size={17} aria-hidden />
+              Quản lý đơn
+            </Link>
+          </Button>
         </div>
-        <Button asChild>
-          <Link href="/orders">
-            Xem tất cả <ArrowRight aria-hidden size={16} />
-          </Link>
-        </Button>
-      </header>
-      <ul className="grid gap-3 sm:grid-cols-3">
-        {totals.map(({ status, count }) => {
-          const Icon = icons[status];
-          return (
-            <li key={status}>
-              <Link
-                href={`/orders?status=${status}`}
-                className="group flex h-full items-center justify-between gap-3 admin-panel p-4 transition hover:border-input hover:shadow-sm sm:flex-col sm:items-start lg:p-5"
-              >
-                <span className="flex w-full items-center gap-2 text-sm font-medium text-zinc-600">
-                  <Icon aria-hidden size={17} className="shrink-0" />
-                  {orderStatusLabels[status]}
-                  <ArrowUpRight
-                    aria-hidden
-                    size={16}
-                    className="ml-auto hidden text-zinc-400 group-hover:text-foreground sm:block"
-                  />
-                </span>
-                <span className="text-2xl font-semibold tracking-tight tabular-nums sm:text-3xl">
-                  {count.toLocaleString('vi-VN')}
-                </span>
-              </Link>
-            </li>
-          );
-        })}
-      </ul>
-      <section className="admin-panel">
-        <h2 className="border-b border-border px-5 py-4 text-lg font-semibold tracking-tight">
-          Đơn gần đây
-        </h2>
-        {recent.data.length === 0 ? (
-          <div className="flex flex-col items-center gap-3 px-4 py-12 text-center text-sm text-zinc-600">
-            <Inbox aria-hidden size={28} strokeWidth={1.5} />
-            Chưa có đơn trong phạm vi này.
-          </div>
-        ) : (
-          <ul className="divide-y divide-border">
-            {recent.data.map((order) => {
-              const Icon = icons[order.status];
-              const checkout = readCheckout(order);
-              return (
-                <li
-                  key={order.id}
-                  className="grid gap-2 px-5 py-4 text-sm sm:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)_auto] sm:items-center sm:gap-5"
-                >
-                  <div className="wrap-anywhere">
-                    <Link
-                      href={'/orders/' + order.id}
-                      prefetch={false}
-                      className="font-semibold text-primary underline underline-offset-4"
-                    >
-                      {orderCode(order.id, checkout)}
-                    </Link>
-                    <p className="font-medium">{order.customer_name}</p>
-                    <time
-                      className="text-xs text-zinc-600"
-                      dateTime={order.created_at}
-                    >
-                      {displayTime.format(new Date(order.created_at))}
-                    </time>
-                  </div>
-                  <div className="wrap-anywhere">
-                    <p>
-                      {order.product_name}
-                      {checkout &&
-                        checkout.checkout_items.length > 1 &&
-                        ' + ' +
-                          (checkout.checkout_items.length - 1) +
-                          ' mục khác'}
-                    </p>
-                    <p className="text-xs text-zinc-600">
-                      {checkout
-                        ? orderQuantity(order.quantity, checkout) +
-                          ' sản phẩm · COD ' +
-                          currency(checkout.total)
-                        : order.variant_name + ' × ' + order.quantity}
-                    </p>
-                  </div>
-                  <span className="inline-flex items-center gap-1.5 justify-self-start rounded-full bg-accent px-2.5 py-1 text-xs font-medium sm:justify-self-end">
-                    <Icon aria-hidden size={14} />
-                    {orderStatusLabels[order.status]}
-                  </span>
-                </li>
-              );
-            })}
-          </ul>
-        )}
-      </section>
+      </div>
     </section>
   );
 }

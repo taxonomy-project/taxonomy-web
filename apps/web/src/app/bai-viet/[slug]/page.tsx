@@ -1,14 +1,10 @@
-import { cmsMetadata } from '@/lib/cms';
-import { InlineText } from '@/features/blog/inline-text';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import {
-  ArticleCard,
-  Breadcrumb,
-  FuwaButton,
-  SectionHeading,
-} from '@taxonomy/ui';
+import { Breadcrumb, fuwaButtonClasses } from '@taxonomy/ui';
+import { cmsMetadata } from '@/lib/cms';
+import { analyticsEnabled } from '@/lib/supabase';
+import { InlineText } from '@/features/blog/inline-text';
 import {
   getArticleBySlug,
   getArticles,
@@ -17,6 +13,7 @@ import {
 } from '@/data/repositories/blog';
 import { BlogDetailTocClient } from '@/features/blog/blog-detail-toc-client';
 import { BlogListingClient } from '@/features/blog/blog-listing-client';
+import { PageTracking, TrackedLink } from '@/features/analytics/tracking';
 import { isBlogCategorySlug, ROUTES } from '@/lib/routes';
 
 interface BlogSlugPageProps {
@@ -105,58 +102,64 @@ export default async function BlogSlugDispatcherPage({
     );
   }
 
-  // 2) Article detail mode: /bai-viet/[article-slug]
+  // 2) Article detail mode: /bai-viet/[article-slug] — Exact 3-column Figma layout
   const article = await getArticleBySlug(slug);
   if (!article) {
     notFound();
   }
 
   const related = await getRelatedArticles(article, 3);
+  const tags =
+    article.tags && article.tags.length > 0
+      ? article.tags
+      : ['Eco-enzyme', 'FUWA3E', article.subcategoryLabel];
 
   return (
-    <div className="w-full">
-      {/* Top Breadcrumb + Article Header */}
-      <section className="border-b border-[var(--color-border-subtle)] bg-[var(--color-brand-yellow-soft)]/55 py-10 lg:py-14">
-        <div className="mx-auto max-w-[var(--container-max)] space-y-5 px-4 sm:px-8">
-          <Breadcrumb
-            items={[
-              { label: 'Trang chủ', href: ROUTES.HOME },
-              { label: 'Bài viết', href: ROUTES.BLOG },
-              {
-                label: article.categoryLabel,
-                href: ROUTES.BLOG_CATEGORY(article.category),
-              },
-              { label: article.subcategoryLabel },
-            ]}
-          />
-
-          <h1 className="max-w-4xl text-[clamp(26px,3.2vw,42px)] leading-tight font-extrabold text-[var(--color-brand-brown)]">
-            {article.title}
-          </h1>
-
-          <div className="flex flex-wrap items-center gap-3 text-sm font-semibold text-[var(--color-text-secondary)]">
-            <span className="rounded-full bg-white px-3 py-1 text-xs font-extrabold text-[var(--color-brand-green)] ring-1 ring-[var(--color-border-subtle)]">
-              {article.subcategoryLabel}
-            </span>
-            <span>Tác giả: {article.author}</span>
-            <span aria-hidden="true">•</span>
-            <span>Ngày đăng: {article.publishedAt}</span>
-            <span aria-hidden="true">•</span>
-            <span>Thời gian đọc: {article.readTimeMinutes} phút</span>
+    <div className="w-full bg-[var(--color-bg-surface)] py-8 lg:py-12">
+      <div className="mx-auto max-w-[var(--container-max)] px-4 sm:px-8">
+        {/* Top Centered Pill Breadcrumb */}
+        <div className="mb-8 flex justify-center">
+          <div className="inline-flex rounded-full border border-[var(--color-border-subtle)] bg-[var(--color-bg-subtle)] px-5 py-2">
+            <Breadcrumb
+              items={[
+                { label: 'Trang chủ', href: ROUTES.HOME },
+                { label: 'Bài viết', href: ROUTES.BLOG },
+                {
+                  label: article.categoryLabel,
+                  href: ROUTES.BLOG_CATEGORY(article.category),
+                },
+                { label: article.subcategoryLabel },
+              ]}
+            />
           </div>
         </div>
-      </section>
 
-      {/* 2-column Body + Sticky TOC */}
-      <section className="mx-auto max-w-[var(--container-max)] px-4 py-12 sm:px-8 lg:py-16">
-        <div
-          className={
-            article.headings.length
-              ? 'grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-12'
-              : 'mx-auto max-w-4xl'
-          }
-        >
-          <article className="space-y-6">
+        {/* 3-Column Figma Article Grid: Left TOC | Center Story | Right Related & Tags */}
+        <div className="grid items-start gap-8 lg:grid-cols-[240px_minmax(0,1fr)_250px] xl:grid-cols-[260px_minmax(0,1fr)_270px] xl:gap-10">
+          {/* Left Column: Sticky Soft-Yellow TOC */}
+          <div className="hidden lg:block">
+            <BlogDetailTocClient
+              headings={article.headings}
+              variant="desktop"
+            />
+          </div>
+
+          {/* Center Column: Full Article Story */}
+          <article className="min-w-0 space-y-5">
+            <header className="space-y-3 border-b border-[var(--color-border-subtle)] pb-5">
+              <h1 className="text-2xl leading-tight font-extrabold text-[var(--color-brand-brown)] uppercase sm:text-3xl">
+                {article.title}
+              </h1>
+              <p className="text-xs font-medium text-[var(--color-text-secondary)]">
+                {article.author} | {article.publishedAt}
+              </p>
+              {article.excerpt && (
+                <p className="pt-1 text-sm leading-relaxed font-bold text-[var(--color-text-strong)] italic sm:text-base">
+                  {article.excerpt}
+                </p>
+              )}
+            </header>
+
             {/* Mobile Collapsible TOC */}
             {article.headings.length > 0 && (
               <BlogDetailTocClient
@@ -166,149 +169,227 @@ export default async function BlogSlugDispatcherPage({
             )}
 
             {/* Content Blocks */}
-            {article.blocks.map((block, index) => {
-              if (block.type === 'heading') {
-                if (block.level === 2) {
+            <div className="space-y-4">
+              {article.blocks.map((block, index) => {
+                if (block.type === 'heading') {
+                  if (block.level === 2) {
+                    return (
+                      <h2
+                        key={`${block.id}-${index}`}
+                        id={block.id}
+                        className="scroll-mt-28 pt-5 text-lg leading-snug font-extrabold text-[var(--color-brand-brown)] sm:text-xl"
+                      >
+                        {block.text}
+                      </h2>
+                    );
+                  }
                   return (
-                    <h2
+                    <h3
                       key={`${block.id}-${index}`}
                       id={block.id}
-                      className="scroll-mt-28 pt-4 text-2xl leading-snug font-extrabold text-[var(--color-brand-brown)] sm:text-3xl"
+                      className="scroll-mt-28 pt-2 text-base leading-snug font-bold text-[var(--color-brand-brown)] sm:text-lg"
                     >
                       {block.text}
-                    </h2>
+                    </h3>
                   );
                 }
-                return (
-                  <h3
-                    key={`${block.id}-${index}`}
-                    id={block.id}
-                    className="scroll-mt-28 pt-2 text-xl leading-snug font-bold text-[var(--color-brand-green)] sm:text-2xl"
-                  >
-                    {block.text}
-                  </h3>
-                );
-              }
 
-              if (block.type === 'paragraph') {
-                return (
-                  <p
-                    key={index}
-                    className="text-base leading-relaxed text-[var(--color-text-strong)] sm:text-lg"
-                  >
-                    <InlineText text={block.text} />
-                  </p>
-                );
-              }
-
-              if (block.type === 'list') {
-                return (
-                  <ul
-                    key={index}
-                    className="space-y-2.5 rounded-[var(--radius-lg)] bg-[var(--color-bg-subtle)] p-5 text-base leading-relaxed text-[var(--color-text-strong)] sm:p-6"
-                  >
-                    {block.items.map((item) => (
-                      <li key={item} className="flex items-start gap-3">
-                        <span
-                          aria-hidden="true"
-                          className="mt-1 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[var(--color-brand-green)] text-xs font-bold text-white"
-                        >
-                          ✓
-                        </span>
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                );
-              }
-
-              if (block.type === 'image') {
-                return (
-                  <figure
-                    key={index}
-                    className="overflow-hidden rounded-[var(--radius-xl)] border border-[var(--color-border-subtle)] bg-[var(--color-bg-surface)] p-3"
-                  >
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={block.src}
-                      alt={block.alt}
-                      className="aspect-[16/9] w-full rounded-[var(--radius-lg)] object-cover"
-                    />
-                    {block.caption && (
-                      <figcaption className="px-2 pt-3 pb-1 text-center text-sm text-[var(--color-text-secondary)] italic">
-                        {block.caption}
-                      </figcaption>
-                    )}
-                  </figure>
-                );
-              }
-
-              return (
-                <aside
-                  key={index}
-                  className="rounded-[var(--radius-lg)] border-l-4 border-[var(--color-brand-green)] bg-[var(--color-brand-green-tint)] p-5 sm:p-6"
-                >
-                  {block.title && (
-                    <p className="text-sm font-extrabold tracking-wide text-[var(--color-brand-green)] uppercase">
-                      {block.title}
+                if (block.type === 'paragraph') {
+                  return (
+                    <p
+                      key={index}
+                      className="text-sm leading-relaxed text-[var(--color-text-strong)] sm:text-[15px]"
+                    >
+                      <InlineText text={block.text} />
                     </p>
-                  )}
-                  <p className="mt-1.5 text-base leading-relaxed font-medium text-[var(--color-text-strong)]">
-                    {block.text}
-                  </p>
-                </aside>
-              );
-            })}
+                  );
+                }
 
-            {/* Bottom Back/Shop CTA */}
-            <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[var(--color-border-subtle)] pt-8">
-              <Link href={ROUTES.BLOG_CATEGORY(article.category)}>
-                <FuwaButton variant="outline-green" size="sm">
-                  ← QUAY LẠI {article.categoryLabel.toUpperCase()}
-                </FuwaButton>
+                if (block.type === 'list') {
+                  if (block.ordered) {
+                    return (
+                      <ol
+                        key={index}
+                        className="list-decimal space-y-2 pl-5 text-sm leading-relaxed text-[var(--color-text-strong)] sm:text-[15px]"
+                      >
+                        {block.items.map((item, idx) => (
+                          <li key={idx}>
+                            <InlineText text={item} />
+                          </li>
+                        ))}
+                      </ol>
+                    );
+                  }
+                  return (
+                    <ul
+                      key={index}
+                      className="list-disc space-y-2 pl-5 text-sm leading-relaxed text-[var(--color-text-strong)] sm:text-[15px]"
+                    >
+                      {block.items.map((item, idx) => (
+                        <li key={idx}>
+                          <InlineText text={item} />
+                        </li>
+                      ))}
+                    </ul>
+                  );
+                }
+
+                if (block.type === 'table') {
+                  return (
+                    <div
+                      key={index}
+                      className="my-5 overflow-x-auto rounded-[var(--radius-md)] border border-[var(--color-border-subtle)]"
+                    >
+                      <table className="w-full border-collapse text-left text-xs sm:text-sm">
+                        <thead className="bg-[var(--color-brand-green-tint)] text-[var(--color-brand-brown)]">
+                          <tr>
+                            {block.headers.map((header, hIdx) => (
+                              <th
+                                key={hIdx}
+                                className="border-b border-[var(--color-border-subtle)] px-3.5 py-2.5 font-bold"
+                              >
+                                <InlineText text={header} />
+                              </th>
+                            ))}
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y divide-[var(--color-border-subtle)] bg-white">
+                          {block.rows.map((row, rIdx) => (
+                            <tr key={rIdx}>
+                              {row.map((cell, cIdx) => (
+                                <td
+                                  key={cIdx}
+                                  className="px-3.5 py-2.5 align-top leading-relaxed text-[var(--color-text-strong)]"
+                                >
+                                  <InlineText text={cell} />
+                                </td>
+                              ))}
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  );
+                }
+
+                if (block.type === 'image') {
+                  return (
+                    <figure key={index} className="my-5 space-y-2">
+                      <div className="overflow-hidden rounded-[var(--radius-md)] bg-[var(--color-bg-subtle)]">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={block.src}
+                          alt={block.alt}
+                          className="max-h-[460px] w-full object-contain"
+                        />
+                      </div>
+                      {block.caption && (
+                        <figcaption className="px-2 text-center text-xs text-[var(--color-text-secondary)] italic">
+                          {block.caption}
+                        </figcaption>
+                      )}
+                    </figure>
+                  );
+                }
+
+                return (
+                  <aside
+                    key={index}
+                    className="rounded-[var(--radius-md)] border-l-4 border-[var(--color-brand-green)] bg-[var(--color-brand-green-tint)] p-4 sm:p-5"
+                  >
+                    {block.title && (
+                      <p className="text-xs font-extrabold tracking-wide text-[var(--color-brand-green)] uppercase">
+                        {block.title}
+                      </p>
+                    )}
+                    <p className="mt-1 text-sm leading-relaxed font-medium text-[var(--color-text-strong)]">
+                      <InlineText text={block.text} />
+                    </p>
+                  </aside>
+                );
+              })}
+            </div>
+
+            {/* Bottom Back / Explore CTA */}
+            <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[var(--color-border-subtle)] pt-6">
+              {analyticsEnabled() && <PageTracking page="content" />}
+              <Link
+                href={ROUTES.BLOG_CATEGORY(article.category)}
+                className={fuwaButtonClasses({
+                  variant: 'outline-green',
+                  size: 'sm',
+                })}
+              >
+                ← QUAY LẠI {article.categoryLabel.toUpperCase()}
               </Link>
-              <Link href={ROUTES.PRODUCTS}>
-                <FuwaButton variant="primary" size="sm">
-                  KHÁM PHÁ SẢN PHẨM FUWA3E
-                </FuwaButton>
-              </Link>
+              <TrackedLink
+                ctaId="explore"
+                href={ROUTES.PRODUCTS}
+                className={fuwaButtonClasses({
+                  variant: 'primary',
+                  size: 'sm',
+                })}
+              >
+                KHÁM PHÁ SẢN PHẨM FUWA3E
+              </TrackedLink>
             </div>
           </article>
 
-          {/* Desktop Sticky TOC */}
-          {article.headings.length > 0 && (
-            <BlogDetailTocClient
-              headings={article.headings}
-              variant="desktop"
-            />
-          )}
-        </div>
-      </section>
+          {/* Right Column: Sticky Related Articles + Keyword Tags */}
+          <aside className="space-y-6 lg:sticky lg:top-24">
+            {related.length > 0 && (
+              <div className="space-y-4">
+                <h2 className="border-b-2 border-[var(--color-brand-green)] pb-2 text-sm font-extrabold text-[var(--color-brand-brown)]">
+                  Bài viết liên quan
+                </h2>
+                <div className="space-y-3.5">
+                  {related.map((item) => (
+                    <Link
+                      key={item.id}
+                      href={ROUTES.BLOG_DETAIL(item.slug)}
+                      className="group grid grid-cols-[76px_1fr] items-start gap-3"
+                    >
+                      <div className="aspect-[4/3] overflow-hidden rounded-[var(--radius-sm)] bg-[var(--color-bg-subtle)]">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={item.imageUrl}
+                          alt={item.title}
+                          className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+                        />
+                      </div>
+                      <div className="min-w-0 space-y-1">
+                        <p className="text-[11px] font-medium text-[var(--color-text-secondary)]">
+                          {item.subcategoryLabel} · {item.publishedAt}
+                        </p>
+                        <h3 className="line-clamp-3 text-xs leading-snug font-bold text-[var(--color-brand-brown)] transition group-hover:text-[var(--color-brand-green)]">
+                          {item.title}
+                        </h3>
+                      </div>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            )}
 
-      {/* Related Articles */}
-      {related.length > 0 && (
-        <section className="bg-[var(--color-bg-subtle)] py-14 lg:py-18">
-          <div className="mx-auto max-w-[var(--container-max)] space-y-8 px-4 sm:px-8">
-            <SectionHeading
-              title="Bài viết liên quan"
-              subtitle="Tiếp tục khám phá thêm những chủ đề hữu ích cùng FUWA3E."
-            />
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {related.map((item) => (
-                <ArticleCard
-                  key={item.id}
-                  title={item.title}
-                  category={item.subcategoryLabel}
-                  date={item.publishedAt}
-                  excerpt={item.excerpt}
-                  imageUrl={item.imageUrl}
-                  href={ROUTES.BLOG_DETAIL(item.slug)}
-                />
-              ))}
+            <div className="space-y-3">
+              <h2 className="border-b-2 border-[var(--color-brand-green)] pb-2 text-sm font-extrabold text-[var(--color-brand-brown)]">
+                Từ khoá
+              </h2>
+              <div className="flex flex-wrap gap-2">
+                {tags.map((tag) => (
+                  <Link
+                    key={tag}
+                    href={`${ROUTES.BLOG_ALL}?q=${encodeURIComponent(tag)}`}
+                    className="rounded-[var(--radius-sm)] bg-[var(--color-brand-green-tint)] px-3 py-1.5 text-xs font-semibold text-[var(--color-brand-green)] transition hover:bg-[var(--color-brand-green)] hover:text-white"
+                  >
+                    {tag}
+                  </Link>
+                ))}
+              </div>
             </div>
-          </div>
-        </section>
-      )}
+          </aside>
+        </div>
+      </div>
     </div>
   );
 }

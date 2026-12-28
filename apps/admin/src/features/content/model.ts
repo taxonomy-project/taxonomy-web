@@ -16,6 +16,15 @@ export const labels = {
   banner: 'Banner',
   seo: 'SEO',
 };
+export const ARTICLE_CATEGORIES = [
+  'Sản phẩm tẩy rửa',
+  'Đánh giá an toàn',
+  'Mẹo vệ sinh nhà bếp',
+  'Mẹo dọn dẹp nhà cửa',
+  'Mẹo giặt giũ và chăm sóc quần áo',
+  'Tin tức - Sự kiện',
+] as const;
+
 export const contentSchema = z
   .object({
     kind: kinds,
@@ -38,6 +47,10 @@ export const contentSchema = z
     alt: z.string().trim().max(200),
     position: z.coerce.number().int().min(0).max(9999),
     published: z.boolean(),
+    tags: z.array(z.string().trim().min(1).max(60)).max(20).optional(),
+    read_time_minutes: z.coerce.number().int().min(1).max(120).optional(),
+    author: z.string().trim().max(120).optional(),
+    published_label: z.string().trim().max(80).optional(),
   })
   .refine(
     (row) =>

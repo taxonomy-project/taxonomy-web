@@ -11,8 +11,6 @@ import { shoppingReturn, withReturn, successPath } from './navigation';
 
 export function AccountPage() {
   const { user, login, register, logout, isPending } = useAuth();
-  const [mode, setMode] = useState<'login' | 'register'>('login');
-  const [visible, setVisible] = useState(false);
   const params = useSearchParams();
   const redirect = shoppingReturn(params.get('redirect'));
   const [waiting, setWaiting] = useState('');
@@ -95,11 +93,16 @@ export function AccountPage() {
     setRegisterError('');
     setNotice('');
     const form = new FormData(event.currentTarget);
+    const password = String(form.get('registerPassword') ?? '');
+    const confirmPassword = String(form.get('confirmPassword') ?? '');
+    if (confirmPassword && password !== confirmPassword) {
+      return setRegisterError('Mật khẩu nhập lại chưa khớp.');
+    }
     const input = {
       fullName: String(form.get('fullName') ?? ''),
       phone: String(form.get('phone') ?? ''),
       email: String(form.get('registerEmail') ?? ''),
-      password: String(form.get('registerPassword') ?? ''),
+      password,
     };
     const parsed = registerInputSchema.safeParse(input);
     if (!parsed.success)
@@ -118,13 +121,10 @@ export function AccountPage() {
       <RegistrationStatus
         target={redirect}
         email={waiting}
-        onBack={() => {
-          setWaiting('');
-          setVisible(false);
-          setMode('login');
-        }}
+        onBack={() => setWaiting('')}
       />
     );
+
   if (user) {
     const name = user.fullName || user.email.split('@')[0];
     const initials = name
@@ -188,222 +188,156 @@ export function AccountPage() {
       </section>
     );
   }
-  const registering = mode === 'register';
-  const error = registering ? registerError : loginError;
+
   return (
-    <section className="mx-auto w-full max-w-5xl px-4 py-8 sm:px-8 lg:py-14">
-      <div className="grid overflow-hidden rounded-[var(--radius-xl)] border border-[var(--color-border-subtle)] bg-[var(--color-bg-surface)] shadow-[var(--shadow-nav)] md:grid-cols-[42%_1fr]">
-        <aside className="relative hidden overflow-hidden bg-[var(--color-brand-yellow-soft)] p-10 md:block">
-          <p className="text-xs font-bold tracking-[0.18em] text-[var(--color-brand-green)]">
-            FUWA3E · ECO-ENZYME
-          </p>
-          <p className="mt-5 text-4xl leading-tight font-bold tracking-tight text-[var(--color-brand-brown)]">
-            Nhà sạch,
-            <br />
-            <span className="text-[var(--color-brand-green)]">sống xanh.</span>
-          </p>
-          <PineappleArt />
-        </aside>
-        <div className="my-auto px-5 py-7 sm:p-10 lg:px-14">
-          <div className="flex rounded-full bg-[var(--color-brand-green-tint)] p-1">
-            {(['login', 'register'] as const).map((option) => (
-              <button
-                key={option}
-                type="button"
-                aria-pressed={mode === option}
-                disabled={busy}
-                onClick={() => {
-                  if (mode === option) return;
-                  setMode(option);
-                  setVisible(false);
-                  setLoginError('');
-                  setRegisterError('');
-                  setNotice('');
-                }}
-                className="h-11 flex-1 cursor-pointer rounded-full text-sm font-semibold text-[var(--color-text-secondary)] transition hover:text-[var(--color-brand-green)] aria-pressed:bg-[var(--color-bg-surface)] aria-pressed:text-[var(--color-brand-green)] aria-pressed:shadow-[var(--shadow-nav)]"
-              >
-                {option === 'login' ? 'Đăng nhập' : 'Đăng ký'}
-              </button>
-            ))}
-          </div>
-          <h1 className="mt-7 text-2xl font-bold tracking-tight text-[var(--color-brand-brown)] sm:text-3xl">
-            {registering ? 'Tạo tài khoản' : 'Chào bạn trở lại!'}
+    <section className="mx-auto w-full max-w-[var(--container-max)] px-4 py-12 sm:px-8 lg:py-20">
+      {notice && (
+        <p
+          role="status"
+          className="mb-8 rounded-[var(--radius-md)] border border-[var(--color-brand-yellow)] bg-[var(--color-brand-yellow-soft)] px-5 py-4 text-sm font-medium text-[var(--color-brand-brown)]"
+        >
+          {notice}
+        </p>
+      )}
+
+      {/* Exact Figma 807:1045 two-column side-by-side layout */}
+      <div className="grid items-start gap-12 lg:grid-cols-2 lg:gap-16">
+        {/* Left Column: ĐĂNG NHẬP */}
+        <div>
+          <h1 className="flex items-center gap-3 text-3xl font-extrabold tracking-tight text-[var(--color-brand-brown)] uppercase sm:text-4xl">
+            <span
+              aria-hidden="true"
+              className="inline-block h-9 w-1.5 rounded-full bg-[var(--color-brand-brown)]"
+            />
+            ĐĂNG NHẬP
           </h1>
-          <p className="mt-2 text-sm leading-relaxed text-[var(--color-text-secondary)]">
-            {registering
-              ? 'Bạn sẽ nhận được email xác nhận sau khi đăng ký.'
-              : 'Đăng nhập để tiếp tục mua sắm cùng FUWA3E.'}
-          </p>
-          {notice && (
-            <p
-              role="status"
-              className="mt-4 rounded-[var(--radius-md)] bg-[var(--color-brand-yellow-soft)] p-4 text-sm"
-            >
-              {notice}
-            </p>
-          )}
+
           <form
-            key={mode}
-            onSubmit={registering ? submitRegister : submitLogin}
+            onSubmit={submitLogin}
             noValidate
-            className="mt-6 space-y-4 [&_label]:pl-1 [&_input]:h-12 [&_input]:rounded-[var(--radius-md)] [&_input]:border [&_input]:border-[var(--color-border-subtle)] [&_input]:pl-4 [&_input:focus]:border-[var(--color-brand-green)]"
+            className="mt-8 space-y-5 [&_input]:h-14 [&_input]:rounded-full [&_input]:border-2 [&_input]:border-[var(--color-brand-brown)] [&_input]:bg-transparent [&_input]:px-6 [&_input]:text-base [&_input]:text-[var(--color-brand-brown)] [&_input]:placeholder:text-[var(--color-text-body)] [&_input:focus]:border-[var(--color-brand-green)]"
           >
-            {registering && (
-              <>
-                <PillInput
-                  id="register-name"
-                  name="fullName"
-                  autoComplete="name"
-                  label="Họ và tên"
-                  placeholder="Nhập họ tên"
-                  required
-                />
-                <PillInput
-                  id="register-phone"
-                  name="phone"
-                  type="tel"
-                  autoComplete="tel"
-                  label="Số điện thoại"
-                  placeholder="Nhập số điện thoại"
-                  required
-                />
-              </>
-            )}
             <PillInput
-              id={mode + '-email'}
-              name={registering ? 'registerEmail' : 'email'}
+              id="login-email"
+              name="email"
               type="email"
               autoComplete="email"
-              label="Email"
-              placeholder="ban@example.com"
+              aria-label="Email đăng nhập"
+              placeholder="Email*"
               required
             />
-            <div className="relative">
-              <PillInput
-                id={mode + '-password'}
-                name={registering ? 'registerPassword' : 'password'}
-                type={visible ? 'text' : 'password'}
-                autoComplete={registering ? 'new-password' : 'current-password'}
-                label="Mật khẩu"
-                placeholder={
-                  registering ? 'Tối thiểu 6 ký tự' : 'Nhập mật khẩu'
-                }
-                className="pr-14!"
-                required
-              />
-              <button
-                type="button"
-                aria-label={visible ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'}
-                onClick={() => setVisible(!visible)}
-                className="absolute right-1 bottom-0 grid size-12 cursor-pointer place-items-center text-[var(--color-text-secondary)] hover:text-[var(--color-brand-green)]"
-              >
-                <svg
-                  aria-hidden="true"
-                  width="20"
-                  height="20"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.7"
-                  strokeLinecap="round"
-                >
-                  <path d="M2 12Q12 -3 22 12Q12 27 2 12Z" />
-                  <circle cx="12" cy="12" r="3" />
-                  {visible && <path d="M3 3L21 21" />}
-                </svg>
-              </button>
-            </div>
-            {error && (
+            <PillInput
+              id="login-password"
+              name="password"
+              type="password"
+              autoComplete="current-password"
+              aria-label="Mật khẩu"
+              placeholder="Mật khẩu*"
+              required
+            />
+            {loginError && (
               <p
                 role="alert"
-                className="text-sm font-medium text-[var(--color-brand-brown)]"
+                className="px-2 text-sm font-semibold text-[var(--color-sale)]"
               >
-                {error}
+                {loginError}
               </p>
             )}
             <FuwaButton
               type="submit"
               disabled={busy}
               variant="solid-green"
-              className="mt-2 w-full"
+              size="lg"
+              className="w-full rounded-full text-lg font-extrabold tracking-wide uppercase"
             >
-              {pending === 'login'
-                ? 'Đang đăng nhập…'
-                : pending === 'register'
-                  ? 'Đang đăng ký…'
-                  : registering
-                    ? 'Đăng ký'
-                    : 'Đăng nhập'}
+              {pending === 'login' ? 'ĐANG ĐĂNG NHẬP…' : 'ĐĂNG NHẬP'}
+            </FuwaButton>
+          </form>
+        </div>
+
+        {/* Right Column: ĐĂNG KÝ */}
+        <div>
+          <h2 className="flex items-center gap-3 text-3xl font-extrabold tracking-tight text-[var(--color-brand-brown)] uppercase sm:text-4xl">
+            <span
+              aria-hidden="true"
+              className="inline-block h-9 w-1.5 rounded-full bg-[var(--color-brand-brown)]"
+            />
+            ĐĂNG KÝ
+          </h2>
+
+          <form
+            onSubmit={submitRegister}
+            noValidate
+            className="mt-8 space-y-5 [&_input]:h-14 [&_input]:rounded-full [&_input]:border-2 [&_input]:border-[var(--color-brand-brown)] [&_input]:bg-transparent [&_input]:px-6 [&_input]:text-base [&_input]:text-[var(--color-brand-brown)] [&_input]:placeholder:text-[var(--color-text-body)] [&_input:focus]:border-[var(--color-brand-green)]"
+          >
+            <PillInput
+              id="register-name"
+              name="fullName"
+              autoComplete="name"
+              aria-label="Họ và tên"
+              placeholder="Họ và tên*"
+              required
+            />
+            <PillInput
+              id="register-phone"
+              name="phone"
+              type="tel"
+              autoComplete="tel"
+              aria-label="Số điện thoại"
+              placeholder="Số điện thoại*"
+              required
+            />
+            <PillInput
+              id="register-email"
+              name="registerEmail"
+              type="email"
+              autoComplete="email"
+              aria-label="Email đăng ký"
+              placeholder="Email*"
+              required
+            />
+            <PillInput
+              id="register-password"
+              name="registerPassword"
+              type="password"
+              autoComplete="new-password"
+              aria-label="Mật khẩu mới"
+              placeholder="Mật khẩu mới (tối thiểu 6 ký tự)*"
+              required
+            />
+            <PillInput
+              id="register-confirm-password"
+              name="confirmPassword"
+              type="password"
+              autoComplete="new-password"
+              aria-label="Nhập lại mật khẩu"
+              placeholder="Nhập lại mật khẩu*"
+              required
+            />
+            <p className="px-2 text-xs leading-relaxed text-[var(--color-text-body)]">
+              Sau khi đăng ký, hệ thống sẽ gửi liên kết xác thực về email của
+              bạn để kích hoạt tài khoản.
+            </p>
+            {registerError && (
+              <p
+                role="alert"
+                className="px-2 text-sm font-semibold text-[var(--color-sale)]"
+              >
+                {registerError}
+              </p>
+            )}
+            <FuwaButton
+              type="submit"
+              disabled={busy}
+              variant="solid-green"
+              size="lg"
+              className="w-full rounded-full text-lg font-extrabold tracking-wide uppercase"
+            >
+              {pending === 'register' ? 'ĐANG ĐĂNG KÝ…' : 'ĐĂNG KÝ'}
             </FuwaButton>
           </form>
         </div>
       </div>
     </section>
-  );
-}
-
-function PineappleArt() {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 400 340"
-      className="absolute inset-x-0 -bottom-6 w-full"
-      fill="var(--color-brand-green)"
-    >
-      <circle
-        cx="207"
-        cy="203"
-        r="135"
-        fill="var(--color-brand-yellow)"
-        opacity=".28"
-      />
-      <path
-        d="M0 340V215Q70 214 133 340M400 340V140Q304 179 271 340"
-        fill="var(--color-brand-green-light)"
-      />
-      <path d="M0 340V275Q80 260 190 340M400 340V239Q330 234 226 340" />
-      <g transform="rotate(13 200 210)">
-        <path d="M200 154Q129 146 103 90Q152 86 181 112Q138 56 147 22Q193 45 205 97Q221 40 264 35Q262 80 224 114Q273 86 303 102Q264 160 200 154" />
-        <path
-          d="M200 154Q166 92 204 4Q241 97 200 154M200 155Q190 94 121 60Q130 131 200 155M200 155Q222 86 286 67Q268 134 200 155"
-          fill="var(--color-brand-green-hover)"
-        />
-        <rect
-          x="115"
-          y="126"
-          width="170"
-          height="210"
-          rx="84"
-          fill="var(--color-brand-yellow)"
-        />
-        <g
-          stroke="var(--color-brand-yellow-hover)"
-          strokeWidth="6"
-          strokeLinecap="round"
-          fill="none"
-        >
-          {[0, 1, 2, 3, 4].map((row) => (
-            <g
-              key={row}
-              transform={`translate(${row % 2 ? 144 : 161} ${162 + row * 32})`}
-            >
-              {Array.from({ length: row % 2 ? 4 : 3 }, (_, i) => (
-                <path
-                  key={i}
-                  transform={`translate(${i * 38})`}
-                  d="M-10 0L0 9L10 0"
-                />
-              ))}
-            </g>
-          ))}
-        </g>
-      </g>
-      <g fill="var(--color-bg-surface)">
-        <path d="M80 106q0 28 26 28-26 0-26 28 0-28-26-28 26 0 26-28M314 169q0 19 19 19-19 0-19 19 0-19-19-19 19 0 19-19" />
-        <circle cx="99" cy="199" r="9" />
-        <circle cx="337" cy="103" r="13" />
-        <circle cx="51" cy="87" r="6" />
-      </g>
-    </svg>
   );
 }

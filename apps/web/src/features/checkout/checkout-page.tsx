@@ -20,7 +20,7 @@ import {
 } from '@taxonomy/ui';
 import type { OrderConfirmation, UserSession } from '@/data/types';
 import { identityOf, sharedSession, finishJourney } from '../analytics/session';
-import { track } from '../analytics/tracking';
+import { PageTracking, track } from '../analytics/tracking';
 import { useCart } from '@/features/cart/cart-context';
 import { ROUTES } from '@/lib/routes';
 import {
@@ -155,6 +155,8 @@ export function CheckoutPage({
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (submitted.current || !selectedItems.length) return;
+    if (trackingEnabled)
+      void track({ name: 'cta_clicked', ctaId: 'place-order' });
     setError('');
     const parsed = shippingSchema.safeParse(
       Object.fromEntries(new FormData(event.currentTarget)),
@@ -275,6 +277,7 @@ export function CheckoutPage({
       onSubmit={submit}
       className="mx-auto grid max-w-[var(--container-max)] items-start gap-10 px-[var(--container-pad)] py-12 lg:grid-cols-2 lg:gap-16"
     >
+      {trackingEnabled && <PageTracking page="checkout" />}
       <section onInput={firstInput} className="min-w-0 space-y-5">
         <SectionHeading variant="accent-bar" title="Thông tin đặt hàng" />
         <PillInput
@@ -314,7 +317,7 @@ export function CheckoutPage({
           maxLength={300}
         />
         <PillTextarea
-          label="Ghi chú giao hàng (không bắt buộc)"
+          label="Ghi chú cho shop/ shipper"
           id="note"
           name="note"
           maxLength={500}
@@ -328,6 +331,7 @@ export function CheckoutPage({
             key={item.key}
             mode="checkout"
             name={item.name}
+            href={ROUTES.PRODUCT_DETAIL(item.productId)}
             variantLabel={item.variantLabel}
             imageUrl={item.imageUrl}
             quantity={item.quantity}
@@ -347,7 +351,7 @@ export function CheckoutPage({
             <div className="min-w-40 flex-1">
               <PillInput
                 id="voucher"
-                label="Mã giảm giá"
+                label="Sử dụng mã giảm giá"
                 value={code}
                 onChange={(e) => {
                   setCode(e.target.value);
@@ -402,9 +406,9 @@ export function CheckoutPage({
             <dt>Mã giảm giá</dt>
             <dd>−{formatVnd(voucherDiscount)}</dd>
           </div>
-          <div className="flex flex-wrap justify-between gap-2 border-t border-[var(--color-border-subtle)] pt-4 text-xl font-bold text-[var(--color-brand-green)]">
-            <dt>Tổng cộng</dt>
-            <dd>{formatVnd(total)}</dd>
+          <div className="flex flex-wrap justify-between gap-2 border-t border-[var(--color-border-subtle)] pt-4 text-xl font-extrabold text-[var(--color-brand-brown)]">
+            <dt>TỔNG THANH TOÁN:</dt>
+            <dd className="text-[var(--color-sale)]">{formatVnd(total)}</dd>
           </div>
         </dl>
         <p className="text-sm">
@@ -420,13 +424,13 @@ export function CheckoutPage({
           </p>
         )}
         <FuwaButton
-          variant="gradient-lg"
+          variant="primary"
           size="lg"
           fullWidth
           type="submit"
           disabled={saving}
         >
-          {saving ? 'Đang lưu…' : 'Đặt hàng'}
+          {saving ? 'Đang lưu…' : 'ĐẶT NGAY'}
         </FuwaButton>
       </section>
     </form>

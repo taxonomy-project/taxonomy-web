@@ -34,15 +34,17 @@ export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   const initialUser = await getCurrentWebUser();
+  const trackingOn = analyticsEnabled();
 
   return (
     <html
       lang="vi"
+      data-scroll-behavior="smooth"
       className={`${montserrat.variable} ${beVietnamPro.variable}`}
     >
       <body className="min-h-dvh antialiased">
-        <AppProviders initialUser={initialUser}>
-          {analyticsEnabled() && <SessionActivity />}
+        <AppProviders initialUser={initialUser} analyticsEnabled={trackingOn}>
+          {trackingOn && <SessionActivity />}
           <WebShell>{children}</WebShell>
         </AppProviders>
       </body>

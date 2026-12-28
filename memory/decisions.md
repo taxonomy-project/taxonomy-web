@@ -95,3 +95,10 @@ Thêm quyết định mới ở cuối tệp. Ghi ngày chốt, lý do và ngu�
 - **Lý do** Nhiều lượt xem và đơn cùng phiên không làm tăng số phiên có đơn.
 - **Hệ quả** Áp dụng migration 1200 trước khi phát hành. Dữ liệu gốc giữ nguyên. Chỉ tính tử số từ những phiên và lượt mở có liên kết phù hợp trong kỳ.
 - **Nguồn** [Đo lường](../docs/ANALYTICS.md), [Ma trận SQL](../supabase/tests/commerce_matrix.sql).
+
+## 2026-12-26 - Bảng màu và điều hướng FUWA3E
+
+- **Quyết định** Web, admin và Blueprint dùng chín màu đã duyệt. Các vai trò giao diện kế thừa token gốc. Navbar mặc định theo FRONT-END WEBSITE với logo giữa và Special Offers đứng thứ hai.
+- **Lý do** File Figma đã thay đổi so với bản lưu cũ. Khách hàng yêu cầu dùng chính xác bảng biến màu đã cung cấp.
+- **Hệ quả** Kiểm thử palette, thứ tự menu và các màu viết trực tiếp khi chạy Vitest. Không dùng giá hoặc ưu đãi minh họa làm dữ liệu bán hàng.
+- **Nguồn** [Thiết kế](../docs/design.md), [FRONT-END WEBSITE](https://www.figma.com/design/bdIn9ex7J3xAdD9lQi9yzl/FRONT-END-WEBSITE).

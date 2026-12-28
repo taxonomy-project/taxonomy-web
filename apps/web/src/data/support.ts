@@ -3,6 +3,7 @@ import type { PolicyPage } from './types';
 import { ROUTES, type PolicyRouteSlug } from '../lib/routes';
 
 export const SUPPORT_SUB_NAV_ITEMS: SubNavItem[] = [
+  { key: 'lien-he', label: 'Liên hệ với chúng tôi', href: ROUTES.CONTACT },
   { key: 'hoi-dap', label: 'Hỏi đáp', href: ROUTES.POLICY('hoi-dap') },
   {
     key: 'huong-dan-mua-hang',
@@ -11,7 +12,7 @@ export const SUPPORT_SUB_NAV_ITEMS: SubNavItem[] = [
   },
   {
     key: 'chinh-sach-ban-hang',
-    label: 'Chính sách bán hàng',
+    label: 'Chính sách mua hàng',
     href: ROUTES.POLICY('chinh-sach-ban-hang'),
   },
   {
@@ -19,41 +20,38 @@ export const SUPPORT_SUB_NAV_ITEMS: SubNavItem[] = [
     label: 'Chính sách giải quyết khiếu nại',
     href: ROUTES.POLICY('giai-quyet-khieu-nai'),
   },
-  { key: 'lien-he', label: 'Liên hệ với chúng tôi', href: ROUTES.CONTACT },
 ];
 
 export const CONTACT_INFO = {
   companyName: 'CÔNG TY TNHH FUWA BIOTECH',
   businessLicense:
-    'GPĐKKD số 2802609826 do Phòng ĐKKD Sở KH&ĐT Tỉnh Thanh Hóa cấp',
+    'GPĐKKD: 2802609826 do Phòng Đăng Ký Kinh Doanh Sở Tài Chính Tỉnh Thanh Hóa cấp ngày 03.01.2019',
   hotline: '0326.891.257',
   hotlineHref: 'tel:0326891257',
-  email: 'cskh@fuwa3e.vn',
+  fanpage: 'https://www.facebook.com/Fuwa3e',
+  email: 'fuwa3e@gmail.com',
   workingHours: 'Thứ 2 – Thứ 7: 08:00 – 17:30 (Nghỉ Chủ nhật & Lễ)',
   offices: [
     {
-      label: 'Nhà máy sản xuất',
-      address: 'Khu công nghiệp Lễ Môn, TP. Thanh Hóa, Tỉnh Thanh Hóa',
-    },
-    {
-      label: 'Văn phòng Thanh Hóa',
-      address: '01-03 Lê Lợi, TP. Thanh Hóa, Tỉnh Thanh Hóa',
+      label: 'Nhà máy',
+      address: 'TĐS 1618, Cụm CN Đông Tiến, P. Đông Sơn, Tỉnh Thanh Hóa',
     },
     {
       label: 'Văn phòng Hà Nội',
-      address: 'Quận Cầu Giấy, TP. Hà Nội',
+      address: 'Số 2 Ngách 23 Ngõ 62 Nguyễn Chí Thanh, Đống Đa, TP. Hà Nội',
     },
     {
       label: 'Văn phòng Đà Nẵng',
-      address: 'Quận Hải Châu, TP. Đà Nẵng',
+      address: '190 Lê Đình Lý, Hải Châu, TP. Đà Nẵng',
     },
     {
       label: 'Văn phòng TP. Hồ Chí Minh',
-      address: 'Quận Bình Thạnh, TP. Hồ Chí Minh',
+      address: '112 Lê Đình Thám, Phường Tân Sơn Nhì, TP. Hồ Chí Minh',
     },
     {
-      label: 'Văn phòng đại diện Đức',
-      address: 'Berlin, Germany',
+      label: 'Văn phòng Đức',
+      address:
+        'Ziehltenbühndweg 22a, 77704 Oberkirch, Baden-Württemberg Deutschland',
     },
   ],
 };
@@ -94,9 +92,9 @@ export const POLICY_PAGES: Record<PolicyRouteSlug, PolicyPage> = {
           'FUWA3E không bổ sung chất tạo bọt công nghiệp SLS/SLES. Hiệu quả làm sạch đến từ hoạt lực sinh học của enzyme chứ không phụ thuộc vào lượng bọt; ưu điểm là tráng cực nhanh sạch, không tồn dư và rất bền cho máy giặt cửa trước.',
       },
       {
-        question: 'Đơn hàng bao nhiêu thì được miễn phí vận chuyển?',
+        question: 'FUWA3E đang có những chương trình ưu đãi nào khi đặt hàng?',
         answer:
-          'FUWA3E miễn phí vận chuyển toàn quốc cho các đơn hàng có giá trị từ 1.500.000đ trở lên. Ngoài ra khách hàng đăng ký tài khoản mới sẽ nhận ngay voucher giảm 5% cho đơn hàng đầu tiên.',
+          'Khi đặt hàng trực tuyến tại FUWA3E, bạn được tự động giảm 15% khi mua từ 3 sản phẩm thuộc nhóm Vệ sinh hàng ngày và có thể nhập thêm mã FUWA10 để giảm thêm 10%. Đội ngũ CSKH (0326.891.257) sẽ xác nhận phí vận chuyển và giao hàng COD tận nơi.',
       },
       {
         question: 'Tôi có thể mang vỏ chai cũ đi đong đầy (Refill) ở đâu?',
@@ -142,7 +140,7 @@ export const POLICY_PAGES: Record<PolicyRouteSlug, PolicyPage> = {
         id: 'buoc-3-dang-nhap',
         heading: 'Bước 3: Đăng nhập hoặc đăng ký tài khoản',
         paragraphs: [
-          'Để đảm bảo theo dõi đơn hàng và áp dụng voucher 5% cho khách hàng mới, hệ thống sẽ điều hướng sang trang Tài khoản nếu bạn chưa đăng nhập. Sau khi đăng nhập/đăng ký thành công, giỏ hàng được giữ nguyên và tự động quay lại bước Đặt hàng.',
+          'Để đảm bảo xác nhận đơn COD chính xác và áp dụng các ưu đãi hiện hành (giảm 15% khi mua từ 3 sản phẩm Vệ sinh hàng ngày, mã FUWA10 giảm 10%), hệ thống sẽ điều hướng sang trang Tài khoản nếu bạn chưa đăng nhập. Sau khi đăng nhập/đăng ký thành công, giỏ hàng được giữ nguyên và tự động quay lại bước Đặt hàng.',
         ],
       },
       {
@@ -160,7 +158,7 @@ export const POLICY_PAGES: Record<PolicyRouteSlug, PolicyPage> = {
   },
   'chinh-sach-ban-hang': {
     slug: 'chinh-sach-ban-hang',
-    title: 'Chính sách bán hàng & Vận chuyển',
+    title: 'Chính sách mua hàng & Vận chuyển',
     subtitle:
       'Quy định minh bạch về giá niêm yết, ưu đãi vận chuyển, thời gian giao hàng và quyền lợi đổi trả dành cho khách hàng mua sắm tại FUWA3E.',
     updatedAt: '2026-12-19',
@@ -172,8 +170,8 @@ export const POLICY_PAGES: Record<PolicyRouteSlug, PolicyPage> = {
           'Giá hiển thị trên website là giá niêm yết chính thức của Công ty TNHH FUWA Biotech (đã bao gồm thuế GTGT theo quy định hiện hành).',
         ],
         bullets: [
-          'Tặng ngay voucher giảm 5% cho đơn hàng đầu tiên khi đăng ký tài khoản mới.',
-          'Miễn phí vận chuyển toàn quốc cho đơn hàng có tổng thanh toán từ 1.500.000đ trở lên.',
+          'Tự động giảm 15% khi mua từ 3 sản phẩm thuộc nhóm Vệ sinh hàng ngày.',
+          'Nhập mã FUWA10 khi đặt hàng để được giảm thêm 10% (áp dụng cộng dồn sau ưu đãi 15%).',
           'Các chương trình Combo Deal và Special Offers được áp dụng rõ thời hạn hiển thị trên website.',
         ],
       },
@@ -258,7 +256,7 @@ export const POLICY_PAGES: Record<PolicyRouteSlug, PolicyPage> = {
         ],
         bullets: [
           'Giấy chứng nhận ĐKKD số: 2802609826 do Phòng Đăng ký kinh doanh — Sở Kế hoạch & Đầu tư Tỉnh Thanh Hóa cấp.',
-          'Nhà máy sản xuất: Khu công nghiệp Lễ Môn, TP. Thanh Hóa.',
+          'Nhà máy sản xuất: TĐS 1618, Cụm CN Đông Tiến, P. Đông Sơn, T. Thanh Hóa.',
           'Hotline hỗ trợ pháp lý & CSKH: 0326.891.257.',
         ],
       },

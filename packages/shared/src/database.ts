@@ -19,6 +19,14 @@ type ProductRow = ProductSummary & {
   image_path: string | null;
   ingredients: string;
   instructions: string;
+  gallery_paths?: string[];
+  function_codes?: string[];
+  sold_label?: string;
+  rating?: number;
+  review_count?: number;
+  highlights?: string[];
+  is_best_seller?: boolean;
+  faqs?: Array<{ question: string; answer: string }>;
 };
 type VariantRow = {
   id: string;
@@ -26,6 +34,26 @@ type VariantRow = {
   name: string;
   available: boolean;
   price: number | null;
+  original_price?: number | null;
+  volume?: string;
+  scent?: string;
+};
+type ProductReviewRow = {
+  id: string;
+  product_id: string;
+  reviewer_name: string;
+  rating: number;
+  title: string;
+  body: string;
+  created_at: string;
+};
+type ProductQuestionRow = {
+  id: string;
+  product_id: string;
+  asker_name: string;
+  question: string;
+  answer: string;
+  created_at: string;
 };
 type FormAttemptRow = {
   data_scope: DataScope;
@@ -88,6 +116,10 @@ export type PublishedEntry = {
   position: number;
   published: boolean;
   updated_at: string;
+  tags?: string[];
+  read_time_minutes?: number;
+  author?: string;
+  published_label?: string;
 };
 type AnalyticsRow = {
   data_scope: DataScope;
@@ -118,7 +150,18 @@ export type Database = {
         | 'ingredients'
         | 'instructions'
       >;
-      product_variants: Table<VariantRow, 'id' | 'available' | 'price'>;
+      product_variants: Table<
+        VariantRow,
+        'id' | 'available' | 'price' | 'original_price' | 'volume' | 'scent'
+      >;
+      product_reviews: Table<
+        ProductReviewRow,
+        'id' | 'rating' | 'title' | 'created_at'
+      >;
+      product_questions: Table<
+        ProductQuestionRow,
+        'id' | 'answer' | 'created_at'
+      >;
       admin_roles: Table<{ name: string }>;
       admin_role_permissions: Table<{ role_name: string; permission: string }>;
       admin_user_roles: Table<{ user_id: string; role_name: string }>;
@@ -178,6 +221,27 @@ export type Database = {
           locked: boolean;
           roles: string[];
         }[];
+      };
+      admin_roles_list: {
+        Args: Record<never, never>;
+        Returns: {
+          name: string;
+          label: string;
+          permissions: string[];
+          member_count: number;
+        }[];
+      };
+      save_admin_role: {
+        Args: {
+          target_name: string;
+          display_label: string;
+          granted_permissions: string[];
+        };
+        Returns: boolean;
+      };
+      delete_admin_role: {
+        Args: { target_name: string };
+        Returns: boolean;
       };
       set_admin_access: {
         Args: {

@@ -49,10 +49,20 @@ export const publishedEntries = cache(
 export async function cmsMetadata(
   path: string,
   fallback: Metadata,
+  alternatePaths: string[] = [],
 ): Promise<Metadata> {
-  const route = path.replace(/\/$/, '') || '/';
-  const find = (rows: PublishedEntry[]) =>
-    rows.find((e) => (e.path.replace(/\/$/, '') || '/') === route);
+  const normalize = (value: string) => value.replace(/\/$/, '') || '/';
+  const candidates = Array.from(
+    new Set([path, ...alternatePaths].filter(Boolean).map(normalize)),
+  );
+  const route = candidates[0] ?? '/';
+  const find = (rows: PublishedEntry[]) => {
+    for (const candidate of candidates) {
+      const match = rows.find((e) => normalize(e.path) === candidate);
+      if (match) return match;
+    }
+    return undefined;
+  };
   const entry =
     find(await publishedEntries('seo')) ??
     find(

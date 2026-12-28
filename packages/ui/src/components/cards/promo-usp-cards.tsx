@@ -50,7 +50,7 @@ export function PromoCouponBanner({
       style={{
         backgroundImage:
           tone === 'yellow'
-            ? 'linear-gradient(120deg, #552c2d 0%, #c99912 52%, #f9cc26 100%)'
+            ? 'linear-gradient(120deg, var(--color-brand-brown), var(--color-brand-yellow))'
             : 'var(--gradient-cta-promo)',
       }}
     >
@@ -71,7 +71,7 @@ export function PromoCouponBanner({
         {highlight}
       </p>
       {caption && (
-        <p className="mt-2 rounded-full bg-black/15 px-4 py-1 text-xs font-semibold text-white sm:text-sm">
+        <p className="mt-2 rounded-full bg-[var(--color-brand-brown)]/15 px-4 py-1 text-xs font-semibold text-white sm:text-sm">
           {caption}
         </p>
       )}

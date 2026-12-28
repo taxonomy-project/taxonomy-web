@@ -84,7 +84,9 @@ export default async function OrderDetail({
             {orderTime.format(new Date(order.created_at))}
           </time>
         </p>
-        <p className="mt-1 text-xs text-zinc-600">ID · {order.id}</p>
+        <p className="mt-1 text-xs text-[var(--color-text-body)]">
+          ID · {order.id}
+        </p>
       </div>
       <div className="grid gap-5 xl:grid-cols-2">
         <section className="admin-panel space-y-4">

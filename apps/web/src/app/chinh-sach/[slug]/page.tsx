@@ -2,7 +2,9 @@ import { cmsMetadata } from '@/lib/cms';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { FuwaButton, SectionHeading, SubNavBar } from '@taxonomy/ui';
+import { fuwaButtonClasses, SectionHeading, SubNavBar } from '@taxonomy/ui';
+import { PageTracking } from '@/features/analytics/tracking';
+import { analyticsEnabled } from '@/lib/supabase';
 import { getPolicyBySlug } from '@/data/repositories/content';
 import { SUPPORT_SUB_NAV_ITEMS } from '@/data/support';
 import { SupportPromoBanner } from '@/features/support/contact-form-client';
@@ -41,6 +43,7 @@ export default async function PolicySlugPage({ params }: PolicySlugPageProps) {
 
   return (
     <div className="w-full">
+      {analyticsEnabled() && <PageTracking page="content" />}
       <SubNavBar
         items={SUPPORT_SUB_NAV_ITEMS}
         activeKey={policy.slug}
@@ -50,6 +53,7 @@ export default async function PolicySlugPage({ params }: PolicySlugPageProps) {
       <section className="mx-auto max-w-4xl space-y-10 px-4 py-12 sm:px-8 lg:py-16">
         <div className="space-y-4 border-b border-[var(--color-border-subtle)] pb-8">
           <SectionHeading
+            as="h1"
             variant="accent-bar"
             title={policy.title}
             subtitle={policy.subtitle}
@@ -118,10 +122,14 @@ export default async function PolicySlugPage({ params }: PolicySlugPageProps) {
               liên hệ.
             </p>
           </div>
-          <Link href={ROUTES.CONTACT}>
-            <FuwaButton variant="solid-green" size="sm">
-              ĐẾN TRANG LIÊN HỆ
-            </FuwaButton>
+          <Link
+            href={ROUTES.CONTACT}
+            className={fuwaButtonClasses({
+              variant: 'solid-green',
+              size: 'sm',
+            })}
+          >
+            ĐẾN TRANG LIÊN HỆ
           </Link>
         </div>
       </section>

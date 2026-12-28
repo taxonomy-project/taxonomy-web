@@ -72,7 +72,7 @@ export function PressQuoteSlider({
         <p className="text-xs font-extrabold tracking-widest text-[var(--color-brand-green)] uppercase">
           Báo chí nói về FUWA3E
         </p>
-        <blockquote className="min-h-[96px] text-lg font-bold leading-relaxed text-[var(--color-brand-yellow-hover)] sm:text-2xl">
+        <blockquote className="min-h-[96px] text-lg font-bold leading-relaxed text-[var(--color-brand-brown)] sm:text-2xl">
           “{current.quote}”
         </blockquote>
         <p className="text-base font-extrabold text-[var(--color-brand-brown)]">

@@ -9,15 +9,23 @@ export interface BreadcrumbItem {
 
 export interface BreadcrumbProps {
   items: BreadcrumbItem[];
+  tone?: 'default' | 'light';
   className?: string;
 }
 
-export function Breadcrumb({ items, className }: BreadcrumbProps) {
+export function Breadcrumb({
+  items,
+  tone = 'default',
+  className,
+}: BreadcrumbProps) {
+  const isLight = tone === 'light';
   return (
     <nav
       aria-label="Breadcrumb"
       className={cn(
         'flex flex-wrap items-center gap-2 text-sm font-semibold sm:text-base',
+        isLight &&
+          'inline-flex rounded-full bg-[var(--color-brand-brown)]/45 px-3.5 py-1 backdrop-blur-xs',
         className,
       )}
     >
@@ -31,7 +39,9 @@ export function Breadcrumb({ items, className }: BreadcrumbProps) {
             {idx > 0 && (
               <span
                 aria-hidden="true"
-                className="text-[var(--color-text-muted)]"
+                className={
+                  isLight ? 'text-white/75' : 'text-[var(--color-text-muted)]'
+                }
               >
                 &gt;
               </span>
@@ -39,7 +49,11 @@ export function Breadcrumb({ items, className }: BreadcrumbProps) {
             {item.href && !isLast ? (
               <a
                 href={item.href}
-                className="text-[var(--color-brand-green)] transition hover:underline"
+                className={
+                  isLight
+                    ? 'text-white/95 transition hover:text-white hover:underline'
+                    : 'text-[var(--color-brand-green)] transition hover:underline'
+                }
               >
                 {item.label}
               </a>
@@ -47,9 +61,13 @@ export function Breadcrumb({ items, className }: BreadcrumbProps) {
               <span
                 aria-current={isLast ? 'page' : undefined}
                 className={
-                  isLast
-                    ? 'text-[var(--color-brand-brown)]'
-                    : 'text-[var(--color-brand-green)]'
+                  isLight
+                    ? isLast
+                      ? 'text-[var(--color-brand-yellow)]'
+                      : 'text-white/90'
+                    : isLast
+                      ? 'text-[var(--color-brand-brown)]'
+                      : 'text-[var(--color-brand-green)]'
                 }
               >
                 {item.label}

@@ -1,7 +1,9 @@
 'use client';
+import { normalizeSearchText } from '@/lib/normalize-search-text';
 import { useRef, useState } from 'react';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import {
+  DEFAULT_FUNCTION_GROUPS,
   DEFAULT_PRICE_OPTIONS,
   FuwaButton,
   ProductFilterOverlay,
@@ -16,6 +18,8 @@ function toggle(values: string[], code: string) {
     : [...values, code];
 }
 
+const ALL_FUNC_OPTIONS = DEFAULT_FUNCTION_GROUPS.flatMap((g) => g.options);
+
 export function ProductList({
   products,
   title,
@@ -27,30 +31,71 @@ export function ProductList({
   const router = useRouter();
   const path = usePathname();
   const dialog = useRef<HTMLDialogElement>(null);
-  const applied = DEFAULT_PRICE_OPTIONS.filter(({ code }) =>
+
+  const appliedFuncs = ALL_FUNC_OPTIONS.filter(({ code }) =>
+    params
+      .getAll('func')
+      .flatMap((v) => v.split(','))
+      .includes(code),
+  );
+  const appliedPrices = DEFAULT_PRICE_OPTIONS.filter(({ code }) =>
     params
       .getAll('price')
       .flatMap((v) => v.split(','))
       .includes(code),
   );
-  const selected = applied.map((o) => o.code);
-  const [draft, setDraft] = useState<string[]>([]);
+  const selectedFuncs = appliedFuncs.map((o) => o.code);
+  const selectedPrices = appliedPrices.map((o) => o.code);
+
+  const [draftFuncs, setDraftFuncs] = useState<string[]>([]);
+  const [draftPrices, setDraftPrices] = useState<string[]>([]);
+
   function matchPrice(product: Product, code: string) {
     const variant = cheapest(product);
     return !!variant && priceRange(variant.price) === code;
   }
-  const visible = products.filter(
-    (product) =>
-      !selected.length || selected.some((code) => matchPrice(product, code)),
-  );
-  function apply(codes: string[]) {
+  function matchFunc(product: Product, code: string) {
+    return (product.functionCodes ?? []).includes(
+      code as Product['functionCodes'][number],
+    );
+  }
+
+  const term = params.get('q')?.trim().slice(0, 100);
+  const keyword = normalizeSearchText(term ?? '');
+  const tokens = keyword.split(/\s+/).filter(Boolean);
+  const matches = tokens.length
+    ? products.filter((p) => {
+        const haystack = normalizeSearchText(
+          [p.name, p.categoryLabel, ...p.variants.map((v) => v.label)].join(
+            ' ',
+          ),
+        );
+        return tokens.every((token) => haystack.includes(token));
+      })
+    : products;
+
+  const visible = matches.filter((product) => {
+    const okFunc =
+      !selectedFuncs.length ||
+      selectedFuncs.some((code) => matchFunc(product, code));
+    const okPrice =
+      !selectedPrices.length ||
+      selectedPrices.some((code) => matchPrice(product, code));
+    return okFunc && okPrice;
+  });
+
+  function apply(funcs: string[], prices: string[]) {
     const query = new URLSearchParams(params);
     query.delete('func');
     query.delete('price');
-    for (const code of codes) query.append('price', code);
+    for (const code of funcs) query.append('func', code);
+    for (const code of prices) query.append('price', code);
     router.push(query.size ? path + '?' + query : path, { scroll: false });
     dialog.current?.close();
   }
+
+  const totalFilters = selectedFuncs.length + selectedPrices.length;
+
   return (
     <section className="mx-auto max-w-[var(--container-max)] px-[var(--container-pad)] py-10 lg:py-16">
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
@@ -66,21 +111,45 @@ export function ProductList({
           variant="outline-green"
           aria-haspopup="dialog"
           onClick={() => {
-            setDraft(selected);
+            setDraftFuncs(selectedFuncs);
+            setDraftPrices(selectedPrices);
             dialog.current?.showModal();
           }}
         >
-          Bộ lọc {selected.length > 0 ? '(' + selected.length + ')' : ''}
+          Bộ lọc {totalFilters > 0 ? '(' + totalFilters + ')' : ''}
         </FuwaButton>
       </div>
-      {applied.length > 0 && (
+      {term && (
+        <button
+          className="mb-5 max-w-full wrap-anywhere text-left font-semibold underline"
+          onClick={() => {
+            const query = new URLSearchParams(params);
+            query.delete('q');
+            router.push(query.size ? path + '?' + query : path);
+          }}
+        >
+          Bỏ tìm kiếm “{term}” ×
+        </button>
+      )}
+      {totalFilters > 0 && (
         <div className="mb-6 flex flex-wrap items-center gap-3">
-          {applied.map(({ code, label }) => (
+          {appliedFuncs.map(({ code, label }) => (
+            <button
+              key={code}
+              type="button"
+              className="rounded-[var(--radius-pill)] bg-[var(--color-brand-yellow-soft)] px-4 py-2 text-sm font-semibold text-[var(--color-brand-brown)]"
+              onClick={() => apply(toggle(selectedFuncs, code), selectedPrices)}
+              aria-label={'Bỏ lọc ' + label}
+            >
+              {label} ×
+            </button>
+          ))}
+          {appliedPrices.map(({ code, label }) => (
             <button
               key={code}
               type="button"
               className="rounded-[var(--radius-pill)] bg-[var(--color-brand-green-tint)] px-4 py-2 text-sm font-semibold text-[var(--color-brand-green)]"
-              onClick={() => apply(toggle(selected, code))}
+              onClick={() => apply(selectedFuncs, toggle(selectedPrices, code))}
               aria-label={'Bỏ lọc ' + label}
             >
               {label} ×
@@ -89,23 +158,28 @@ export function ProductList({
           <button
             type="button"
             className="p-2 text-sm font-semibold underline"
-            onClick={() => apply([])}
+            onClick={() => apply([], [])}
           >
             Xóa tất cả
           </button>
         </div>
       )}
       {visible.length ? (
-        <ProductGrid key={params.toString()} products={visible} horizontal />
+        <>
+          <h2 className="sr-only">Danh sách sản phẩm</h2>
+          <ProductGrid key={params.toString()} products={visible} horizontal />
+        </>
       ) : (
         <div className="space-y-5 bg-[var(--color-bg-subtle)] px-4 py-16 text-center">
           <p>
-            {products.length
-              ? 'Không có sản phẩm phù hợp với bộ lọc này.'
-              : 'Chưa có sản phẩm đang bán.'}
+            {!matches.length && term
+              ? 'Không tìm thấy sản phẩm phù hợp.'
+              : products.length
+                ? 'Không có sản phẩm phù hợp với bộ lọc này.'
+                : 'Chưa có sản phẩm đang bán.'}
           </p>
-          {selected.length > 0 && (
-            <FuwaButton variant="solid-green" onClick={() => apply([])}>
+          {totalFilters > 0 && (
+            <FuwaButton variant="solid-green" onClick={() => apply([], [])}>
               Xóa bộ lọc
             </FuwaButton>
           )}
@@ -122,18 +196,27 @@ export function ProductList({
         <ProductFilterOverlay
           presentation="inline"
           className="max-sm:rounded-b-none! "
-          selectedFunctions={[]}
-          selectedPrices={draft}
-          functionGroups={[]}
+          selectedFunctions={draftFuncs}
+          selectedPrices={draftPrices}
+          functionGroups={DEFAULT_FUNCTION_GROUPS.map((group) => ({
+            ...group,
+            options: group.options.map((o) => ({
+              ...o,
+              count: matches.filter((p) => matchFunc(p, o.code)).length,
+            })),
+          }))}
           priceOptions={DEFAULT_PRICE_OPTIONS.map((o) => ({
             ...o,
-            count: products.filter((p) => matchPrice(p, o.code)).length,
+            count: matches.filter((p) => matchPrice(p, o.code)).length,
           }))}
-          onToggleFunction={() => {}}
-          onTogglePrice={(code) => setDraft(toggle(draft, code))}
-          onClearAll={() => setDraft([])}
+          onToggleFunction={(code) => setDraftFuncs(toggle(draftFuncs, code))}
+          onTogglePrice={(code) => setDraftPrices(toggle(draftPrices, code))}
+          onClearAll={() => {
+            setDraftFuncs([]);
+            setDraftPrices([]);
+          }}
           onClose={() => dialog.current?.close()}
-          onApply={() => apply(draft)}
+          onApply={() => apply(draftFuncs, draftPrices)}
         />
       </dialog>
     </section>

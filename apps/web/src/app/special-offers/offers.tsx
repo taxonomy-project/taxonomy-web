@@ -12,7 +12,7 @@ export function OfferBanners({ offers }: { offers: PromoBanner[] }) {
       {offers.map((offer) => (
         <Link
           key={offer.id}
-          className="block rounded-[var(--radius-xl)] transition hover:brightness-105"
+          className="block rounded-[var(--radius-xl)] transition hover:shadow-md"
           href={offer.ctaHref}
         >
           <PromoCouponBanner

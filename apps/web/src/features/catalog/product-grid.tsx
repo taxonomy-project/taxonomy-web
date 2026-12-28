@@ -3,7 +3,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { ProductCard } from '@taxonomy/ui';
-import type { CatalogProduct as Product } from './model';
+import type { DisplayCatalogProduct as Product } from './featured';
 import { useCart } from '@/features/cart/cart-context';
 import { ROUTES } from '@/lib/routes';
 import { cartInput, cheapest } from './product-choices';
@@ -47,9 +47,10 @@ export function ProductGrid({
         {products.map((product) => {
           const variant = cheapest(product);
           const href =
-            product.slug === 'tat-ca'
+            product.hrefOverride ??
+            (product.slug === 'tat-ca'
               ? ROUTES.PRODUCTS_ALL + '?product=tat-ca'
-              : ROUTES.PRODUCT_DETAIL(product.slug);
+              : ROUTES.PRODUCT_DETAIL(product.id));
           const open = () => router.push(href);
           return (
             <div
@@ -65,7 +66,8 @@ export function ProductGrid({
                 variant={horizontal ? 'horizontal' : 'vertical'}
                 name={product.name}
                 price={variant?.price ?? null}
-                soldText={product.categoryLabel}
+                originalPrice={variant?.originalPrice}
+                soldText={product.soldLabel || product.categoryLabel}
                 categoryLabel={product.categoryLabel}
                 rating={product.rating ?? null}
                 reviewCount={product.reviewCount}

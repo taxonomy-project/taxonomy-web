@@ -18,9 +18,8 @@ export async function GET(
   if (!type.success || !/^[-a-f0-9]{36}\.(jpg|png|webp)$/.test(file))
     return missing();
   const entries = await publishedEntries(type.data);
-  if (
-    !entries.some((entry) => entry.image === '/cms-image/' + kind + '/' + file)
-  )
+  const url = '/cms-image/' + kind + '/' + file;
+  if (!entries.some((entry) => entry.image === url || entry.body.includes(url)))
     return missing();
   const { data, error } = await ingestionClient()
     .storage.from('cms-images')

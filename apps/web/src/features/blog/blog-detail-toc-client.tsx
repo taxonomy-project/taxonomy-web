@@ -47,17 +47,17 @@ export function BlogDetailTocClient({
 
   if (variant === 'mobile') {
     return (
-      <details className="rounded-[var(--radius-md)] border border-[var(--color-border-subtle)] bg-[var(--color-bg-surface)] p-4 lg:hidden">
-        <summary className="cursor-pointer text-base font-bold text-[var(--color-brand-brown)]">
-          Mục lục bài viết ({headings.length} mục)
+      <details className="rounded-[var(--radius-md)] bg-[var(--color-brand-yellow-soft)] p-4 lg:hidden">
+        <summary className="cursor-pointer text-sm font-bold text-[var(--color-brand-brown)]">
+          Mục lục ({headings.length} mục)
         </summary>
         <div className="mt-3">
           <ArticleTableOfContents
-            title="Nội dung chính"
+            title="Mục lục"
             headings={headings}
             activeId={activeId}
             onSelect={handleSelect}
-            className="max-w-none border-0 p-0"
+            className="max-w-none border-0 bg-transparent p-0"
           />
         </div>
       </details>
@@ -65,12 +65,13 @@ export function BlogDetailTocClient({
   }
 
   return (
-    <div className="sticky top-28 hidden lg:block">
+    <div className="sticky top-24 hidden lg:block">
       <ArticleTableOfContents
-        title="Mục lục bài viết"
+        title="Mục lục"
         headings={headings}
         activeId={activeId}
         onSelect={handleSelect}
+        className="max-w-none border-0 bg-[var(--color-brand-yellow-soft)] shadow-xs"
       />
     </div>
   );

@@ -49,6 +49,12 @@ export async function getProduct(id: string) {
     category_id,
     ingredients,
     instructions,
+    gallery_paths,
+    function_codes,
+    sold_label,
+    highlights,
+    is_best_seller,
+    faqs,
   } = product.data;
   return {
     product: {
@@ -62,13 +68,34 @@ export async function getProduct(id: string) {
       category_id,
       ingredients: ingredients ?? '',
       instructions: instructions ?? '',
+      gallery_paths: Array.isArray(gallery_paths) ? gallery_paths : [],
+      function_codes: (Array.isArray(function_codes)
+        ? function_codes
+        : []) as Array<
+        | 'FNC-01'
+        | 'FNC-02'
+        | 'FNC-03'
+        | 'FNC-04'
+        | 'FNC-05'
+        | 'FNC-06'
+        | 'FNC-07'
+      >,
+      sold_label: sold_label ?? '',
+      highlights: Array.isArray(highlights) ? highlights : [],
+      is_best_seller: Boolean(is_best_seller),
+      faqs: Array.isArray(faqs) ? faqs : [],
     },
-    variants: variants.data.map(({ id, name, available, price }) => ({
-      id,
-      name,
-      available,
-      price: price ?? null,
-    })),
+    variants: variants.data.map(
+      ({ id, name, available, price, original_price, volume, scent }) => ({
+        id,
+        name,
+        available,
+        price: price ?? null,
+        original_price: original_price ?? null,
+        volume: volume ?? '',
+        scent: scent ?? '',
+      }),
+    ),
     image,
   };
 }

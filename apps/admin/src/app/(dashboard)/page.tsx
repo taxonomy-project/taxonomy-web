@@ -19,7 +19,7 @@ export default async function DashboardPage({
       {paths.includes('/analytics') ? (
         <AnalyticsReport params={await searchParams} overview />
       ) : (
-        <h1 className="admin-title">Tổng quan</h1>
+        <h1 className="admin-title">Tổng quan website</h1>
       )}
       {paths.includes('/orders') && <RecentOrders />}
     </div>

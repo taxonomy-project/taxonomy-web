@@ -1,5 +1,11 @@
+import type { Metadata } from 'next';
 import { Suspense } from 'react';
 import { AccountPage } from '@/features/account/account-page';
+
+export const metadata: Metadata = {
+  title: 'Tài khoản',
+  description: 'Đăng nhập hoặc đăng ký tài khoản khách hàng FUWA3E.',
+};
 
 export default function AccountRoute() {
   return (

@@ -42,4 +42,32 @@ describe('admin catalog', () => {
         false,
       );
   });
+  it('chấp nhận các trường mở rộng 001300 của sản phẩm và biến thể', () => {
+    const rich = {
+      ...draft,
+      is_best_seller: true,
+      sold_label: 'Đã bán 10k+',
+      function_codes: ['FNC-01', 'FNC-03'],
+      highlights: ['Lành tính dịu nhẹ'],
+      gallery_paths: ['/images/products/nuoc-rua-chen.webp'],
+      faqs: [{ question: 'Dùng được cho da nhạy cảm?', answer: 'Có.' }],
+      variants: [
+        {
+          name: '500ml - Hương cam',
+          price: 89000,
+          original_price: 105000,
+          volume: '500ml',
+          scent: 'Hương cam',
+          available: true,
+        },
+      ],
+    };
+    expect(productSchema.safeParse(rich).success).toBe(true);
+    expect(
+      productSchema.safeParse({
+        ...rich,
+        function_codes: ['FNC-99'],
+      }).success,
+    ).toBe(false);
+  });
 });

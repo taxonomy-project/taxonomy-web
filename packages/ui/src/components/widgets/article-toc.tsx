@@ -29,9 +29,9 @@ export function ArticleTableOfContents({
         className,
       )}
     >
-      <h3 className="border-b border-[var(--color-brand-green)]/50 pb-3 text-lg font-bold text-[var(--color-brand-brown)]">
+      <h2 className="border-b border-[var(--color-brand-green)]/50 pb-3 text-lg font-bold text-[var(--color-brand-brown)]">
         {title}
-      </h3>
+      </h2>
       <ul className="mt-3.5 space-y-2.5">
         {headings.map((item) => {
           const isActive = item.id === activeId;

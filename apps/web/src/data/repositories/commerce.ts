@@ -71,8 +71,37 @@ export const getCatalog = cache(async () => {
   }
 });
 
-export async function getProductBySlug(slug: string) {
-  return (await getCatalog()).products.find((p) => p.slug === slug);
+export async function getProductBySlug(slugOrId: string) {
+  const { products } = await getCatalog();
+  return (
+    products.find((p) => p.id === slugOrId) ??
+    products.find((p) => p.slug === slugOrId)
+  );
+}
+export async function getProductFeedback(productId: string) {
+  try {
+    const client = catalogClient();
+    const [reviewsRes, questionsRes] = await Promise.all([
+      client
+        .from('product_reviews')
+        .select('id,reviewer_name,rating,title,body,created_at')
+        .eq('product_id', productId)
+        .order('created_at', { ascending: false })
+        .limit(20),
+      client
+        .from('product_questions')
+        .select('id,asker_name,question,answer,created_at')
+        .eq('product_id', productId)
+        .order('created_at', { ascending: false })
+        .limit(20),
+    ]);
+    return {
+      reviews: reviewsRes.error ? [] : (reviewsRes.data ?? []),
+      questions: questionsRes.error ? [] : (questionsRes.data ?? []),
+    };
+  } catch {
+    return { reviews: [], questions: [] };
+  }
 }
 export async function listProducts(category = 'tat-ca') {
   const { products } = await getCatalog();

@@ -1,7 +1,8 @@
 import type { ReactNode } from 'react';
 import { getCatalog } from '@/data/repositories/commerce';
+import { cheapest } from '@/features/catalog/product-choices';
 import { availableOffers } from '@/data/promotions';
-import { ROUTES } from '@/lib/routes';
+import { ROUTES, PRODUCT_CATEGORY_SLUGS } from '@/lib/routes';
 import { publishedEntries } from '@/lib/cms';
 import { menuGroups } from './menu-groups';
 import { WebShellClient } from './web-shell-client';
@@ -13,25 +14,48 @@ export async function WebShell({ children }: { children: ReactNode }) {
     getCatalog(),
   ]);
   const entries = [...pages, ...menu];
+  const order = new Map<string, number>(
+    PRODUCT_CATEGORY_SLUGS.map((key, i) => [key, i]),
+  );
+  const sorted = [...categories].sort(
+    (a, b) => (order.get(a.key) ?? 99) - (order.get(b.key) ?? 99),
+  );
+  const featured = products.find(
+    (p) => p.imageUrl && /^nước rửa chén\b/iu.test(p.name) && cheapest(p),
+  );
   const productMenu = {
+    highlights:
+      featured?.imageUrl && sorted.length === 3
+        ? [
+            {
+              label: featured.name,
+              href:
+                featured.slug === 'tat-ca'
+                  ? ROUTES.PRODUCTS_ALL + '?product=tat-ca'
+                  : ROUTES.PRODUCT_DETAIL(featured.id),
+              imageUrl: featured.imageUrl,
+              price: cheapest(featured)?.price,
+            },
+          ]
+        : [],
     key: 'products',
     label: 'Sản phẩm',
     href: ROUTES.PRODUCTS,
-    columns: categories.map(({ key, label, href }) => ({
+    columns: sorted.map(({ key, label, href }) => ({
       title: label,
       href,
       items: products
         .filter((item) => item.category === key)
         .slice(0, 5)
         .map((item) => ({
-          label: item.name,
+          label: item.name.replace(/\bfuwa3e\b/gi, 'FUWA3E'),
           href:
             item.slug === 'tat-ca'
               ? ROUTES.PRODUCTS_ALL + '?product=tat-ca'
-              : ROUTES.PRODUCT_DETAIL(item.slug),
+              : ROUTES.PRODUCT_DETAIL(item.id),
         })),
     })),
-    footerLink: { label: 'Xem tất cả sản phẩm', href: ROUTES.PRODUCTS_ALL },
+    footerLink: { label: 'Tất cả sản phẩm', href: ROUTES.PRODUCTS_ALL },
   };
   const announcements: string[] = availableOffers(products).map((offer) =>
     offer.id === 'daily'

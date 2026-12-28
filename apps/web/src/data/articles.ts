@@ -5,10 +5,7 @@ import type {
   ArticleHeading,
   ArticleSubcategorySlug,
 } from './types';
-import {
-  createPlaceholderImage,
-  type PlaceholderTone,
-} from '../lib/placeholder-image';
+import { BLOG_IMAGES } from './blog-images.generated';
 import { ROUTES, type BlogCategoryRouteSlug } from '../lib/routes';
 
 export interface BlogCategoryCardMeta {
@@ -72,13 +69,7 @@ export const BLOG_CATEGORY_CARDS: BlogCategoryCardMeta[] = [
     description:
       'Trọn bộ 32 bài cẩm nang, mẹo vệ sinh xanh và tin tức cập nhật mới nhất từ cộng đồng FUWA3E.',
     href: ROUTES.BLOG_ALL,
-    imageUrl: createPlaceholderImage({
-      label: 'Tất cả 32 bài viết',
-      subtitle: 'Kho kiến thức sống xanh',
-      width: 720,
-      height: 360,
-      tone: 'yellow',
-    }),
+    imageUrl: '/images/home/blog-illustration-1.webp',
   },
   {
     slug: 'cam-nang',
@@ -86,13 +77,8 @@ export const BLOG_CATEGORY_CARDS: BlogCategoryCardMeta[] = [
     description:
       'Hướng dẫn đọc bảng thành phần, phân biệt tẩy rửa sinh học và đánh giá an toàn chuẩn khoa học.',
     href: ROUTES.BLOG_CATEGORY('cam-nang'),
-    imageUrl: createPlaceholderImage({
-      label: 'Cẩm nang sản phẩm tẩy rửa',
-      subtitle: '12 bài chuyên sâu',
-      width: 720,
-      height: 360,
-      tone: 'green',
-    }),
+    imageUrl:
+      '/images/blog/thumbs/cach-doc-nhan-thanh-phan-san-pham-fuwa3e-bio-chuan-xac.webp',
   },
   {
     slug: 'meo-vat',
@@ -100,13 +86,8 @@ export const BLOG_CATEGORY_CARDS: BlogCategoryCardMeta[] = [
     description:
       '18 bí quyết thực tế giữ gian bếp sạch mùi, sàn nhà sáng bóng và quần áo bền đẹp không hóa chất.',
     href: ROUTES.BLOG_CATEGORY('meo-vat'),
-    imageUrl: createPlaceholderImage({
-      label: 'Mẹo vệ sinh nhà cửa',
-      subtitle: '18 mẹo ứng dụng ngay',
-      width: 720,
-      height: 360,
-      tone: 'cream',
-    }),
+    imageUrl:
+      '/images/blog/thumbs/nuoc-lau-san-sinh-hoc-giai-phap-lam-sach-an-toan-cho-ca-gia-dinh.webp',
   },
   {
     slug: 'tin-tuc',
@@ -114,13 +95,7 @@ export const BLOG_CATEGORY_CARDS: BlogCategoryCardMeta[] = [
     description:
       'Cập nhật hành trình tái sinh vỏ dứa, mở rộng hơn 200 trạm Refill và các hoạt động vì cộng đồng.',
     href: ROUTES.BLOG_CATEGORY('tin-tuc'),
-    imageUrl: createPlaceholderImage({
-      label: 'Tin tức - Sự kiện',
-      subtitle: 'Hành trình FUWA3E',
-      width: 720,
-      height: 360,
-      tone: 'yellow',
-    }),
+    imageUrl: '/images/home/blog-illustration-2.webp',
   },
 ];
 
@@ -149,16 +124,23 @@ const SUBCATEGORY_LABEL_MAP: Record<ArticleSubcategorySlug, string> = {
   'tin-tuc-su-kien': 'Tin tức - Sự kiện',
 };
 
-const CATEGORY_TONE_MAP: Record<ArticleCategorySlug, PlaceholderTone> = {
-  'cam-nang': 'green',
-  'meo-vat': 'yellow',
-  'tin-tuc': 'cream',
-};
-
 function buildArticle(seed: RawArticleSeed): Article {
   const categoryLabel = BLOG_CATEGORY_LABELS[seed.category];
   const subcategoryLabel = SUBCATEGORY_LABEL_MAP[seed.subcategory];
-  const tone = CATEGORY_TONE_MAP[seed.category];
+  const media = BLOG_IMAGES[seed.slug] ?? {
+    thumb: '/images/home/blog-illustration-1.webp',
+    body: [],
+  };
+  const bodyPhotos = media.body.length > 0 ? media.body : [media.thumb];
+  const makeImageBlock = (src: string, idx: number): ArticleContentBlock => ({
+    type: 'image',
+    src,
+    alt: `${seed.title} — Hình ${idx + 1}`,
+    caption:
+      idx === 0
+        ? `Minh họa chủ đề ${seed.focusTopic} theo chuẩn an toàn sinh học FUWA3E.`
+        : `Hình ảnh thực tế bổ sung cho chủ đề ${seed.focusTopic} (${idx + 1}/${bodyPhotos.length}).`,
+  });
 
   const headings: ArticleHeading[] = [
     {
@@ -199,18 +181,7 @@ function buildArticle(seed: RawArticleSeed): Article {
       type: 'paragraph',
       text: `Trong sinh hoạt hằng ngày, các sản phẩm tẩy rửa tiếp xúc trực tiếp với da tay, bề mặt ăn uống, sàn nhà và quần áo của cả gia đình. Hiểu rõ bản chất của ${seed.focusTopic} giúp bạn tránh chọn nhầm chế phẩm chứa hóa chất tổng hợp nồng độ cao gây khô da hoặc tồn dư mùi khó chịu.`,
     },
-    {
-      type: 'image',
-      src: createPlaceholderImage({
-        label: seed.title,
-        subtitle: `${subcategoryLabel} • FUWA3E`,
-        width: 960,
-        height: 540,
-        tone,
-      }),
-      alt: seed.title,
-      caption: `Minh họa chủ đề ${seed.focusTopic} theo chuẩn an toàn sinh học FUWA3E.`,
-    },
+    makeImageBlock(bodyPhotos[0], 0),
     {
       type: 'heading',
       id: 'phan-tich-chi-tiet',
@@ -225,6 +196,7 @@ function buildArticle(seed: RawArticleSeed): Article {
       type: 'list',
       items: seed.keyPoints,
     },
+    ...(bodyPhotos[1] ? [makeImageBlock(bodyPhotos[1], 1)] : []),
     {
       type: 'heading',
       id: 'luu-y-thuc-te',
@@ -245,6 +217,9 @@ function buildArticle(seed: RawArticleSeed): Article {
       type: 'list',
       items: seed.practicalTips,
     },
+    ...bodyPhotos
+      .slice(2)
+      .map((src, extraIdx) => makeImageBlock(src, extraIdx + 2)),
     {
       type: 'callout',
       title: 'Lưu ý từ chuyên gia FUWA3E',
@@ -274,13 +249,7 @@ function buildArticle(seed: RawArticleSeed): Article {
     author: 'Ban Biên Tập FUWA3E',
     publishedAt: seed.publishedAt,
     readTimeMinutes: seed.readTimeMinutes,
-    imageUrl: createPlaceholderImage({
-      label: seed.title,
-      subtitle: `${subcategoryLabel} • ${seed.publishedAt}`,
-      width: 800,
-      height: 640,
-      tone,
-    }),
+    imageUrl: media.thumb,
     isFeatured: seed.isFeatured,
     headings,
     blocks,
@@ -906,15 +875,15 @@ const RAW_ARTICLE_SEEDS: RawArticleSeed[] = [
   },
   {
     id: 'art-gg-06',
-    slug: 'cach-giat-quan-ao-tre-em-bang-nuoc-giat-sinh-hoc-an-toan-cho-da-be',
-    title: 'Cách giặt quần áo trẻ em bằng nước giặt sinh học an toàn cho da bé',
+    slug: 'nuoc-giat-sinh-hoc-la-gi-cong-dung-cua-nuoc-giat-sinh-hoc',
+    title: 'Nước giặt sinh học là gì? Công dụng của nước giặt sinh học',
     category: 'meo-vat',
     subcategory: 'meo-giat-giu',
     publishedAt: '26/10/2026',
-    readTimeMinutes: 4,
+    readTimeMinutes: 5,
     excerpt:
-      'Làn da trẻ sơ sinh và trẻ nhỏ mỏng manh gấp nhiều lần người lớn. Hướng dẫn quy trình giặt đồ cho bé sạch vết sữa, thức ăn mà không gây kích ứng.',
-    focusTopic: 'giặt quần áo trẻ em an toàn bằng nước giặt sinh học',
+      'Tìm hiểu bản chất nước giặt sinh học lên men từ vỏ dứa Eco-Enzyme, cơ chế phân cắt vết bẩn tự nhiên và công dụng vượt trội trong chăm sóc quần áo an toàn cho cả gia đình.',
+    focusTopic: 'nước giặt sinh học và công dụng vượt trội',
     keyPoints: [
       'Chọn nước giặt không chất tẩy quang học, không hương liệu nhân tạo và dễ xả sạch hoàn toàn.',
       'Enzyme Protease trong nước giặt FUWA3E xử lý vết sữa trớ và đồ ăn dặm hiệu quả mà vẫn giữ cotton mềm mại.',

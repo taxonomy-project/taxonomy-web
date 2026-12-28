@@ -1,8 +1,13 @@
 'use client';
 
-import Link from 'next/link';
 import { useState, type FormEvent } from 'react';
-import { FuwaButton, PillInput, PillTextarea } from '@taxonomy/ui';
+import {
+  FuwaButton,
+  fuwaButtonClasses,
+  PillInput,
+  PillTextarea,
+} from '@taxonomy/ui';
+import { TrackedLink } from '@/features/analytics/tracking';
 import { contactFormSchema, submitContact } from '@/data/repositories/content';
 import { ROUTES } from '@/lib/routes';
 
@@ -193,16 +198,23 @@ export function SupportPromoBanner() {
             Khám phá ưu đãi dành riêng cho bạn
           </h2>
           <p className="text-sm text-[var(--color-text-body)] sm:text-base">
-            Tiết kiệm ngay cùng các gói Combo Nhà Bếp Xanh, voucher 5% cho đơn
-            hàng đầu tiên và miễn phí vận chuyển từ 1.500.000đ.
+            Nhập mã FUWA10 giảm 10% khi đặt hàng và tự động giảm thêm 15% khi
+            mua từ 3 sản phẩm nhóm Vệ sinh hàng ngày.
           </p>
         </div>
 
-        <Link href={ROUTES.SPECIAL_OFFERS} className="shrink-0">
-          <FuwaButton variant="gradient-lg" size="lg">
-            KHÁM PHÁ ƯU ĐÃI
-          </FuwaButton>
-        </Link>
+        <TrackedLink
+          ctaId="explore"
+          href={ROUTES.SPECIAL_OFFERS}
+          className={fuwaButtonClasses({
+            variant: 'gradient-lg',
+            size: 'lg',
+            className: 'shrink-0',
+          })}
+          style={{ backgroundImage: 'var(--gradient-cta-promo)' }}
+        >
+          KHÁM PHÁ ƯU ĐÃI
+        </TrackedLink>
       </div>
     </section>
   );

@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { TrackedLink } from '@/features/analytics/tracking';
 import { ROUTES } from '@/lib/routes';
 
 export default function NotFound() {
@@ -20,12 +21,13 @@ export default function NotFound() {
         >
           VỀ TRANG CHỦ
         </Link>
-        <Link
+        <TrackedLink
+          ctaId="explore"
           href={ROUTES.PRODUCTS}
           className="inline-flex items-center justify-center rounded-[var(--radius-sm)] border-2 border-[var(--color-brand-green)] px-6 py-3 text-sm font-bold text-[var(--color-brand-green)] transition hover:bg-[var(--color-brand-green)] hover:text-white"
         >
           KHÁM PHÁ SẢN PHẨM
-        </Link>
+        </TrackedLink>
       </div>
     </section>
   );
