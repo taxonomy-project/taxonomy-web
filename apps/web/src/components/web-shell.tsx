@@ -32,7 +32,7 @@ export async function WebShell({ children }: { children: ReactNode }) {
               href:
                 featured.slug === 'tat-ca'
                   ? ROUTES.PRODUCTS_ALL + '?product=tat-ca'
-                  : ROUTES.PRODUCT_DETAIL(featured.slug),
+                  : ROUTES.PRODUCT_DETAIL(featured.id),
               imageUrl: featured.imageUrl,
               price: cheapest(featured)?.price,
             },
@@ -52,7 +52,7 @@ export async function WebShell({ children }: { children: ReactNode }) {
           href:
             item.slug === 'tat-ca'
               ? ROUTES.PRODUCTS_ALL + '?product=tat-ca'
-              : ROUTES.PRODUCT_DETAIL(item.slug),
+              : ROUTES.PRODUCT_DETAIL(item.id),
         })),
     })),
     footerLink: { label: 'Tất cả sản phẩm', href: ROUTES.PRODUCTS_ALL },
