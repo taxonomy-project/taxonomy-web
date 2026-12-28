@@ -84,6 +84,36 @@ describe('analytics', () => {
   });
   it('validates events and rejects personal fields and forged success', () => {
     expect(analyticsEvent.safeParse(view).success).toBe(true);
+    for (const ctaId of [
+      'home-products',
+      'buy-now',
+      'learn-more',
+      'add-to-cart',
+      'quantity-change',
+      'explore',
+      'place-order',
+    ]) {
+      expect(
+        analyticsEvent.safeParse({
+          eventId: id,
+          visitorId: id,
+          sessionId: id,
+          source: 'direct',
+          name: 'cta_clicked',
+          ctaId,
+        }).success,
+      ).toBe(true);
+    }
+    expect(
+      analyticsEvent.safeParse({
+        eventId: id,
+        visitorId: id,
+        sessionId: id,
+        source: 'direct',
+        name: 'cta_clicked',
+        ctaId: 'unknown-cta',
+      }).success,
+    ).toBe(false);
     expect(
       analyticsEvent.safeParse({ ...view, email: 'x@example.com' }).success,
     ).toBe(false);
