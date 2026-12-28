@@ -145,7 +145,7 @@ export const DEFAULT_NAV_ITEMS: NavItem[] = [
           { label: 'Lịch sử phát triển', href: '/ve-fuwa3e/lich-su' },
           {
             label: 'CAM KẾT PHÁT TRIỂN BỀN VỮNG',
-            href: '/ve-fuwa3e/tam-nhin#cam-ket',
+            href: '/ve-fuwa3e/trach-nhiem',
             heading: true,
           },
         ],
@@ -169,7 +169,7 @@ export const DEFAULT_NAV_ITEMS: NavItem[] = [
           { label: 'Quy trình lên men', href: '/eco-enzyme/quy-trinh' },
           {
             label: 'Phân hủy sinh học',
-            href: '/eco-enzyme/khoi-nguon#phan-huy-sinh-hoc',
+            href: '/eco-enzyme/phan-huy',
           },
         ],
       },
@@ -417,9 +417,11 @@ export function SiteNavbar({
           className={cn(
             'inline-flex items-center px-2.5 py-2 text-[clamp(0.875rem,1.16cqw,1.375rem)] font-extrabold whitespace-nowrap transition-colors',
             item.href === '/special-offers'
-              ? 'bg-[var(--color-brand-yellow)] text-white hover:bg-white hover:text-[var(--color-brand-yellow)] hover:ring-2 hover:ring-[var(--color-brand-yellow)]'
+              ? isActive
+                ? 'bg-white text-[var(--color-brand-yellow)] ring-2 ring-[var(--color-brand-yellow)]'
+                : 'bg-[var(--color-brand-yellow)] text-white hover:bg-white hover:text-[var(--color-brand-yellow)] hover:ring-2 hover:ring-[var(--color-brand-yellow)]'
               : isActive
-                ? 'text-[var(--color-brand-brown)] underline decoration-[var(--color-brand-yellow)] decoration-2 underline-offset-8'
+                ? 'text-[var(--color-brand-green)] underline decoration-[var(--color-brand-green)] decoration-2 underline-offset-8'
                 : isHoveredOpen
                   ? 'bg-[var(--color-brand-yellow-soft)] text-[var(--color-brand-green)]'
                   : 'text-[var(--color-brand-brown)] hover:bg-[var(--color-brand-yellow-soft)]/70 hover:text-[var(--color-brand-green)]',
@@ -881,8 +883,12 @@ export function SiteNavbar({
                       className={cn(
                         'block flex-1 rounded-[var(--radius-sm)] px-3 py-2 text-sm font-extrabold transition-colors duration-150',
                         activeKey === item.key
-                          ? 'bg-[var(--color-brand-yellow)] text-white'
-                          : 'text-[var(--color-brand-brown)] hover:bg-[var(--color-brand-yellow-soft)]',
+                          ? item.href === '/special-offers'
+                            ? 'bg-white text-[var(--color-brand-yellow)] ring-2 ring-[var(--color-brand-yellow)]'
+                            : 'bg-[var(--color-brand-green)] text-white'
+                          : item.href === '/special-offers'
+                            ? 'bg-[var(--color-brand-yellow)] text-white hover:bg-white hover:text-[var(--color-brand-yellow)] hover:ring-2 hover:ring-[var(--color-brand-yellow)]'
+                            : 'text-[var(--color-brand-brown)] hover:bg-[var(--color-brand-yellow-soft)]',
                       )}
                     >
                       {item.label}
