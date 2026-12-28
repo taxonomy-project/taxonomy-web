@@ -15,6 +15,7 @@ const palette = {
   'brand-green-light': 'A9CB87',
   'bg-surface': 'FFFFFF',
   'bg-subtle': 'F5F5F5',
+  sale: 'FF383C',
 };
 it('binds each Figma color to the approved role', () => {
   const css = readFileSync(join(root, 'packages/ui/src/tokens.css'), 'utf8');
