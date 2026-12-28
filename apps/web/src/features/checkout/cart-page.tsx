@@ -8,15 +8,28 @@ import {
   FuwaCheckbox,
   SectionHeading,
 } from '@taxonomy/ui';
+import {
+  PageTracking,
+  useAnalyticsEnabled,
+  useTrackCta,
+} from '@/features/analytics/tracking';
 import { useCart } from '@/features/cart/cart-context';
 import { ROUTES } from '@/lib/routes';
 
 export function CartPage() {
   const cart = useCart();
   const router = useRouter();
+  const trackingEnabled = useAnalyticsEnabled();
+  const trackCta = useTrackCta();
   return (
     <section className="mx-auto max-w-[var(--container-max)] px-[var(--container-pad)] py-12">
-      <SectionHeading title="Giỏ hàng" variant="accent-bar" className="mb-8" />
+      {trackingEnabled && <PageTracking page="cart" />}
+      <SectionHeading
+        as="h1"
+        title="Giỏ hàng"
+        variant="accent-bar"
+        className="mb-8"
+      />
       {!cart.hydrated ? (
         <p role="status">Đang tải giỏ hàng…</p>
       ) : !cart.items.length ? (
@@ -24,7 +37,10 @@ export function CartPage() {
           <p>Giỏ hàng của bạn đang trống.</p>
           <FuwaButton
             variant="solid-green"
-            onClick={() => router.push(ROUTES.PRODUCTS_ALL)}
+            onClick={() => {
+              trackCta('explore');
+              router.push(ROUTES.PRODUCTS_ALL);
+            }}
           >
             Khám phá sản phẩm
           </FuwaButton>
@@ -60,6 +76,7 @@ export function CartPage() {
               >
                 <CartItemRow
                   name={item.name}
+                  href={ROUTES.PRODUCT_DETAIL(item.productId)}
                   variantLabel={item.variantLabel}
                   imageUrl={item.imageUrl}
                   quantity={item.quantity}
@@ -70,34 +87,40 @@ export function CartPage() {
                   onCheckChange={(checked) =>
                     cart.toggleSelect(item.key, checked)
                   }
-                  onQuantityChange={(qty) => cart.updateQty(item.key, qty)}
+                  onQuantityChange={(qty) => {
+                    if (qty !== item.quantity) trackCta('quantity-change');
+                    cart.updateQty(item.key, qty);
+                  }}
                   onRemove={() => cart.removeItem(item.key)}
                 />
               </li>
             ))}
           </ul>
-          <div className="sticky bottom-0 z-10 flex flex-wrap items-center justify-between gap-4 rounded-t-[var(--radius-lg)] bg-[var(--color-bg-surface)] p-5 shadow-[var(--shadow-sticky-bottom)] sm:p-8">
+          <div className="sticky bottom-0 z-10 flex flex-wrap items-center justify-between gap-4 rounded-[var(--radius-lg)] bg-[var(--color-brand-yellow-soft)] p-5 shadow-[var(--shadow-sticky-bottom)] sm:p-8">
             <div aria-live="polite">
               <p className="font-bold text-[var(--color-brand-brown)]">
-                TỔNG CỘNG ({cart.selectedCount} sản phẩm){' '}
-                <span className="inline-block text-xl text-[var(--color-brand-green)] sm:text-2xl">
+                TỔNG CỘNG ({cart.selectedCount} sản phẩm):{' '}
+                <span className="inline-block text-xl font-black text-[var(--color-sale)] sm:text-2xl">
                   {formatVnd(cart.selectedSubtotal)}
                 </span>
               </p>
-              <p className="mt-1 text-sm">
+              <p className="mt-1 text-sm text-[var(--color-text-secondary)]">
                 {cart.selectedCount
-                  ? 'Tiết kiệm ' + formatVnd(cart.selectedSavings)
+                  ? 'Tiết kiệm: ' + formatVnd(cart.selectedSavings)
                   : 'Chọn sản phẩm để tiếp tục.'}
               </p>
             </div>
             <FuwaButton
-              variant="gradient-lg"
+              variant="primary"
               size="lg"
               className="max-sm:w-full"
               disabled={!cart.selectedItems.length}
-              onClick={() => router.push(ROUTES.CHECKOUT)}
+              onClick={() => {
+                trackCta('place-order');
+                router.push(ROUTES.CHECKOUT);
+              }}
             >
-              Mua hàng
+              MUA HÀNG
             </FuwaButton>
           </div>
         </>
