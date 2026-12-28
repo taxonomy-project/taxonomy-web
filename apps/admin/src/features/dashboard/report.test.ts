@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { reportingPeriod, reportSchema, summarize } from './report';
+import {
+  ctaBreakdown,
+  formatDuration,
+  reportingPeriod,
+  reportSchema,
+  summarize,
+} from './report';
 
 describe('Báo cáo quản trị', () => {
   it('lấy 7 ngày gồm hôm nay theo giờ Việt Nam', () => {
@@ -95,4 +101,55 @@ it('giữ số liệu khi sản phẩm phụ trong lượt mở đã bị xóa v
     opens: 1,
     orders: 0,
   });
+});
+
+it('tính bảng CTA đầy đủ 6 ô và định dạng thời gian điền', () => {
+  const report = reportSchema.parse({
+    totalUsers: 50,
+    converted: 5,
+    completed: 5,
+    started: 12,
+    avgFillSeconds: 84,
+    trafficSources: { direct: 50, social: 0, referral: 0, survey: 0, other: 0 },
+    ctas: [
+      { id: 'buy-now', clicks: 30, impressions: 100 },
+      { id: 'learn-more', clicks: 20, impressions: 100 },
+      { id: 'add-to-cart', clicks: 25, impressions: 50 },
+      { id: 'quantity-change', clicks: 15, impressions: 50 },
+      { id: 'explore', clicks: 5, impressions: 100 },
+      { id: 'place-order', clicks: 5, impressions: 20 },
+    ],
+    sources: [],
+    products: [],
+    daily: [
+      {
+        day: '2026-12-28',
+        users: 50,
+        views: 50,
+        clicks: 100,
+        home: 100,
+        opens: 20,
+        orders: 5,
+      },
+    ],
+  });
+  const rows = ctaBreakdown(report);
+  expect(rows).toHaveLength(6);
+  expect(rows[0]).toMatchObject({
+    id: 'buy-now',
+    label: 'Mua ngay',
+    clicks: 30,
+    impressions: 100,
+    ctr: 30,
+    share: 30,
+  });
+  expect(rows[3]).toMatchObject({
+    id: 'quantity-change',
+    clicks: 15,
+    ctr: 30,
+    share: 15,
+  });
+  expect(formatDuration(report.avgFillSeconds)).toBe('1 phút 24 giây');
+  expect(formatDuration(45)).toBe('45 giây');
+  expect(formatDuration(null)).toBeNull();
 });
