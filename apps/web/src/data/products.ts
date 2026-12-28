@@ -1,10 +1,26 @@
-import { createPlaceholderImage } from '../lib/placeholder-image';
 import type {
   Product,
   ProductVariant,
   ProductFunctionCode,
   ProductCategorySlug,
 } from './types';
+
+const PRODUCT_IMAGE_MAP: Record<string, string> = {
+  'nuoc-lau-san': '/images/products/nuoc-lau-san.webp',
+  'lau-da-nang': '/images/products/lau-da-nang.webp',
+  'nuoc-lau-ban-tho': '/images/products/nuoc-lau-ban-tho.webp',
+  've-sinh-nha-tam-toilet': '/images/products/ve-sinh-nha-tam-va-toilet.webp',
+  'nuoc-rua-chen': '/images/products/nuoc-rua-chen.webp',
+  'gel-rua-chen-cho-may': '/images/products/gel-rua-chen.webp',
+  'muoi-rua-chen-cho-may': '/images/products/muoi-rua-chen.webp',
+  'nuoc-ho-tro-xa-lam-bong': '/images/products/nuoc-ho-tro-xa-va-lam-bong.webp',
+  'nuoc-ngam-rua-thuc-pham': '/images/products/nuoc-ngam-rua-thuc-pham.webp',
+  'nuoc-rua-tay': '/images/products/nuoc-rua-tay.webp',
+  'nuoc-rua-tay-dang-bot': '/images/products/nuoc-rua-tay-dang-bot.webp',
+  'nuoc-giat-huong-bac-ha': '/images/products/nuoc-giat-bo-hon.webp',
+  'nuoc-giat-huong-cam': '/images/products/nuoc-giat-huu-co.webp',
+  'nuoc-giat-do-lot': '/images/products/nuoc-giat-do-lot.webp',
+};
 
 const categories = {
   've-sinh-nha-cua': 'Vệ sinh nhà cửa',
@@ -40,24 +56,9 @@ function product(
   variants: ProductVariant[],
   isBestSeller = false,
 ): Product {
-  const imageUrl = createPlaceholderImage({
-    label: name,
-    width: 900,
-    height: 640,
-    tone: 'green',
-  });
-  const gallery = [
-    imageUrl,
-    createPlaceholderImage({
-      label: categories[category],
-      subtitle: variants
-        .map((v) => v.volume)
-        .filter((v, i, a) => a.indexOf(v) === i)
-        .join(' • '),
-      width: 900,
-      height: 640,
-    }),
-  ];
+  const imageUrl =
+    PRODUCT_IMAGE_MAP[slug] ?? '/images/products/nuoc-rua-chen.webp';
+  const gallery = [imageUrl];
   return {
     id: slug,
     slug,
