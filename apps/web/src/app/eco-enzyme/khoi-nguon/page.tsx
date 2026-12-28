@@ -1,195 +1,254 @@
-import { cmsMetadata } from '@/lib/cms';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { FuwaButton, SectionHeading, SubNavBar } from '@taxonomy/ui';
+import {
+  Breadcrumb,
+  fuwaButtonClasses,
+  SectionHeading,
+  SubNavBar,
+} from '@taxonomy/ui';
+import { PageTracking } from '@/features/analytics/tracking';
+import { analyticsEnabled } from '@/lib/supabase';
+import { cmsMetadata } from '@/lib/cms';
 import { ECO_ENZYME_SUB_NAV_ITEMS } from '@/data/about';
 import { getAboutContent } from '@/data/repositories/content';
 import { ProductGrid } from '@/features/catalog/product-grid';
+import { pickFeaturedProducts } from '@/features/catalog/featured';
 import { listProducts } from '@/data/repositories/commerce';
+import { DiscoverMoreAboutSection } from '@/features/about/discover-more-section';
 import { ROUTES } from '@/lib/routes';
 
 export function generateMetadata(): Promise<Metadata> {
   return cmsMetadata('/eco-enzyme/khoi-nguon', {
     title: 'Cách thức hoạt động của Eco-Enzymes',
     description:
-      'Tìm hiểu cơ chế làm sạch sinh học của 4 nhóm enzyme tự nhiên (Amylases, Proteases, Lipases, Pectinases) và chất hoạt động bề mặt gốc thực vật.',
+      'Tìm hiểu cơ chế làm sạch sinh học của 4 nhóm enzyme tự nhiên (Amylases, Pectinases, Proteases, Cellulases) và chất hoạt động bề mặt gốc thực vật.',
   });
 }
 
 export default async function EcoEnzymeOriginPage() {
   const { ecoOrigin, certBadges } = await getAboutContent();
-  const products = await listProducts();
+  const allProducts = await listProducts();
+  const bestSellers = allProducts.filter((p) => p.isBestSeller).slice(0, 3);
+  const featuredProducts =
+    bestSellers.length >= 3
+      ? bestSellers
+      : pickFeaturedProducts(allProducts, 3);
 
   return (
-    <div className="w-full">
+    <div className="w-full bg-[var(--color-bg-surface)]">
+      {analyticsEnabled() && <PageTracking page="content" />}
       <SubNavBar
         items={ECO_ENZYME_SUB_NAV_ITEMS}
         activeKey="khoi-nguon"
         tone="subtle"
       />
 
-      {/* Hero */}
-      <section className="bg-[var(--color-brand-yellow-soft)] py-14 lg:py-20">
-        <div className="mx-auto max-w-[var(--container-max)] space-y-8 px-4 sm:px-8">
-          <div className="mx-auto max-w-3xl space-y-4 text-center">
-            <p className="text-xs font-extrabold tracking-widest text-[var(--color-brand-green)] uppercase">
+      {/* 1. Hero matching new-page-1.webp */}
+      <section className="relative isolate flex min-h-[420px] items-center overflow-hidden bg-[var(--color-brand-green)] text-white lg:min-h-[500px]">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={ecoOrigin.heroImageUrl}
+          alt={ecoOrigin.title}
+          className="absolute inset-0 -z-20 h-full w-full object-cover"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 -z-10 bg-gradient-to-r from-[var(--color-brand-brown)]/65 via-[var(--color-brand-green)]/40 to-transparent"
+        />
+        <div className="absolute top-3 right-0 left-0 mx-auto max-w-[var(--container-max)] px-[var(--container-pad)]">
+          <Breadcrumb
+            tone="light"
+            items={[
+              { label: 'Trang chủ', href: ROUTES.HOME },
+              { label: 'Về Fuwa3e', href: ROUTES.ABOUT_STORY },
+              { label: 'Sức mạnh của enzymes' },
+              { label: 'Cách thức hoạt động của enzymes' },
+            ]}
+          />
+        </div>
+        <div className="mx-auto w-full max-w-[var(--container-max)] px-[var(--container-pad)] py-16 lg:py-20">
+          <div className="max-w-xl space-y-4">
+            <p className="text-xs font-extrabold tracking-widest text-[var(--color-brand-yellow)] uppercase">
               {ecoOrigin.eyebrow}
             </p>
-            <h1 className="text-[clamp(30px,4.2vw,52px)] leading-tight font-extrabold text-[var(--color-brand-brown)]">
+            <h1 className="text-3xl leading-tight font-extrabold text-white sm:text-5xl">
               {ecoOrigin.title}
             </h1>
-            <p className="text-base leading-relaxed text-[var(--color-text-body)] sm:text-lg">
+            <p className="text-sm leading-relaxed text-white/95 sm:text-[15px]">
               {ecoOrigin.subtitle}
             </p>
-          </div>
-
-          <div className="overflow-hidden rounded-[var(--radius-xl)] bg-white p-3 shadow-sm">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={ecoOrigin.heroImageUrl}
-              alt={ecoOrigin.title}
-              className="aspect-[16/7] w-full rounded-[var(--radius-lg)] object-cover"
-            />
+            <div className="pt-2">
+              <a
+                href="#co-che-lam-sach"
+                className="inline-flex min-h-10 items-center justify-center rounded-full border border-white/80 bg-white/15 px-6 text-xs font-bold text-white backdrop-blur-xs transition hover:bg-white hover:text-[var(--color-brand-green)]"
+              >
+                Xem cách eco-enzymes làm sạch
+              </a>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* 4 Mechanism Steps */}
-      <section className="mx-auto max-w-[var(--container-max)] space-y-10 px-4 py-16 sm:px-8 lg:py-20">
-        <SectionHeading
-          title="Cơ chế làm sạch 4 bước của Eco-Enzyme"
-          subtitle="Phân giải vết bẩn thông minh thay vì ăn mòn bề mặt và da tay."
-        />
-
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {ecoOrigin.mechanismSteps.map((item) => (
-            <article
-              id={item.step === '04' ? 'phan-huy-sinh-hoc' : undefined}
-              key={item.step}
-              className="scroll-mt-28 flex flex-col gap-3 rounded-[var(--radius-xl)] border border-[var(--color-border-subtle)] bg-[var(--color-bg-surface)] p-6 shadow-xs"
+      {/* 2. Eco-enzyme là gì? (Left Factory Barrels Photo + Right Copy) */}
+      <section className="mx-auto grid max-w-[var(--container-max)] items-center gap-10 px-[var(--container-pad)] py-14 lg:grid-cols-2 lg:gap-14 lg:py-18">
+        <div className="overflow-hidden rounded-[var(--radius-lg)] bg-[var(--color-bg-subtle)]">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/home/eco-enzyme.webp"
+            alt="Bồn lên men Eco-Enzyme tại nhà máy FUWA3E"
+            className="aspect-[4/3] w-full object-cover"
+          />
+        </div>
+        <div className="space-y-4">
+          <p className="text-xs font-extrabold tracking-widest text-[var(--color-brand-brown)] uppercase">
+            {ecoOrigin.whatIsEyebrow}
+          </p>
+          <h2 className="text-3xl font-extrabold text-[var(--color-brand-green)] sm:text-4xl">
+            {ecoOrigin.whatIsTitle}
+          </h2>
+          {ecoOrigin.whatIsParagraphs.map((paragraph, idx) => (
+            <p
+              key={idx}
+              className="text-sm leading-relaxed text-[var(--color-text-body)] sm:text-[15px]"
             >
-              <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--color-brand-green)] text-base font-extrabold text-white">
-                {item.step}
-              </span>
-              <h2 className="text-lg font-bold text-[var(--color-brand-brown)]">
-                {item.title}
-              </h2>
-              <p className="text-sm leading-relaxed text-[var(--color-text-body)]">
-                {item.description}
-              </p>
-            </article>
+              {paragraph}
+            </p>
           ))}
         </div>
       </section>
 
-      {/* 4 Enzyme Groups */}
-      <section className="bg-[var(--color-brand-green-tint)] py-16 lg:py-20">
-        <div className="mx-auto max-w-[var(--container-max)] space-y-10 px-4 sm:px-8">
+      {/* 3. Mỗi enzyme một chuyên môn (Soft-Yellow Band with 4 Cards) */}
+      <section className="bg-[var(--color-brand-yellow-soft)]/70 py-14 lg:py-18">
+        <div className="mx-auto max-w-[var(--container-max)] space-y-10 px-[var(--container-pad)]">
           <SectionHeading
-            title="4 Nhóm Enzyme chủ lực trong dịch chiết vỏ dứa"
-            subtitle="Mỗi nhóm enzyme chuyên trách xử lý một dạng vết bẩn hữu cơ đặc thù."
+            title="Mỗi enzyme một chuyên môn"
+            subtitle="Không phải mọi vết bẩn đều có cùng cấu trúc. Vì vậy, mỗi nhóm enzyme đảm nhiệm một vai trò riêng trong quá trình phân giải chất bẩn hữu cơ."
           />
 
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {ecoOrigin.enzymeTypes.map((enzyme) => (
               <article
                 key={enzyme.name}
-                className="flex flex-col gap-3 rounded-[var(--radius-xl)] border border-[var(--color-brand-green-light)] bg-[var(--color-bg-surface)] p-6"
+                className="overflow-hidden rounded-[var(--radius-lg)] border border-[var(--color-border-subtle)] bg-white shadow-xs"
               >
-                <span className="text-xs font-extrabold tracking-wider text-[var(--color-brand-green)] uppercase">
-                  {enzyme.target}
-                </span>
-                <h3 className="text-2xl font-extrabold text-[var(--color-brand-brown)]">
-                  {enzyme.name}
-                </h3>
-                <p className="text-sm leading-relaxed text-[var(--color-text-body)]">
-                  {enzyme.role}
-                </p>
+                <div className="aspect-[4/3] w-full overflow-hidden bg-[var(--color-bg-subtle)]">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={enzyme.imageUrl}
+                    alt={enzyme.name}
+                    className="h-full w-full object-cover"
+                  />
+                </div>
+                <div className="space-y-1.5 p-4">
+                  <h3 className="text-lg font-extrabold text-[var(--color-brand-green)]">
+                    {enzyme.name}
+                  </h3>
+                  <p className="text-xs font-semibold text-[var(--color-brand-brown)]">
+                    {enzyme.target}
+                  </p>
+                </div>
               </article>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Surfactant Synergy Comparison */}
-      <section className="mx-auto max-w-[var(--container-max)] space-y-8 px-4 py-16 sm:px-8 lg:py-20">
-        <SectionHeading
-          title={ecoOrigin.surfactantSynergy.title}
-          subtitle={ecoOrigin.surfactantSynergy.description}
-        />
+      {/* 4. Từ phân giải đến làm sạch (01/02/03 Left + Factory Line Photo Right) */}
+      <section
+        id="co-che-lam-sach"
+        className="mx-auto grid max-w-[var(--container-max)] scroll-mt-24 items-center gap-10 px-[var(--container-pad)] py-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14 lg:py-20"
+      >
+        <div className="space-y-6">
+          <div className="space-y-2">
+            <p className="text-xs font-extrabold tracking-widest text-[var(--color-brand-brown)] uppercase">
+              TỪ PHÂN GIẢI ĐẾN LÀM SẠCH
+            </p>
+            <h2 className="text-3xl leading-tight font-extrabold text-[var(--color-brand-green)] sm:text-4xl">
+              Enzyme phối hợp cùng chất hoạt động bề mặt
+            </h2>
+          </div>
 
-        <div className="overflow-x-auto rounded-[var(--radius-xl)] border border-[var(--color-border-subtle)] bg-[var(--color-bg-surface)]">
-          <table className="w-full min-w-[640px] border-collapse text-left text-sm sm:text-base">
-            <thead>
-              <tr className="bg-[var(--color-brand-yellow-soft)] text-[var(--color-brand-brown)]">
-                <th className="p-4 font-extrabold sm:p-5">Tiêu chí</th>
-                <th className="p-4 font-extrabold text-[var(--color-brand-green)] sm:p-5">
-                  FUWA3E Eco-Enzyme
-                </th>
-                <th className="p-4 font-bold text-[var(--color-text-secondary)] sm:p-5">
-                  Chất tẩy rửa hóa học mạnh
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {ecoOrigin.surfactantSynergy.comparisons.map((row) => (
-                <tr
-                  key={row.criterion}
-                  className="border-t border-[var(--color-border-subtle)]"
-                >
-                  <td className="p-4 font-bold text-[var(--color-brand-brown)] sm:p-5">
-                    {row.criterion}
-                  </td>
-                  <td className="p-4 font-medium text-[var(--color-brand-green)] sm:p-5">
-                    {row.fuwa}
-                  </td>
-                  <td className="p-4 text-[var(--color-text-body)] sm:p-5">
-                    {row.chemical}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          <div className="divide-y divide-[var(--color-border-subtle)]">
+            {ecoOrigin.mechanismSteps.map((item) => (
+              <div key={item.step} className="space-y-1.5 py-4 first:pt-0">
+                <div className="flex items-baseline justify-between gap-4">
+                  <h3 className="text-base font-extrabold text-[var(--color-brand-brown)] sm:text-lg">
+                    {item.title}
+                  </h3>
+                  <span className="text-sm font-bold text-[var(--color-text-muted)] tabular-nums">
+                    {item.step}
+                  </span>
+                </div>
+                <p className="text-sm leading-relaxed text-[var(--color-text-body)]">
+                  {item.description}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="overflow-hidden rounded-[var(--radius-lg)] bg-[var(--color-bg-subtle)]">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/about/story-journey-2.webp"
+            alt="Dây chuyền sản xuất chế phẩm sinh học Eco-Enzyme FUWA3E"
+            className="aspect-[4/4] w-full object-cover"
+          />
         </div>
       </section>
 
-      {/* Certifications Strip */}
-      <section className="bg-[var(--color-brand-yellow-soft)] py-12">
-        <div className="mx-auto max-w-[var(--container-max)] px-4 sm:px-8">
-          <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+      {/* 5. Làm sạch theo cách tự nhiên hơn (5 Certifications Strip) */}
+      <section className="bg-[var(--color-brand-yellow-soft)]/70 py-12">
+        <div className="mx-auto max-w-[var(--container-max)] space-y-8 px-[var(--container-pad)]">
+          <SectionHeading
+            title="Làm sạch theo cách tự nhiên hơn"
+            subtitle="Công nghệ enzyme phản ánh cách tiếp cận có trách nhiệm của FUWA3E trong chọn nguyên liệu và phát triển sản phẩm."
+          />
+          <div className="grid grid-cols-2 items-start gap-6 sm:grid-cols-3 lg:grid-cols-5">
             {certBadges.map((cert) => (
               <Link
                 key={cert.id}
                 href={cert.href}
-                className="rounded-full border border-[var(--color-brand-green-light)] bg-white px-4 py-2 text-xs font-extrabold text-[var(--color-brand-brown)] transition hover:border-[var(--color-brand-green)] hover:text-[var(--color-brand-green)] sm:text-sm"
+                className="group flex flex-col items-center gap-2.5 text-center transition hover:-translate-y-1"
               >
-                {cert.shortName} • {cert.fullName}
+                <div className="flex h-20 w-full items-center justify-center">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={cert.imageUrl}
+                    alt={cert.fullName}
+                    className="max-h-full w-auto object-contain"
+                  />
+                </div>
+                <span className="text-[11px] font-bold text-[var(--color-brand-green)] uppercase">
+                  {cert.fullName}
+                </span>
               </Link>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Products + Next Step CTA */}
-      <section className="mx-auto max-w-[var(--container-max)] space-y-10 px-4 py-16 sm:px-8 lg:py-20">
+      {/* 6. Sản phẩm bán chạy */}
+      <section className="mx-auto max-w-[var(--container-max)] space-y-8 px-[var(--container-pad)] py-14 lg:py-18">
         <SectionHeading
-          title="Trải nghiệm sức mạnh Eco-Enzyme"
-          subtitle="Khám phá các sản phẩm ứng dụng công nghệ Eco-Enzyme lên men 90 ngày."
+          title="Sản phẩm bán chạy"
+          subtitle="Những giải pháp làm sạch hiệu quả vượt trội, đáng tin cậy để giữ cho ngôi nhà luôn sạch thơm qua từng ngày."
         />
-        {products.length > 0 && <ProductGrid products={products.slice(0, 3)} />}
-        <div className="flex flex-wrap justify-center gap-4 pt-2">
-          <Link href={ROUTES.ECO_ENZYME_PROCESS}>
-            <FuwaButton variant="solid-green" size="md">
-              XEM QUY TRÌNH LÊN MEN 90 NGÀY
-            </FuwaButton>
-          </Link>
-          <Link href={ROUTES.PRODUCTS_ALL}>
-            <FuwaButton variant="outline-green" size="md">
-              XEM TẤT CẢ SẢN PHẨM
-            </FuwaButton>
+        {featuredProducts.length > 0 && (
+          <ProductGrid products={featuredProducts} />
+        )}
+        <div className="text-center">
+          <Link
+            href={ROUTES.PRODUCTS_ALL}
+            className={fuwaButtonClasses({ variant: 'primary', size: 'md' })}
+          >
+            TẤT CẢ SẢN PHẨM
           </Link>
         </div>
       </section>
+
+      {/* 7. Tìm hiểu thêm về chúng tôi? */}
+      <DiscoverMoreAboutSection />
     </div>
   );
 }
