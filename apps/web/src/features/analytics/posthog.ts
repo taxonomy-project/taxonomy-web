@@ -1,7 +1,12 @@
 import 'server-only';
 import { after } from 'next/server';
 import { PostHog } from 'posthog-node';
-import type { EventName, TrafficSource } from '@taxonomy/shared';
+import type {
+  CtaId,
+  EventName,
+  TrackedPage,
+  TrafficSource,
+} from '@taxonomy/shared';
 import { analyticsEnabled, webScope } from '@/lib/supabase';
 
 export function queuePostHog(
@@ -10,8 +15,8 @@ export function queuePostHog(
   properties: {
     source: TrafficSource;
     productId?: string;
-    ctaId?: 'home-products';
-    page?: 'home' | 'products' | 'product';
+    ctaId?: CtaId;
+    page?: TrackedPage;
   },
 ) {
   const key = process.env.POSTHOG_PROJECT_KEY;
